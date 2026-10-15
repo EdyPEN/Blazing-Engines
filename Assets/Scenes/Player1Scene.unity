@@ -501,9 +501,9 @@ MonoBehaviour:
   - m_EditModeType: 1
     m_Knots:
     - Position:
-        x: 43.99267
+        x: 44
         y: 0.97601306
-        z: -34.950375
+        z: -44
       TangentIn:
         x: 0
         y: 0
@@ -514,28 +514,28 @@ MonoBehaviour:
         z: 13.139308
       Rotation:
         value:
-          x: -0.000058346293
+          x: -0.0000583463
           y: -0.0063675866
-          z: -0.000047623536
+          z: -0.000047623602
           w: 0.99997973
     - Position:
-        x: 25.914076
-        y: 0.9838385
-        z: 0.58026123
+        x: 30
+        y: 1
+        z: -10.7
       TangentIn:
         x: -0
         y: -0
-        z: -11.678712
+        z: -11.9917965
       TangentOut:
         x: 0
         y: 0
-        z: 13.473978
+        z: 15.393866
       Rotation:
         value:
-          x: -0.00018016445
-          y: 0.06903019
-          z: -0.00006235067
-          w: 0.99761456
+          x: -0.00021211468
+          y: 0.042222988
+          z: -0.000135456
+          w: 0.99910814
     - Position:
         x: 61.96853
         y: 1.0039674
@@ -543,35 +543,35 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -17.990194
+        z: -23.063885
       TangentOut:
         x: 0
         y: 0
-        z: 29.929028
+        z: 38.295868
       Rotation:
         value:
-          x: 0.000053729564
-          y: 0.06376426
-          z: 0.000020930036
-          w: 0.997965
+          x: 0.00015517358
+          y: 0.09675554
+          z: 0.000023387296
+          w: 0.99530816
     - Position:
-        x: -7.3804994
-        y: 0.92324793
-        z: 168.97275
+        x: 32.7
+        y: 0.9
+        z: 201
       TangentIn:
         x: -0
         y: -0
-        z: -14.6863165
+        z: -16.411673
       TangentOut:
         x: 0
         y: 0
-        z: 14.6863165
+        z: 16.411673
       Rotation:
         value:
-          x: 0.00024384595
-          y: -0.243423
-          z: 0.00015734226
-          w: 0.96992016
+          x: 0.0002976429
+          y: -0.08952946
+          z: 0.00022675058
+          w: 0.99598414
     m_MetaData:
     - Mode: 3
       Tension: 0.5
@@ -601,7 +601,7 @@ Transform:
   m_GameObject: {fileID: 251158697}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.25, y: 0, z: -6}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -637,7 +637,7 @@ Transform:
   m_GameObject: {fileID: 434570110}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 44, y: 1, z: -44.5}
+  m_LocalPosition: {x: 44, y: 1, z: -44}
   m_LocalScale: {x: 1, y: 0.75, z: 1.75}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -847,6 +847,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 785d81aad6d6424488914505091fce57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  rb: {fileID: 0}
   roadSpline: {fileID: 251158698}
   currentSpeed: 0
   maxSpeed: 100

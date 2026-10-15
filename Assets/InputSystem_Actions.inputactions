@@ -102,6 +102,17 @@
                 },
                 {
                     "name": "",
+                    "id": "50b24322-8736-4cee-967f-6b0d5a8bc497",
+                    "path": "<Keyboard>/upArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Acceleration",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "613fa48e-b13b-46b7-871f-4664b4cb1d70",
                     "path": "<Gamepad>/leftStick",
                     "interactions": "",
@@ -346,6 +357,17 @@
                     "name": "",
                     "id": "e795a2b2-fc48-4b86-8987-ea888b8da58d",
                     "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Deceleration",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c4660dde-2cc3-47c6-b5c1-9b5ebef43418",
+                    "path": "<Keyboard>/downArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",

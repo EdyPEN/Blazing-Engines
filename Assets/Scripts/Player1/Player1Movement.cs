@@ -8,7 +8,9 @@ public class Player1Movement : MonoBehaviour
     private bool decelerationInput;
     private Vector2 strafeInput;
 
+    public Rigidbody rb;
     public SplineContainer roadSpline;
+
     public float currentSpeed = 0f;
     public float maxSpeed = 20f;
     public float acceleration = 5f;
@@ -48,13 +50,16 @@ public class Player1Movement : MonoBehaviour
         if (decelerationInput)
             currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, deceleration * Time.deltaTime);
 
-        // Horizontal movement
+        // Strafing
         horizontalInput = Mathf.Clamp(horizontalInput + strafeInput.x * steerSpeed * Time.deltaTime, -steeringRange, steeringRange);
     }
 
     void MoveCar()
     {
         if (roadSpline == null || maxSpeed <= 0) return;
+
+        // Move forward
+        //rb.linearVelocity = new Vector3 (rb.linearVelocity.x, rb.linearVelocity.y, currentSpeed);
 
         // Advance along the road spline based on speed
         float splineLength = roadSpline.CalculateLength();
