@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Animations;
 using UnityEngine.InputSystem;
 using UnityEngine.Splines;
 
@@ -64,11 +63,6 @@ public class Player1Movement : MonoBehaviour
 
         // Get position and direction on the spline
         Vector3 pointOnSpline = roadSpline.EvaluatePosition(splineProgress);
-        Vector3 forwardTangent = roadSpline.EvaluateTangent(splineProgress);
-
-        // Align car rotation with the road curve
-        Quaternion roadRotation = Quaternion.LookRotation(forwardTangent, Vector3.up);
-        transform.rotation = roadRotation;
 
         // Apply local left/right offset so the player can steer across the road width
         Vector3 localOffset = transform.right * horizontalInput;
