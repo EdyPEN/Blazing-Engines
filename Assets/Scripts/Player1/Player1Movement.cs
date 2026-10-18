@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Splines;
 
 public class Player1Movement : MonoBehaviour
 {
@@ -8,23 +7,25 @@ public class Player1Movement : MonoBehaviour
     private bool decelerationInput;
     private Vector2 strafeInput;
 
-    public Rigidbody rb;
-    public SplineContainer roadSpline;
+    [SerializeField] Rigidbody rb;
 
-    public float currentSpeed = 0f;
-    public float maxSpeed = 20f;
-    public float acceleration = 5f;
-    public float deceleration = 8f;
-    public float steeringRange = 3f;
-    public float steerSpeed = 10f;
+    public float maxSpeed;
+    public float currentSpeed;
+    public float roadOffset;
 
-    private float splineProgress = 0f; // 0 to 1 along the road
-    private float horizontalInput = 0f;
+    [SerializeField] float acceleration;
+    [SerializeField] float deceleration;
+    [SerializeField] float steeringRange;
+    [SerializeField] float steerSpeed;
+
+
 
     void Update()
     {
         HandleInput();
         MoveCar();
+
+        Testing();
     }
 
     public void OnAcceleration(InputAction.CallbackContext context)
@@ -47,30 +48,35 @@ public class Player1Movement : MonoBehaviour
         // Acceeleration and deceleration
         if (accelerationInput)
             currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.deltaTime);
-        if (decelerationInput)
+        else if (decelerationInput)
             currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, deceleration * Time.deltaTime);
-
-        // Strafing
-        horizontalInput = Mathf.Clamp(horizontalInput + strafeInput.x * steerSpeed * Time.deltaTime, -steeringRange, steeringRange);
+        else
+            currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, deceleration / 4 * Time.deltaTime);
     }
 
     void MoveCar()
     {
-        if (roadSpline == null || maxSpeed <= 0) return;
+        float minX = roadOffset - steeringRange;
+        float maxX = roadOffset + steeringRange;
 
-        // Move forward
-        //rb.linearVelocity = new Vector3 (rb.linearVelocity.x, rb.linearVelocity.y, currentSpeed);
+        float horizontalMovement = strafeInput.x * steerSpeed;
 
-        // Advance along the road spline based on speed
-        float splineLength = roadSpline.CalculateLength();
-        splineProgress += (currentSpeed * Time.deltaTime) / splineLength;
-        splineProgress = Mathf.Repeat(splineProgress, 1f); // Loop track if needed
+        if ((transform.position.x <= minX && strafeInput.x < 0) || (transform.position.x >= maxX && strafeInput.x > 0))
+        {
+            horizontalMovement = 0f;
+        }
 
-        // Get position and direction on the spline
-        Vector3 pointOnSpline = roadSpline.EvaluatePosition(splineProgress);
+        rb.linearVelocity = new Vector3(horizontalMovement, rb.linearVelocity.y, currentSpeed);
 
-        // Apply local left/right offset so the player can steer across the road width
-        Vector3 localOffset = transform.right * horizontalInput;
-        transform.position = pointOnSpline + localOffset;
+        if (transform.position.x < minX || transform.position.x > maxX)
+        {
+            transform.position = new Vector3(Mathf.Clamp(transform.position.x, minX, maxX), transform.position.y, transform.position.z);
+        }
+    }
+
+    void Testing()
+    {
+        if (transform.position.z > 200)
+            transform.position = new Vector3(transform.position.x, transform.position.y, -200);
     }
 }
