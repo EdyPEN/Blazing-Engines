@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: LightningBullet
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
   elementName: Lightning
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 2449553140161220659, guid: 5e20a53157828c64d9a9047a87cd665f, type: 3}
   speed: 80
   damage: 1
   shootingRate: 1
+  lifespan: 3
   gravity: 0

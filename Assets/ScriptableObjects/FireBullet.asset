@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: FireBullet
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
   elementName: Fire
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 6258068366340558403, guid: 18ed09d6fd9603849b12eecb8dc01d74, type: 3}
   speed: 60
   damage: 2
   shootingRate: 2
+  lifespan: 3
   gravity: 0

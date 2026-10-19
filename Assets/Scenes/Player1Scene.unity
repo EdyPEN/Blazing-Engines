@@ -534,7 +534,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   rb: {fileID: 434570116}
-  maxSpeed: 30
+  maxSpeed: 25
   currentSpeed: 0
   roadOffset: 0
   acceleration: 4
@@ -636,12 +636,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 520846155bf5ad6408a26fa359622b4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  projectilePrefab: {fileID: 0}
+  elementBullets:
+  - {fileID: 11400000, guid: 70d808f8e3968074d99ac90ef1ce6214, type: 2}
+  - {fileID: 11400000, guid: 53396db4cd25e45438a030adb83b16aa, type: 2}
+  - {fileID: 11400000, guid: c124d9638e1b87842ab235fe073d5b3e, type: 2}
+  - {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
+  - {fileID: 11400000, guid: ab96bc8d95c3ce047a1156b4aadabe4b, type: 2}
+  currentElementIndex: 0
   shootingPoint: {fileID: 642246838}
-  projectileCooldown: 0
-  aimLayerMask:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!1001 &592194570
 PrefabInstance:
   m_ObjectHideFlags: 0

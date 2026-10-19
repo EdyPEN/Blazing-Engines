@@ -8,5 +8,6 @@ public class BulletData : ScriptableObject
     public float speed;
     public float damage;
     public float shootingRate;
+    public float lifespan;
     public bool gravity;
 }
