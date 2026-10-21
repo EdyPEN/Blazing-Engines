@@ -304,9 +304,9 @@ GameObject:
   - component: {fileID: 434570118}
   - component: {fileID: 434570116}
   - component: {fileID: 434570115}
-  - component: {fileID: 434570114}
-  - component: {fileID: 434570120}
   - component: {fileID: 434570119}
+  - component: {fileID: 434570120}
+  - component: {fileID: 434570114}
   m_Layer: 0
   m_Name: Player1
   m_TagString: Player
