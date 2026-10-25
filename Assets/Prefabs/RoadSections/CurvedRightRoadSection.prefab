@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &4110985931438021500
+--- !u!1 &3939761643521420343
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,11 +8,11 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5339778273929054078}
-  - component: {fileID: 3171023734777492878}
-  - component: {fileID: 3070291532778121211}
-  - component: {fileID: 7596200671472908837}
-  - component: {fileID: 6753515041810986133}
+  - component: {fileID: 3264452606777536012}
+  - component: {fileID: 5561017113593778719}
+  - component: {fileID: 3278465017172057085}
+  - component: {fileID: 940430700795977705}
+  - component: {fileID: 3958042372682294658}
   m_Layer: 0
   m_Name: CurvedRightRoadSection
   m_TagString: Untagged
@@ -20,28 +20,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5339778273929054078
+--- !u!4 &3264452606777536012
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4110985931438021500}
+  m_GameObject: {fileID: 3939761643521420343}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 22.075577, y: 1.8035825, z: -90.746956}
-  m_LocalScale: {x: 1.0447209, y: 1, z: 1}
+  m_LocalPosition: {x: 14.8, y: 0.1, z: -184}
+  m_LocalScale: {x: 0.5818038, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3171023734777492878
+--- !u!114 &5561017113593778719
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4110985931438021500}
+  m_GameObject: {fileID: 3939761643521420343}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
@@ -77,12 +77,12 @@ MonoBehaviour:
         z: 1.1834064
       Rotation:
         value:
-          x: 1.24072115e-11
-          y: 0.013098907
-          z: 9.471133e-10
+          x: 1.2370113e-11
+          y: 0.013098908
+          z: 9.442812e-10
           w: 0.9999143
     - Position:
-        x: 0.32346296
+        x: 0.323463
         y: 0.000000095151336
         z: 10.833405
       TangentIn:
@@ -95,9 +95,9 @@ MonoBehaviour:
         z: 3.02223
       Rotation:
         value:
-          x: 2.8790791e-11
+          x: 2.843793e-11
           y: 0.024544885
-          z: 0.0000000011726289
+          z: 0.000000001158257
           w: 0.9996987
     - Position:
         x: 0.9234631
@@ -113,9 +113,9 @@ MonoBehaviour:
         z: 3.4307454
       Rotation:
         value:
-          x: 0.00000021865803
+          x: 0.00000023109088
           y: 0.21604413
-          z: -0.00000006315903
+          z: -0.0000000069704145
           w: 0.97638357
     - Position:
         x: 9.63227
@@ -128,51 +128,51 @@ MonoBehaviour:
       TangentOut:
         x: 0
         y: 0
-        z: 4.3617063
+        z: 4.3617067
       Rotation:
         value:
-          x: 0.000000054060123
-          y: 0.3950045
-          z: -0.000000035861397
+          x: 0.00000011869691
+          y: 0.39500454
+          z: 0.000000114467085
           w: 0.9186792
     - Position:
-        x: 19.491405
+        x: 19.49141
         y: -0.0000022541062
         z: 36.730835
       TangentIn:
         x: -0
         y: -0
-        z: -4.388333
+        z: -4.388334
       TangentOut:
         x: 0
         y: 0
-        z: 4.35646
+        z: 4.3564596
       Rotation:
         value:
-          x: -0.00000005037085
+          x: -0.000000079227654
           y: 0.3192205
-          z: 0.000000017042087
+          z: -0.000000068626186
           w: 0.94768053
     - Position:
-        x: 25.532478
+        x: 25.53248
         y: -0.000007338367
         z: 48.495316
       TangentIn:
         x: -0
         y: -0
-        z: -4.356279
+        z: -4.3562784
       TangentOut:
         x: 0
         y: 0
         z: 4.4920835
       Rotation:
         value:
-          x: 0.00000025557702
-          y: 0.12101584
-          z: -0.000000029267685
-          w: 0.99265057
+          x: 0.00000025896063
+          y: 0.12101576
+          z: -0.0000000015131084
+          w: 0.9926506
     - Position:
-        x: 25.685232
+        x: 25.68523
         y: -0.00001601486
         z: 62.556778
       TangentIn:
@@ -185,12 +185,12 @@ MonoBehaviour:
         z: 3.3316042
       Rotation:
         value:
-          x: -0.00000028743116
+          x: -0.00000029665222
           y: -0.09885124
-          z: -0.000000012932558
+          z: 0.00000007989262
           w: 0.99510217
     - Position:
-        x: 22.023462
+        x: 22.02346
         y: 0.000000095151336
         z: 71.0534
       TangentIn:
@@ -200,15 +200,15 @@ MonoBehaviour:
       TangentOut:
         x: 0
         y: 0
-        z: 3.9256299
+        z: 3.92563
       Rotation:
         value:
-          x: -0.00000042505113
-          y: -0.27808207
-          z: -0.00000011658332
+          x: -0.00000045460655
+          y: -0.2780821
+          z: -0.000000014492324
           w: 0.9605573
     - Position:
-        x: 13.423463
+        x: 13.42346
         y: 0.000000095151336
         z: 80.8534
       TangentIn:
@@ -221,9 +221,9 @@ MonoBehaviour:
         z: 4.3505583
       Rotation:
         value:
-          x: -0.00000000884007
-          y: -0.4448635
-          z: 0.000000017796815
+          x: -0.0000000010373085
+          y: -0.44486338
+          z: 0.000000002088308
           w: 0.8955984
     - Position:
         x: 1.323463
@@ -232,19 +232,19 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -3.3674154
+        z: -3.367413
       TangentOut:
         x: 0
         y: 0
-        z: 2.4258368
+        z: 2.4258356
       Rotation:
         value:
-          x: 0.000000019120595
-          y: -0.3289875
-          z: -0.000000054884257
-          w: 0.9443343
+          x: 0.0000000029745066
+          y: -0.32898766
+          z: -0.0000000085380965
+          w: 0.9443342
     - Position:
-        x: -0.17653704
+        x: -0.176537
         y: 0.000000095151336
         z: 93.4534
       TangentIn:
@@ -257,12 +257,12 @@ MonoBehaviour:
         z: 4.070906
       Rotation:
         value:
-          x: 0.0000000029966525
+          x: -8.56168e-20
           y: -0.059176747
-          z: -0.000000050550273
+          z: 1.4442624e-18
           w: 0.9982475
     - Position:
-        x: -0.47653675
+        x: -0.4765368
         y: 0.000000095151336
         z: 108.6534
       TangentIn:
@@ -275,9 +275,9 @@ MonoBehaviour:
         z: 1.5202959
       Rotation:
         value:
-          x: -3.4304087e-10
-          y: -0.0098669715
-          z: 0.000000034764888
+          x: -3.397691e-10
+          y: -0.009866974
+          z: 0.000000034433302
           w: 0.99995136
     m_MetaData:
     - Mode: 0
@@ -315,21 +315,21 @@ MonoBehaviour:
       m_Data: []
   m_Knots:
     m_KnotsLink: []
---- !u!33 &3070291532778121211
+--- !u!33 &3278465017172057085
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4110985931438021500}
+  m_GameObject: {fileID: 3939761643521420343}
   m_Mesh: {fileID: 0}
---- !u!23 &7596200671472908837
+--- !u!23 &940430700795977705
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4110985931438021500}
+  m_GameObject: {fileID: 3939761643521420343}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -372,19 +372,19 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &6753515041810986133
+--- !u!114 &3958042372682294658
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4110985931438021500}
+  m_GameObject: {fileID: 3939761643521420343}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 222dc08d484f16869bdd89edd9d368fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineExtrude
-  m_Container: {fileID: 3171023734777492878}
+  m_Container: {fileID: 5561017113593778719}
   m_TargetMesh: {fileID: 0}
   m_RebuildOnSplineChange: 1
   m_RebuildFrequency: 30
