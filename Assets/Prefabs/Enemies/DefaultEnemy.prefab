@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1389884009874363626}
   - component: {fileID: 4545593905579175349}
   - component: {fileID: 1067180533006311421}
+  - component: {fileID: 3127500712607327177}
   m_Layer: 0
   m_Name: DefaultEnemy
   m_TagString: ElementalHazard
@@ -123,5 +124,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 99c6de20e5432ed4bbd1771bf07b33d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!114 &3127500712607327177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2648150273604700785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d264d6a8c0c4f24cb7ba263dae1a74c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'

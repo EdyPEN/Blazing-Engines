@@ -6,7 +6,7 @@ public class BulletData : ScriptableObject
     public string elementName;
     public GameObject bulletPrefab;
     public float speed;
-    public float damage;
+    public int damage;
     public float shootingRate;
     public float lifespan;
 }

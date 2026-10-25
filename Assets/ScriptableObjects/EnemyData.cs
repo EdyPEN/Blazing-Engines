@@ -6,7 +6,7 @@ public class EnemyData : ScriptableObject
     public string elementName;
     public string elementWeakness;
     public GameObject enemyPrefab;
-    public float health;
-    public float damage;
+    public int health;
+    public int damage;
     public float shootingRate;
 }

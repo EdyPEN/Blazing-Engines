@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Player1Element : MonoBehaviour
 {
-    public enum Player1Elements {Fire, Ice, Lightning, Chaos, Ground};
+    public enum Player1Elements {Fire, Ice, Lightning, Chaos, Ground}; //Unused for now but will be used later
 
 
 
