@@ -14,9 +14,5 @@ public class EnemyBehavior : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
             return;
 
-        if (collision.gameObject.CompareTag("ElementalHazard"))
-            //collision.gameObject.GetComponent<ElementalDamage>().TakeDamage(data);
-
-            Destroy(gameObject);
     }
 }

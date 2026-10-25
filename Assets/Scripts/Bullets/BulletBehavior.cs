@@ -28,7 +28,7 @@ public class BulletBehavior : MonoBehaviour
             return;
 
         if (collision.gameObject.CompareTag("ElementalHazard"))
-            //collision.gameObject.GetComponent<ElementalDamage>().TakeDamage(data);
+            collision.gameObject.GetComponent<ElementalDamage>().TakeDamage(data);
 
         Destroy(gameObject);
     }

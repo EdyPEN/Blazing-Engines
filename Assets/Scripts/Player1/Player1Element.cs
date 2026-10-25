@@ -1,9 +1,8 @@
-using System;
 using UnityEngine;
 
 public class Player1Element : MonoBehaviour
 {
-    Enum player1Element;
+    public enum Player1Elements {Fire, Ice, Lightning, Chaos, Ground};
 
 
 

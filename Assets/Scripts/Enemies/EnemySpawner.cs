@@ -5,7 +5,7 @@ public class EnemySpawner : MonoBehaviour
 {
     public EnemyData[] elementEnemies;
     public int currentElementIndex = 0;
-    public Transform shootingPoint;
+    public Transform spawnPoint;
 
     void Update()
     {
@@ -21,7 +21,7 @@ public class EnemySpawner : MonoBehaviour
 
         EnemyData activeData = elementEnemies[currentElementIndex];
 
-        GameObject enemyObj = Instantiate(activeData.enemyPrefab, shootingPoint.position, Quaternion.identity);
+        GameObject enemyObj = Instantiate(activeData.enemyPrefab, spawnPoint.position, Quaternion.identity);
 
         if (enemyObj.TryGetComponent<EnemyBehavior>(out EnemyBehavior behavior))
         {
