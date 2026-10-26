@@ -19,6 +19,10 @@ public class Player1Movement : MonoBehaviour
     [SerializeField] float steeringRange;
     [SerializeField] float steerSpeed;
 
+    private void Start()
+    {
+        currentSpeed = minSpeed;
+    }
 
 
     void Update()

@@ -189,7 +189,7 @@ MonoBehaviour:
   acceleration: 2
   deceleration: 5
   steeringRange: 9
-  steerSpeed: 2
+  steerSpeed: 3
 --- !u!114 &8296728682525979079
 MonoBehaviour:
   m_ObjectHideFlags: 0
