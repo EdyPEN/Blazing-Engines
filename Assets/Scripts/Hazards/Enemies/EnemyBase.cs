@@ -1,9 +1,22 @@
 using UnityEngine;
 
-public class EnemyBehavior : MonoBehaviour
+public class EnemyBase : MonoBehaviour, IDamageable
 {
     private EnemyData data;
     public int currentHealth;
+
+    public EnemyData enemyData;
+    public bool canAttack;
+    public float shootingCooldown;
+
+    void Update()
+    {
+        shootingCooldown += Time.deltaTime;
+        if (shootingCooldown >= enemyData.shootingRate)
+        {
+            shootingCooldown = 0;
+        }
+    }
 
     public void Initialize(EnemyData enemyData)
     {
@@ -22,8 +35,9 @@ public class EnemyBehavior : MonoBehaviour
             DeathAction();
     }
 
-    public void DeathAction()
+    protected virtual void DeathAction() 
     {
-
+        // Player.score++;
+        Debug.Log("Enemy Died");
     }
 }

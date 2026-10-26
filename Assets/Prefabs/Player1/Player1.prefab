@@ -183,12 +183,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   rb: {fileID: 4392107293738786723}
   maxSpeed: 25
+  minSpeed: 15
   currentSpeed: 0
   roadOffset: 0
-  acceleration: 4
-  deceleration: 12
+  acceleration: 2
+  deceleration: 5
   steeringRange: 9
-  steerSpeed: 3
+  steerSpeed: 2
 --- !u!114 &8296728682525979079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,12 +214,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 520846155bf5ad6408a26fa359622b4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  elementBullets:
-  - {fileID: 11400000, guid: 70d808f8e3968074d99ac90ef1ce6214, type: 2}
-  - {fileID: 11400000, guid: 53396db4cd25e45438a030adb83b16aa, type: 2}
-  - {fileID: 11400000, guid: c124d9638e1b87842ab235fe073d5b3e, type: 2}
-  - {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
-  - {fileID: 11400000, guid: ab96bc8d95c3ce047a1156b4aadabe4b, type: 2}
+  elementBulletsData: []
   currentElementIndex: 0
   shootingPoint: {fileID: 3201487512245598343}
 --- !u!114 &207238641712055456

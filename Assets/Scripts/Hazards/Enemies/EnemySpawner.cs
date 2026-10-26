@@ -23,9 +23,7 @@ public class EnemySpawner : MonoBehaviour
 
         GameObject enemyObj = Instantiate(activeData.enemyPrefab, spawnPoint.position, Quaternion.identity);
 
-        if (enemyObj.TryGetComponent<EnemyBehavior>(out EnemyBehavior behavior))
-        {
-            behavior.Initialize(activeData);
-        }
+        if (enemyObj.TryGetComponent<EnemyBase>(out EnemyBase enemyBase))
+            enemyBase.Initialize(activeData);
     }
 }

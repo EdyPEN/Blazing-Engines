@@ -4,6 +4,8 @@ public class CameraMovemnt : MonoBehaviour
 {
     [SerializeField] GameObject player1;
     [SerializeField] Vector3 cameraOffset;
+    [SerializeField] int minFOV;
+    [SerializeField] int maxFOV;
 
     Player1Movement player1Script;
     Camera camera;
@@ -16,14 +18,14 @@ public class CameraMovemnt : MonoBehaviour
 
     private void LateUpdate()
     {
-        float targetFOV = MapSpeedToRange(60f, 120f);
+        float targetFOV = MapSpeedToRange(minFOV, maxFOV);
         camera.fieldOfView = targetFOV;
         
         transform.position = new Vector3(player1Script.roadOffset, player1.transform.position.y + cameraOffset.y, player1.transform.position.z + cameraOffset.z);
     }
     public float MapSpeedToRange(float outputMin, float outputMax)
     {
-        float speedRatio = Mathf.InverseLerp(0f, player1Script.maxSpeed, player1Script.currentSpeed);
+        float speedRatio = Mathf.InverseLerp(player1Script.minSpeed, player1Script.maxSpeed, player1Script.currentSpeed);
 
         return Mathf.Lerp(outputMin, outputMax, speedRatio);
     }

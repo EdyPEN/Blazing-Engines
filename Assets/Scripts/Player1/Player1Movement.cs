@@ -10,6 +10,7 @@ public class Player1Movement : MonoBehaviour
     [SerializeField] Rigidbody rb;
 
     public float maxSpeed;
+    public float minSpeed;
     public float currentSpeed;
     public float roadOffset;
 
@@ -49,9 +50,9 @@ public class Player1Movement : MonoBehaviour
         if (accelerationInput)
             currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.deltaTime);
         else if (decelerationInput)
-            currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, deceleration * Time.deltaTime);
+            currentSpeed = Mathf.MoveTowards(currentSpeed, minSpeed, deceleration * Time.deltaTime);
         else
-            currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, deceleration / 4 * Time.deltaTime);
+            currentSpeed = Mathf.MoveTowards(currentSpeed, minSpeed, deceleration / 4 * Time.deltaTime);
     }
 
     void MoveCar()

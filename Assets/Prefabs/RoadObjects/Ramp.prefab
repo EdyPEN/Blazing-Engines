@@ -239,4 +239,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd93e37b7c9393748a2c1586a60a3594, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  lauchSpeed: 25
+  lauchSpeed: 18
