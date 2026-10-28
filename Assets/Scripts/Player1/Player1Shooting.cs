@@ -7,14 +7,28 @@ public class Player1Shooting : MonoBehaviour
     public BulletData[] elementBulletsData;
     public int currentElementIndex = 0;
     public Transform shootingPoint;
+    public float shootingCooldown;
 
     void Update()
     {
         HandleElementSwitching();
 
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        if (elementBulletsData.Length == 0 || elementBulletsData[currentElementIndex] == null) return;
+
+        ShootingCooldown();
+
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && shootingCooldown <= 0)
         {
             ShootCurrentElement();
+            shootingCooldown = elementBulletsData[currentElementIndex].shootingRate;
+        }
+    }
+    void ShootingCooldown()
+    {
+        if (shootingCooldown > 0)
+        {
+            shootingCooldown -= Time.deltaTime;
+            shootingCooldown = Mathf.Clamp(shootingCooldown, 0f, elementBulletsData[currentElementIndex].shootingRate);
         }
     }
 
@@ -34,7 +48,6 @@ public class Player1Shooting : MonoBehaviour
 
     void ShootCurrentElement()
     {
-        if (elementBulletsData.Length == 0 || elementBulletsData[currentElementIndex] == null) return;
 
         BulletData activeData = elementBulletsData[currentElementIndex];
 

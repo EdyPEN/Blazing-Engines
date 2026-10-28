@@ -10,12 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 360695d443fd33b4d95c7954fbbf5086, type: 3}
-  m_Name: FireBullet
+  m_Name: LightningBullet
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  elementName: Fire
-  bulletPrefab: {fileID: 6258068366340558403, guid: 18ed09d6fd9603849b12eecb8dc01d74, type: 3}
-  speed: 60
-  damage: 2
-  shootingRate: 2
-  lifespan: 3
-  gravity: 0
+  elementName: Lightning
+  bulletPrefab: {fileID: 2449553140161220659, guid: 5e20a53157828c64d9a9047a87cd665f, type: 3}
+  speed: 80
+  damage: 1
+  shootingRate: 0.2
+  lifespan: 1

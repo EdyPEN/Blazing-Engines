@@ -3,7 +3,9 @@ using UnityEngine.InputSystem;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public EnemyData[] elementEnemies;
+    public enum HazardType { trap, enemy };
+    public HazardType type;
+    public HazardData[] elementHazard;
     public int currentElementIndex = 0;
     public Transform spawnPoint;
 
@@ -11,19 +13,29 @@ public class EnemySpawner : MonoBehaviour
     {
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
-            SpawnEnemyOfCurrentElement();
+            SpawnHazardOfCurrentElement();
         }
     }
 
-    void SpawnEnemyOfCurrentElement()
+    void SpawnHazardOfCurrentElement()
     {
-        if (elementEnemies.Length == 0 || elementEnemies[currentElementIndex] == null) return;
+        if (elementHazard.Length == 0 || elementHazard[currentElementIndex] == null) return;
 
-        EnemyData activeData = elementEnemies[currentElementIndex];
+        HazardData activeData = elementHazard[currentElementIndex];
 
-        GameObject enemyObj = Instantiate(activeData.enemyPrefab, spawnPoint.position, Quaternion.identity);
+        if (type  == HazardType.trap)
+        {
+            GameObject trapObj = Instantiate(activeData.trapPrefab, spawnPoint.position, Quaternion.identity);
 
-        if (enemyObj.TryGetComponent<EnemyBase>(out EnemyBase enemyBase))
-            enemyBase.Initialize(activeData);
+            if (trapObj.TryGetComponent<HazardBase>(out HazardBase trapBase))
+                trapBase.Initialize(activeData);
+        }
+        else
+        {
+            GameObject enemyObj = Instantiate(activeData.enemyPrefab, spawnPoint.position, Quaternion.identity);
+
+            if (enemyObj.TryGetComponent<HazardBase>(out HazardBase enemyBase))
+                enemyBase.Initialize(activeData);
+        }
     }
 }

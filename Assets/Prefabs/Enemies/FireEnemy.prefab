@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1862007017330647181}
   - component: {fileID: 1389884009874363626}
   - component: {fileID: 4545593905579175349}
-  - component: {fileID: 4937287394256941225}
+  - component: {fileID: 8744808232529970525}
   - component: {fileID: 8891983406327709155}
   m_Layer: 0
   m_Name: FireEnemy
@@ -114,7 +114,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &4937287394256941225
+--- !u!114 &8744808232529970525
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -123,9 +123,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 2648150273604700785}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99c6de20e5432ed4bbd1771bf07b33d1, type: 3}
+  m_Script: {fileID: 11500000, guid: 26d03dbe68dbfeb4aae1ba016969be6a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBehavior
+  m_EditorClassIdentifier: Assembly-CSharp::HazardBase
   currentHealth: 0
   enemyData: {fileID: 0}
   canAttack: 0
@@ -142,3 +142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0405a9f5bd5217342a747dc69868afa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FireEnemy
+  currentHealth: 0
+  enemyData: {fileID: 11400000, guid: ece8eda4e7c4d40499ed780d2535ec1a, type: 2}
+  canAttack: 0
+  shootingCooldown: 0

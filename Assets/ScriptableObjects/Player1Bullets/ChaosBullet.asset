@@ -10,12 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 360695d443fd33b4d95c7954fbbf5086, type: 3}
-  m_Name: IceBullet
+  m_Name: ChaosBullet
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  elementName: Ice
-  bulletPrefab: {fileID: 4772035402271233828, guid: ef9966ec20e3a22459a812d17623b944, type: 3}
-  speed: 60
+  elementName: Chaos
+  bulletPrefab: {fileID: 1534112386150796721, guid: 46981c18a6bf4dc4baa9581ea5619e3b, type: 3}
+  speed: 40
   damage: 2
-  shootingRate: 2
+  shootingRate: 0.8
   lifespan: 3
-  gravity: 0

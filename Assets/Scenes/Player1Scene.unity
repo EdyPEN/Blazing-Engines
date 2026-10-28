@@ -346,7 +346,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4937287394256941225, guid: cb41e14a368ff744499a0777350a2f81, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -437,7 +438,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30b431773b7d900458c9059000e6f49e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  elementEnemies: []
+  type: 1
+  elementHazard: []
   currentElementIndex: 0
   spawnPoint: {fileID: 0}
 --- !u!4 &1216294448
