@@ -22,20 +22,14 @@ public class EnemySpawner : MonoBehaviour
         if (elementHazard.Length == 0 || elementHazard[currentElementIndex] == null) return;
 
         HazardData activeData = elementHazard[currentElementIndex];
+        GameObject hazardObj = null;
 
-        if (type  == HazardType.trap)
-        {
-            GameObject trapObj = Instantiate(activeData.trapPrefab, spawnPoint.position, Quaternion.identity);
-
-            if (trapObj.TryGetComponent<HazardBase>(out HazardBase trapBase))
-                trapBase.Initialize(activeData);
-        }
+        if (type == HazardType.trap)
+            hazardObj = Instantiate(activeData.trapPrefab, spawnPoint.position, Quaternion.identity);
         else
-        {
-            GameObject enemyObj = Instantiate(activeData.enemyPrefab, spawnPoint.position, Quaternion.identity);
+            hazardObj = Instantiate(activeData.enemyPrefab, spawnPoint.position, Quaternion.identity);
 
-            if (enemyObj.TryGetComponent<HazardBase>(out HazardBase enemyBase))
-                enemyBase.Initialize(activeData);
-        }
+        if (hazardObj.TryGetComponent<HazardBase>(out HazardBase hazardBase))
+            hazardBase.Initialize(activeData, type);
     }
 }

@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class IceEnemy : HazardBase
@@ -13,12 +12,17 @@ public class IceEnemy : HazardBase
     // Update is called once per frame
     void Update()
     {
-        
+
+    }
+
+    protected override void Attack()
+    {
+        Debug.Log("Ice Attacked");
     }
 
     protected override void DeathAction()
     {
         // base.DeathAction();
-        Debug.Log("Fire Died");
+        Debug.Log("Ice Died");
     }
 }

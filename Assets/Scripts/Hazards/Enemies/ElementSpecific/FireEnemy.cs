@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class FireEnemy : HazardBase
@@ -14,6 +13,11 @@ public class FireEnemy : HazardBase
     void Update()
     {
         
+    }
+
+    protected override void Attack()
+    {
+        Debug.Log("Fire Attacked");
     }
 
     protected override void DeathAction()

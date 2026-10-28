@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class LightningEnemy : HazardBase
@@ -13,12 +12,17 @@ public class LightningEnemy : HazardBase
     // Update is called once per frame
     void Update()
     {
-        
+
+    }
+
+    protected override void Attack()
+    {
+        Debug.Log("Lightning Attacked");
     }
 
     protected override void DeathAction()
     {
         // base.DeathAction();
-        Debug.Log("Fire Died");
+        Debug.Log("Lightning Died");
     }
 }
