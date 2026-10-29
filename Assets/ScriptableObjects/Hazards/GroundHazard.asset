@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dce565564993bae428ba6471dd86566f, type: 3}
-  m_Name: FireEnemy
+  m_Name: GroundHazard
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  elementName: Fire
-  elementWeakness: Ground
-  enemyPrefab: {fileID: 0}
+  elementName: Ground
+  elementWeakness: Chaos
+  enemyPrefab: {fileID: 2648150273604700785, guid: b8b41c1c01daeda4f959f8870e3343b8, type: 3}
   trapPrefab: {fileID: 0}
-  health: 0
-  damage: 0
+  health: 20
+  damage: 20
   attackRate: 0

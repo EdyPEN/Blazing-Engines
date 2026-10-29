@@ -25,7 +25,7 @@ public class CameraMovemnt : MonoBehaviour
     }
     public float MapSpeedToRange(float outputMin, float outputMax)
     {
-        float speedRatio = Mathf.InverseLerp(player1Script.minSpeed, player1Script.maxSpeed, player1Script.currentSpeed);
+        float speedRatio = Mathf.InverseLerp(player1Script.minSpeed, player1Script.maxBoostedSpeed, player1Script.currentSpeed);
 
         return Mathf.Lerp(outputMin, outputMax, speedRatio);
     }

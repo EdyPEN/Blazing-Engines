@@ -12,10 +12,9 @@ GameObject:
   - component: {fileID: 1862007017330647181}
   - component: {fileID: 1389884009874363626}
   - component: {fileID: 4545593905579175349}
-  - component: {fileID: 8744808232529970525}
-  - component: {fileID: 8891983406327709155}
+  - component: {fileID: -4873106519575444742}
   m_Layer: 0
-  m_Name: FireEnemy
+  m_Name: ChaosEnemy
   m_TagString: ElementalHazard
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 2648150273604700785}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: -191}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -69,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f0b47d89898c71149892fb5519eda14a, type: 2}
+  - {fileID: 2100000, guid: 7ac576c113ef7e14c9fa02d84eb7b016, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -108,13 +107,13 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8744808232529970525
+--- !u!114 &-4873106519575444742
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -123,26 +122,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 2648150273604700785}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26d03dbe68dbfeb4aae1ba016969be6a, type: 3}
+  m_Script: {fileID: 11500000, guid: 9d7dd372fb575314aa7b45a9f197806f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HazardBase
+  m_EditorClassIdentifier: Assembly-CSharp::ChaosEnemy
+  data: {fileID: 11400000, guid: d7439ba0ddabca3458293a3f7b1bbf24, type: 2}
+  attackCooldown: 0
   currentHealth: 0
-  enemyData: {fileID: 0}
-  canAttack: 0
-  shootingCooldown: 0
---- !u!114 &8891983406327709155
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2648150273604700785}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0405a9f5bd5217342a747dc69868afa3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FireEnemy
-  currentHealth: 0
-  enemyData: {fileID: 11400000, guid: ece8eda4e7c4d40499ed780d2535ec1a, type: 2}
-  canAttack: 0
-  shootingCooldown: 0

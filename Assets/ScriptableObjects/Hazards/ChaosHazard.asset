@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dce565564993bae428ba6471dd86566f, type: 3}
-  m_Name: ChaosEnemy
+  m_Name: ChaosHazard
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   elementName: Chaos
   elementWeakness: Lightning
-  enemyPrefab: {fileID: 0}
+  enemyPrefab: {fileID: 2648150273604700785, guid: 9f5a40d9bb7033247a92c1429fd3a9be, type: 3}
   trapPrefab: {fileID: 0}
-  health: 0
-  damage: 0
+  health: 6
+  damage: 5
   attackRate: 0

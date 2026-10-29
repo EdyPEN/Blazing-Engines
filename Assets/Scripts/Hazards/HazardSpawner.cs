@@ -1,27 +1,32 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class EnemySpawner : MonoBehaviour
+public class HazardSpawner : MonoBehaviour
 {
     public enum HazardType { trap, enemy };
     public HazardType type;
-    public HazardData[] elementHazard;
+    public HazardData[] elementHazardData;
     public int currentElementIndex = 0;
     public Transform spawnPoint;
 
+    [Header("Testing")] public bool spawn;
+
     void Update()
     {
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        if (spawn)
         {
             SpawnHazardOfCurrentElement();
+            spawn = false;
         }
     }
 
     void SpawnHazardOfCurrentElement()
     {
-        if (elementHazard.Length == 0 || elementHazard[currentElementIndex] == null) return;
+        currentElementIndex = Mathf.Clamp(currentElementIndex, 0, elementHazardData.Length - 1);
 
-        HazardData activeData = elementHazard[currentElementIndex];
+        if (elementHazardData.Length == 0 || elementHazardData[currentElementIndex] == null) return;
+
+        HazardData activeData = elementHazardData[currentElementIndex];
         GameObject hazardObj = null;
 
         if (type == HazardType.trap)
@@ -30,6 +35,6 @@ public class EnemySpawner : MonoBehaviour
             hazardObj = Instantiate(activeData.enemyPrefab, spawnPoint.position, Quaternion.identity);
 
         if (hazardObj.TryGetComponent<HazardBase>(out HazardBase hazardBase))
-            hazardBase.Initialize(activeData, type);
+            hazardBase.Initialize(type);
     }
 }

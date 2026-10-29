@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,14 +11,19 @@ public class Player1Movement : MonoBehaviour
     [SerializeField] Rigidbody rb;
 
     public float maxSpeed;
+    public float maxBoostedSpeed;
     public float minSpeed;
     public float currentSpeed;
     public float roadOffset;
 
     [SerializeField] float acceleration;
     [SerializeField] float deceleration;
+    [SerializeField] float boostedDeceleration;
+    [SerializeField] float naturalDeceleration;
     [SerializeField] float steeringRange;
     [SerializeField] float steerSpeed;
+
+    private float currentBoost;
 
     private void Start()
     {
@@ -27,7 +33,8 @@ public class Player1Movement : MonoBehaviour
 
     void Update()
     {
-        HandleInput();
+        Acceleration();
+
         MoveCar();
 
         Testing();
@@ -48,15 +55,27 @@ public class Player1Movement : MonoBehaviour
         strafeInput = context.ReadValue<Vector2>();
     }
 
-    void HandleInput()
+    void Acceleration()
     {
-        // Acceeleration and deceleration
-        if (accelerationInput)
-            currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.deltaTime);
-        else if (decelerationInput)
-            currentSpeed = Mathf.MoveTowards(currentSpeed, minSpeed, deceleration * Time.deltaTime);
+        if (currentBoost == 0 && currentSpeed <= maxSpeed)
+        {
+            if (accelerationInput)
+                currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.deltaTime);
+            else if (decelerationInput)
+                currentSpeed = Mathf.MoveTowards(currentSpeed, minSpeed, deceleration * Time.deltaTime);
+            else
+                currentSpeed = Mathf.MoveTowards(currentSpeed, minSpeed, naturalDeceleration * Time.deltaTime);
+
+            currentSpeed = Mathf.Clamp(currentSpeed, minSpeed, maxSpeed);
+        }
+        else if (currentBoost == 0)
+            currentSpeed = Mathf.MoveTowards(currentSpeed, minSpeed, boostedDeceleration * Time.deltaTime);
         else
-            currentSpeed = Mathf.MoveTowards(currentSpeed, minSpeed, deceleration / 4 * Time.deltaTime);
+        {
+            currentSpeed = Mathf.MoveTowards(currentSpeed, maxBoostedSpeed, currentBoost * Time.deltaTime);
+            currentSpeed = Mathf.Clamp(currentSpeed, minSpeed, maxBoostedSpeed);
+        }
+
     }
 
     void MoveCar()
@@ -71,12 +90,27 @@ public class Player1Movement : MonoBehaviour
             horizontalMovement = 0f;
         }
 
+
         rb.linearVelocity = new Vector3(horizontalMovement, rb.linearVelocity.y, currentSpeed);
 
         if (transform.position.x < minX || transform.position.x > maxX)
         {
             transform.position = new Vector3(Mathf.Clamp(transform.position.x, minX, maxX), transform.position.y, transform.position.z);
         }
+    }
+
+    public void Boosting(float boostDuration, float boostStrength)
+    {
+        StartCoroutine(BoostRoutine(boostDuration, boostStrength));
+    }
+
+    public IEnumerator BoostRoutine(float boostDuration, float boostStrength)
+    {
+        currentBoost = boostStrength;
+
+        yield return new WaitForSeconds(boostDuration);
+
+        currentBoost = 0;
     }
 
     void Testing()

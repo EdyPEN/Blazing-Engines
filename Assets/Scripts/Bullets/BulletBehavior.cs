@@ -22,7 +22,7 @@ public class BulletBehavior : MonoBehaviour
         Destroy(gameObject, data.lifespan);
     }
 
-    void OnCollisionEnter(Collision collision)
+    void OnTriggerEnter(Collider collision)
     {
         if (collision.gameObject.CompareTag("Player"))
             return;

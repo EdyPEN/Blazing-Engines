@@ -1,21 +1,19 @@
 using UnityEngine;
-using static EnemySpawner;
+using static HazardSpawner;
 
 public class HazardBase : MonoBehaviour, IDamageable
 {
-    private HazardData data;
-    public HazardData hazardData;
-    public HazardType type;
+    public HazardData data;
+    private HazardType type;
 
     public float attackCooldown;
     public int currentHealth;
 
-    public void Initialize(HazardData hazardData, HazardType hazardType)
+    public void Initialize(HazardType hazardType)
     {
-        data = hazardData;
-        currentHealth = hazardData.health;
+        currentHealth = data.health;
         type = hazardType;
-        attackCooldown = hazardData.attackRate;
+        attackCooldown = data.attackRate;
     }
 
     void Update()
@@ -27,14 +25,16 @@ public class HazardBase : MonoBehaviour, IDamageable
         if (attackCooldown <= 0)
         {
             Attack();
-            attackCooldown = hazardData.attackRate;
+            attackCooldown = data.attackRate;
         }
     }
 
     public void TakeDamage(BulletData bulletData)
     {
         if (bulletData.elementName == data.elementWeakness)
+        {
             DeathAction();
+        }
         else
             currentHealth -= bulletData.damage;
 
