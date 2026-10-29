@@ -18,4 +18,4 @@ MonoBehaviour:
   trapPrefab: {fileID: 0}
   health: 10
   damage: 10
-  attackRate: 0
+  attackRate: 2.5

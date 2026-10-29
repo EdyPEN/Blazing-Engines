@@ -12,7 +12,8 @@ public class ChaosEnemy : HazardBase
     // Update is called once per frame
     void Update()
     {
-
+        base.Update();
+        Debug.Log("Chaos Update");
     }
 
     protected override void Attack()
