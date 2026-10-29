@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class HazardSpawner : MonoBehaviour
 {
@@ -8,6 +7,7 @@ public class HazardSpawner : MonoBehaviour
     public HazardData[] elementHazardData;
     public int currentElementIndex = 0;
     public Transform spawnPoint;
+    public GameObject player1;
 
     [Header("Testing")] public bool spawn;
 
@@ -35,6 +35,12 @@ public class HazardSpawner : MonoBehaviour
             hazardObj = Instantiate(activeData.enemyPrefab, spawnPoint.position, Quaternion.identity);
 
         if (hazardObj.TryGetComponent<HazardBase>(out HazardBase hazardBase))
-            hazardBase.Initialize(type);
+            hazardBase.Initialize(type, player1);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+            player1 = other.gameObject;
     }
 }

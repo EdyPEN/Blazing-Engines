@@ -21,7 +21,12 @@ public class CameraMovemnt : MonoBehaviour
         float targetFOV = MapSpeedToRange(minFOV, maxFOV);
         camera.fieldOfView = targetFOV;
         
-        transform.position = new Vector3(player1Script.roadOffset, player1.transform.position.y + cameraOffset.y, player1.transform.position.z + cameraOffset.z);
+        transform.position = new Vector3
+        (
+            player1Script.roadOffset,
+            player1.transform.position.y + cameraOffset.y,
+            player1.transform.position.z + cameraOffset.z
+        );
     }
     public float MapSpeedToRange(float outputMin, float outputMax)
     {

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1389884009874363626}
   - component: {fileID: 4545593905579175349}
   - component: {fileID: -4873106519575444742}
+  - component: {fileID: 6860009492039607007}
   m_Layer: 0
   m_Name: ChaosEnemy
   m_TagString: ElementalHazard
@@ -126,5 +127,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChaosEnemy
   data: {fileID: 11400000, guid: d7439ba0ddabca3458293a3f7b1bbf24, type: 2}
-  attackCooldown: 0
+  type: 1
   currentHealth: 0
+  attackCooldown: 0
+  distanceFromPlayer: {x: 0, y: 4, z: 5}
+  player1Transform: {fileID: 0}
+--- !u!54 &6860009492039607007
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2648150273604700785}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 1
+  m_Constraints: 112
+  m_CollisionDetection: 1
