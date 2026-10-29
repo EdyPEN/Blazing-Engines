@@ -4,25 +4,36 @@ using UnityEngine.InputSystem;
 
 public class Player1Shooting : MonoBehaviour
 {
-    public BulletData[] elementBullets;
+    public BulletData[] elementBulletsData;
     public int currentElementIndex = 0;
     public Transform shootingPoint;
+    public float shootingCooldown;
 
     void Update()
     {
-        // Example: Cycle through elements using scroll wheel or number keys 1-5
         HandleElementSwitching();
 
-        // Check if player shoots
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        if (elementBulletsData.Length == 0 || elementBulletsData[currentElementIndex] == null) return;
+
+        ShootingCooldown();
+
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && shootingCooldown <= 0)
         {
             ShootCurrentElement();
+            shootingCooldown = elementBulletsData[currentElementIndex].shootingRate;
+        }
+    }
+    void ShootingCooldown()
+    {
+        if (shootingCooldown > 0)
+        {
+            shootingCooldown -= Time.deltaTime;
+            shootingCooldown = Mathf.Clamp(shootingCooldown, 0f, elementBulletsData[currentElementIndex].shootingRate);
         }
     }
 
     void HandleElementSwitching()
     {
-        // Quick keyboard check for elements 1 through 5
         if (Keyboard.current != null)
         {
             if (Keyboard.current.digit1Key.wasPressedThisFrame) currentElementIndex = 0;
@@ -32,14 +43,13 @@ public class Player1Shooting : MonoBehaviour
             if (Keyboard.current.digit5Key.wasPressedThisFrame) currentElementIndex = 4;
         }
 
-        currentElementIndex = Mathf.Clamp(currentElementIndex, 0, elementBullets.Length - 1);
+        currentElementIndex = Mathf.Clamp(currentElementIndex, 0, elementBulletsData.Length - 1);
     }
 
     void ShootCurrentElement()
     {
-        if (elementBullets.Length == 0 || elementBullets[currentElementIndex] == null) return;
 
-        BulletData activeData = elementBullets[currentElementIndex];
+        BulletData activeData = elementBulletsData[currentElementIndex];
 
         Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
         Ray ray = Camera.main.ScreenPointToRay(mouseScreenPosition);

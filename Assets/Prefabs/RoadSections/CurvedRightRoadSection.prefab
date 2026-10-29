@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1816915542645443734
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2671252654571292537}
+  m_Layer: 0
+  m_Name: StartPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2671252654571292537
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1816915542645443734}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.015, y: 0, z: -1.12}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3264452606777536012}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3939761643521420343
 GameObject:
   m_ObjectHideFlags: 0
@@ -32,7 +63,9 @@ Transform:
   m_LocalPosition: {x: 14.8, y: 0.1, z: -184}
   m_LocalScale: {x: 0.5818038, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2671252654571292537}
+  - {fileID: 1118333143856576064}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5561017113593778719
@@ -64,23 +97,23 @@ MonoBehaviour:
   - m_EditModeType: 1
     m_Knots:
     - Position:
-        x: 0.01346302
+        x: 0
         y: 0.000000095151336
         z: -0.9965973
       TangentIn:
-        x: -0
-        y: -0
-        z: -1.1834064
+        x: 0
+        y: 0
+        z: -1.1834424
       TangentOut:
         x: 0
         y: 0
-        z: 1.1834064
+        z: 1.1834424
       Rotation:
         value:
-          x: 1.2370113e-11
-          y: 0.013098908
-          z: 9.442812e-10
-          w: 0.9999143
+          x: 3.469447e-18
+          y: -3.2751918e-27
+          z: 9.440098e-10
+          w: 1
     - Position:
         x: 0.323463
         y: 0.000000095151336
@@ -88,17 +121,17 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -3.5997286
+        z: -3.599855
       TangentOut:
         x: 0
         y: 0
-        z: 3.02223
+        z: 3.0222895
       Rotation:
         value:
-          x: 2.843793e-11
-          y: 0.024544885
-          z: 0.000000001158257
-          w: 0.9996987
+          x: 2.8767131e-11
+          y: 0.024829103
+          z: 0.000000001158248
+          w: 0.99969167
     - Position:
         x: 0.9234631
         y: 0.000000095151336
@@ -280,7 +313,7 @@ MonoBehaviour:
           z: 0.000000034433302
           w: 0.99995136
     m_MetaData:
-    - Mode: 0
+    - Mode: 3
       Tension: 0.5
     - Mode: 0
       Tension: 0.5
@@ -403,3 +436,34 @@ MonoBehaviour:
     - rid: 1676013489109336071
       type: {class: Road, ns: UnityEngine.Splines.ExtrusionShapes, asm: Unity.Splines}
       data: 
+--- !u!1 &7226352013952185478
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1118333143856576064}
+  m_Layer: 0
+  m_Name: EndPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1118333143856576064
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7226352013952185478}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.474, y: 0, z: 108.59}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3264452606777536012}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &630972925080244347
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 19700824196903092}
+  - component: {fileID: 1268217770146826455}
+  m_Layer: 0
+  m_Name: RoadGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &19700824196903092
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 630972925080244347}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 13.67, y: -0.4, z: -119}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1268217770146826455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 630972925080244347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 456e2474c5e93a74bb54ac22abfb9c5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  presets:
+  - prefab: {fileID: 8333035660302723110, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
+    weight: 10
+  - prefab: {fileID: 2518142503804204966, guid: da05c63845671c9468ac15626c5713ce, type: 3}
+    weight: 1
+  - prefab: {fileID: 4250087652765413994, guid: b1b51840668b8504a81cedeea25b4f31, type: 3}
+    weight: 1
+  - prefab: {fileID: 633434660088374542, guid: 838dfd42e5c741f49aa78d9415d1b6e2, type: 3}
+    weight: 1
+  - prefab: {fileID: 5889005233883992764, guid: 63f267e49d2a98f4b9a4057165ee3634, type: 3}
+    weight: 1
+  - prefab: {fileID: 1590749861712914293, guid: b9df87ce0c27d0c4298b60a953c5198e, type: 3}
+    weight: 1
+  - prefab: {fileID: 3939761643521420343, guid: 82a04356597f45e4eae2762578106e71, type: 3}
+    weight: 1
+  startSection: {fileID: 0}
+  totalSections: 20
+  heightOffset: 0.1
+  overlap: 0.02
