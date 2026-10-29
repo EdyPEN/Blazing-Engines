@@ -130,7 +130,7 @@ MonoBehaviour:
   type: 1
   currentHealth: 0
   attackCooldown: 0
-  distanceFromPlayer: {x: 0, y: 0, z: 0}
+  distanceFromPlayer: {x: 0, y: 2, z: 10}
   player1Transform: {fileID: 0}
 --- !u!54 &7063823388973809994
 Rigidbody:
