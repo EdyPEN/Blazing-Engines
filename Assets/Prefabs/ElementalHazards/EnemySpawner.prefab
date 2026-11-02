@@ -159,12 +159,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   type: 1
   elementHazardData:
-  - {fileID: 11400000, guid: d7439ba0ddabca3458293a3f7b1bbf24, type: 2}
   - {fileID: 11400000, guid: ece8eda4e7c4d40499ed780d2535ec1a, type: 2}
-  - {fileID: 11400000, guid: c4e47a7650017bc4fbd47f38263679b7, type: 2}
   - {fileID: 11400000, guid: c247da396882c7b4f8604992ee5f1bfe, type: 2}
   - {fileID: 11400000, guid: 8a914dd3419419448ab92b520fcff4c3, type: 2}
-  currentElementIndex: 0
+  - {fileID: 11400000, guid: d7439ba0ddabca3458293a3f7b1bbf24, type: 2}
+  - {fileID: 11400000, guid: c4e47a7650017bc4fbd47f38263679b7, type: 2}
+  currentElement: 0
   spawnPoint: {fileID: 4904903533073124554}
   player1: {fileID: 0}
   spawn: 0

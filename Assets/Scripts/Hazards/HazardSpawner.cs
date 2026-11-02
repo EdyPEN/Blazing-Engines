@@ -1,11 +1,12 @@
 using UnityEngine;
+using static ElementsScript;
 
 public class HazardSpawner : MonoBehaviour
 {
     public enum HazardType { trap, enemy };
     public HazardType type;
     public HazardData[] elementHazardData;
-    public int currentElementIndex = 0;
+    public Elements currentElement;
     public Transform spawnPoint;
     public GameObject player1;
 
@@ -22,11 +23,9 @@ public class HazardSpawner : MonoBehaviour
 
     void SpawnHazardOfCurrentElement()
     {
-        currentElementIndex = Mathf.Clamp(currentElementIndex, 0, elementHazardData.Length - 1);
+        if (elementHazardData.Length == 0 || elementHazardData[((int)currentElement)] == null) return;
 
-        if (elementHazardData.Length == 0 || elementHazardData[currentElementIndex] == null) return;
-
-        HazardData activeData = elementHazardData[currentElementIndex];
+        HazardData activeData = elementHazardData[((int)currentElement)];
         GameObject hazardObj = null;
 
         if (type == HazardType.trap)

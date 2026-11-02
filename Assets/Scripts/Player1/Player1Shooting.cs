@@ -1,11 +1,11 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static ElementsScript;
 
 public class Player1Shooting : MonoBehaviour
 {
     public BulletData[] elementBulletsData;
-    public int currentElementIndex = 0;
+    public Elements currentElement;
     public Transform shootingPoint;
     public float shootingCooldown;
 
@@ -13,14 +13,14 @@ public class Player1Shooting : MonoBehaviour
     {
         HandleElementSwitching();
 
-        if (elementBulletsData.Length == 0 || elementBulletsData[currentElementIndex] == null) return;
+        if (elementBulletsData.Length == 0 || elementBulletsData[((int)currentElement)] == null) return;
 
         ShootingCooldown();
 
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && shootingCooldown <= 0)
         {
             ShootCurrentElement();
-            shootingCooldown = elementBulletsData[currentElementIndex].shootingRate;
+            shootingCooldown = elementBulletsData[(int)currentElement].shootingRate;
         }
     }
     void ShootingCooldown()
@@ -28,7 +28,7 @@ public class Player1Shooting : MonoBehaviour
         if (shootingCooldown > 0)
         {
             shootingCooldown -= Time.deltaTime;
-            shootingCooldown = Mathf.Clamp(shootingCooldown, 0f, elementBulletsData[currentElementIndex].shootingRate);
+            shootingCooldown = Mathf.Clamp(shootingCooldown, 0f, elementBulletsData[(int)currentElement].shootingRate);
         }
     }
 
@@ -36,20 +36,18 @@ public class Player1Shooting : MonoBehaviour
     {
         if (Keyboard.current != null)
         {
-            if (Keyboard.current.digit1Key.wasPressedThisFrame) currentElementIndex = 0;
-            if (Keyboard.current.digit2Key.wasPressedThisFrame) currentElementIndex = 1;
-            if (Keyboard.current.digit3Key.wasPressedThisFrame) currentElementIndex = 2;
-            if (Keyboard.current.digit4Key.wasPressedThisFrame) currentElementIndex = 3;
-            if (Keyboard.current.digit5Key.wasPressedThisFrame) currentElementIndex = 4;
+            if (Keyboard.current.digit1Key.wasPressedThisFrame) currentElement = Elements.Fire;
+            if (Keyboard.current.digit2Key.wasPressedThisFrame) currentElement = Elements.Ice;
+            if (Keyboard.current.digit3Key.wasPressedThisFrame) currentElement = Elements.Lightning;
+            if (Keyboard.current.digit4Key.wasPressedThisFrame) currentElement = Elements.Chaos;
+            if (Keyboard.current.digit5Key.wasPressedThisFrame) currentElement = Elements.Ground;
         }
-
-        currentElementIndex = Mathf.Clamp(currentElementIndex, 0, elementBulletsData.Length - 1);
     }
 
     void ShootCurrentElement()
     {
 
-        BulletData activeData = elementBulletsData[currentElementIndex];
+        BulletData activeData = elementBulletsData[((int)currentElement)];
 
         Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
         Ray ray = Camera.main.ScreenPointToRay(mouseScreenPosition);
