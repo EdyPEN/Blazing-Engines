@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 1816915542645443734}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.015, y: 0, z: -1.12}
+  m_LocalPosition: {x: 0.01, y: 0, z: -0.96}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -98,7 +98,7 @@ MonoBehaviour:
     m_Knots:
     - Position:
         x: 0
-        y: 0.000000095151336
+        y: 0
         z: -0.9965973
       TangentIn:
         x: 0
@@ -116,7 +116,7 @@ MonoBehaviour:
           w: 1
     - Position:
         x: 0.323463
-        y: 0.000000095151336
+        y: 0
         z: 10.833405
       TangentIn:
         x: -0
@@ -128,13 +128,13 @@ MonoBehaviour:
         z: 3.0222895
       Rotation:
         value:
-          x: 2.8767131e-11
+          x: 2.8767122e-11
           y: 0.024829103
-          z: 0.000000001158248
+          z: 0.0000000011582476
           w: 0.99969167
     - Position:
         x: 0.9234631
-        y: 0.000000095151336
+        y: 0
         z: 19.153397
       TangentIn:
         x: -0
@@ -146,13 +146,13 @@ MonoBehaviour:
         z: 3.4307454
       Rotation:
         value:
-          x: 0.00000023109088
+          x: 0.00000000931583
           y: 0.21604413
-          z: -0.0000000069704145
+          z: 0.00000004210169
           w: 0.97638357
     - Position:
         x: 9.63227
-        y: -0.000010223508
+        y: 0
         z: 27.627548
       TangentIn:
         x: -0
@@ -164,13 +164,13 @@ MonoBehaviour:
         z: 4.3617067
       Rotation:
         value:
-          x: 0.00000011869691
+          x: 0.00000006005821
           y: 0.39500454
-          z: 0.000000114467085
+          z: 0.00000013967997
           w: 0.9186792
     - Position:
         x: 19.49141
-        y: -0.0000022541062
+        y: 0
         z: 36.730835
       TangentIn:
         x: -0
@@ -182,13 +182,13 @@ MonoBehaviour:
         z: 4.3564596
       Rotation:
         value:
-          x: -0.000000079227654
+          x: -0.00000002883418
           y: 0.3192205
-          z: -0.000000068626186
+          z: -0.00000008560098
           w: 0.94768053
     - Position:
         x: 25.53248
-        y: -0.000007338367
+        y: 0
         z: 48.495316
       TangentIn:
         x: -0
@@ -200,13 +200,13 @@ MonoBehaviour:
         z: 4.4920835
       Rotation:
         value:
-          x: 0.00000025896063
+          x: 0.0000000036106667
           y: 0.12101576
-          z: -0.0000000015131084
+          z: 0.000000029617057
           w: 0.9926506
     - Position:
         x: 25.68523
-        y: -0.00001601486
+        y: 0
         z: 62.556778
       TangentIn:
         x: -0
@@ -218,13 +218,13 @@ MonoBehaviour:
         z: 3.3316042
       Rotation:
         value:
-          x: -0.00000029665222
+          x: -0.000000010757558
           y: -0.09885124
-          z: 0.00000007989262
+          z: 0.000000108292724
           w: 0.99510217
     - Position:
         x: 22.02346
-        y: 0.000000095151336
+        y: 0
         z: 71.0534
       TangentIn:
         x: -0
@@ -236,13 +236,13 @@ MonoBehaviour:
         z: 3.92563
       Rotation:
         value:
-          x: -0.00000045460655
+          x: -0.000000031283466
           y: -0.2780821
-          z: -0.000000014492324
+          z: 0.00000010806003
           w: 0.9605573
     - Position:
         x: 13.42346
-        y: 0.000000095151336
+        y: 0
         z: 80.8534
       TangentIn:
         x: -0
@@ -254,13 +254,13 @@ MonoBehaviour:
         z: 4.3505583
       Rotation:
         value:
-          x: -0.0000000010373085
+          x: -0.0000000010373084
           y: -0.44486338
-          z: 0.000000002088308
+          z: 0.0000000020883077
           w: 0.8955984
     - Position:
         x: 1.323463
-        y: 0.000000095151336
+        y: 0
         z: 86.6534
       TangentIn:
         x: -0
@@ -278,7 +278,7 @@ MonoBehaviour:
           w: 0.9443342
     - Position:
         x: -0.176537
-        y: 0.000000095151336
+        y: 0
         z: 93.4534
       TangentIn:
         x: -0
@@ -290,13 +290,13 @@ MonoBehaviour:
         z: 4.070906
       Rotation:
         value:
-          x: -8.56168e-20
+          x: 2.902337e-18
           y: -0.059176747
-          z: 1.4442624e-18
+          z: -4.8959272e-17
           w: 0.9982475
     - Position:
         x: -0.4765368
-        y: 0.000000095151336
+        y: 0
         z: 108.6534
       TangentIn:
         x: -0
@@ -461,7 +461,7 @@ Transform:
   m_GameObject: {fileID: 7226352013952185478}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.474, y: 0, z: 108.59}
+  m_LocalPosition: {x: -0.474, y: 0, z: 108.644}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
