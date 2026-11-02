@@ -12,7 +12,7 @@ public class LightningEnemy : HazardBase
     // Update is called once per frame
     void Update()
     {
-
+        base.Update();
     }
 
     protected override void Attack()

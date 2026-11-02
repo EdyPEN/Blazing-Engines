@@ -5,6 +5,7 @@ using static ElementsScript;
 public class HazardData : ScriptableObject
 {
     public Elements elementName;
+    public Elements elementResistance;
     public Elements elementWeakness;
     public GameObject enemyPrefab;
     public GameObject trapPrefab;

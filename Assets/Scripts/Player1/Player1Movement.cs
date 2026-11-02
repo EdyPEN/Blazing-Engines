@@ -23,6 +23,9 @@ public class Player1Movement : MonoBehaviour
     [SerializeField] float steeringRange;
     [SerializeField] float steerSpeed;
 
+    [Header("Testing")]
+    public bool testingReturn;
+
     private float currentBoost;
 
     private void Start()
@@ -37,7 +40,8 @@ public class Player1Movement : MonoBehaviour
 
         MoveCar();
 
-        Testing();
+        if (testingReturn)
+            Testing();
     }
 
     public void OnAcceleration(InputAction.CallbackContext context)

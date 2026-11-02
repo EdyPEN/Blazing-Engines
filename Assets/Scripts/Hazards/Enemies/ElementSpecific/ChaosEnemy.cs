@@ -13,7 +13,6 @@ public class ChaosEnemy : HazardBase
     void Update()
     {
         base.Update();
-        Debug.Log("Chaos Update");
     }
 
     protected override void Attack()
