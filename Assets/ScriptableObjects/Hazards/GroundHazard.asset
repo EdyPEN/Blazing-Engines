@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: GroundHazard
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   elementName: 4
-  elementWeakness: 4
+  elementWeakness: 3
   enemyPrefab: {fileID: 2648150273604700785, guid: b8b41c1c01daeda4f959f8870e3343b8, type: 3}
-  trapPrefab: {fileID: 0}
+  trapPrefab: {fileID: 7525671861508904219, guid: 9f43383b0967f68498face52e0ab47dc, type: 3}
   health: 20
   damage: 20
   attackRate: 0
