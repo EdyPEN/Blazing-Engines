@@ -8,6 +8,12 @@ public class Player1Shooting : MonoBehaviour
     public Elements currentElement;
     public Transform shootingPoint;
     public float shootingCooldown;
+    public Rigidbody playerRigidBody;
+
+    private void Start()
+    {
+        playerRigidBody = GetComponent<Rigidbody>();
+    }
 
     void Update()
     {
