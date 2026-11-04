@@ -1,9 +1,12 @@
+using Unity.Netcode;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Player1Movement : MonoBehaviour
+public class Player1Movement : NetworkBehaviour
 {
+    public Transform spawnPoint;
+
     private bool accelerationInput;
     private bool decelerationInput;
     private Vector2 strafeInput;
