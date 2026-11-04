@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dce565564993bae428ba6471dd86566f, type: 3}
   m_Name: IceHazard
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  elementName: Ice
-  elementWeakness: Fire
+  elementName: 1
+  elementWeakness: 0
   enemyPrefab: {fileID: 2648150273604700785, guid: 120951e7e94213e46ac9dd5423f23618, type: 3}
-  trapPrefab: {fileID: 0}
+  trapPrefab: {fileID: 7843711444007907875, guid: eeaadfad7ad39d84bbc91a49ac7b294e, type: 3}
   health: 2
   damage: 4
   attackRate: 0

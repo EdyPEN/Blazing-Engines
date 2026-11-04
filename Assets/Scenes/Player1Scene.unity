@@ -1037,6 +1037,10 @@ PrefabInstance:
       propertyPath: player1
       value: 
       objectReference: {fileID: 434570110}
+    - target: {fileID: 7576184598973748764, guid: fccf641e175778145a87aa342a4c62e9, type: 3}
+      propertyPath: currentElement
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7993272289397286446, guid: fccf641e175778145a87aa342a4c62e9, type: 3}
       propertyPath: m_Icon
       value: 
@@ -1072,6 +1076,10 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: f0b47d89898c71149892fb5519eda14a, type: 2}
     - target: {fileID: 5684864775717215209, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
       propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5684864775717215209, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: testingReturn
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5902753578562835175, guid: d1225d24063251246a0470f502c0b5c3, type: 3}

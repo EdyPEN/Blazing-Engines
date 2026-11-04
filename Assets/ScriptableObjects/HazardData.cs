@@ -1,10 +1,12 @@
 using UnityEngine;
+using static ElementsScript;
 
 [CreateAssetMenu(fileName = "NewEnemyData", menuName = "ScriptableObjects/Enemy Data")]
 public class HazardData : ScriptableObject
 {
-    public string elementName;
-    public string elementWeakness;
+    public Elements elementName;
+    public Elements elementResistance;
+    public Elements elementWeakness;
     public GameObject enemyPrefab;
     public GameObject trapPrefab;
     public int health;

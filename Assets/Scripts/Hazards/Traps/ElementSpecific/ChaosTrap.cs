@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Player2CameraMovemnt : MonoBehaviour
+public class ChaosTrap : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

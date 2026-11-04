@@ -1,11 +1,7 @@
 using UnityEngine;
 
-public class Player1Element : MonoBehaviour
+public class GroundTrap : MonoBehaviour
 {
-    public enum Player1Elements {Fire, Ice, Lightning, Chaos, Ground}; //Unused for now but will be used later
-
-
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 1327938267380910858}
   - component: {fileID: 4392107293738786723}
   - component: {fileID: 5684864775717215209}
-  - component: {fileID: 8296728682525979079}
   - component: {fileID: 3809376549457204392}
   - component: {fileID: 207238641712055456}
   m_Layer: 0
@@ -193,18 +192,6 @@ MonoBehaviour:
   naturalDeceleration: 0.6
   steeringRange: 5
   steerSpeed: 4
---- !u!114 &8296728682525979079
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 257091622132504299}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: adfb0aa48e6b7cd4291ed9b92b01a5a8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!114 &3809376549457204392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218,12 +205,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   elementBulletsData:
-  - {fileID: 11400000, guid: 70d808f8e3968074d99ac90ef1ce6214, type: 2}
-  - {fileID: 11400000, guid: 53396db4cd25e45438a030adb83b16aa, type: 2}
   - {fileID: 11400000, guid: c124d9638e1b87842ab235fe073d5b3e, type: 2}
   - {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
   - {fileID: 11400000, guid: ab96bc8d95c3ce047a1156b4aadabe4b, type: 2}
-  currentElementIndex: 0
+  - {fileID: 11400000, guid: 70d808f8e3968074d99ac90ef1ce6214, type: 2}
+  - {fileID: 11400000, guid: 53396db4cd25e45438a030adb83b16aa, type: 2}
+  currentElement: 0
   shootingPoint: {fileID: 3201487512245598343}
   shootingCooldown: 0
 --- !u!114 &207238641712055456
