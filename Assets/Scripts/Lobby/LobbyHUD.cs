@@ -5,8 +5,8 @@ using UnityEngine;
 
 public class LobbyHud : MonoBehaviour
 {
-    public static string PlayerName = "ana";
-    const ushort Port = 7777;
+    public static string PlayerName = "gui";
+    const ushort Port = 8888;
     string address = "127.0.0.1", line = "";
 
     void Start()
