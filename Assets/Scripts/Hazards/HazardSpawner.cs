@@ -36,10 +36,4 @@ public class HazardSpawner : MonoBehaviour
         if (hazardObj.TryGetComponent<HazardBase>(out HazardBase hazardBase))
             hazardBase.Initialize(type, player1);
     }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player"))
-            player1 = other.gameObject;
-    }
 }
