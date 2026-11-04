@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4093876866443282573}
   - component: {fileID: 1327938267380910858}
   - component: {fileID: 4392107293738786723}
+  - component: {fileID: 2228249926174866813}
   - component: {fileID: 5684864775717215209}
   - component: {fileID: 3809376549457204392}
   - component: {fileID: 207238641712055456}
@@ -168,6 +169,33 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 1
+--- !u!114 &2228249926174866813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 257091622132504299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 3741295675
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &5684864775717215209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180,6 +208,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 785d81aad6d6424488914505091fce57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  ShowTopMostFoldoutHeaderGroup: 1
   rb: {fileID: 4392107293738786723}
   maxSpeed: 26
   maxBoostedSpeed: 32
@@ -192,6 +221,7 @@ MonoBehaviour:
   naturalDeceleration: 0.6
   steeringRange: 5
   steerSpeed: 4
+  testingReturn: 0
 --- !u!114 &3809376549457204392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,6 +243,7 @@ MonoBehaviour:
   currentElement: 0
   shootingPoint: {fileID: 3201487512245598343}
   shootingCooldown: 0
+  playerRigidBody: {fileID: 0}
 --- !u!114 &207238641712055456
 MonoBehaviour:
   m_ObjectHideFlags: 0

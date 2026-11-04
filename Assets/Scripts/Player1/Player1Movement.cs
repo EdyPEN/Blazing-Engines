@@ -1,8 +1,9 @@
+using Unity.Netcode;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Player1Movement : MonoBehaviour
+public class Player1Movement : NetworkBehaviour
 {
     private bool accelerationInput;
     private bool decelerationInput;
@@ -16,6 +17,8 @@ public class Player1Movement : MonoBehaviour
     public float currentSpeed;
     public float roadOffset;
 
+    private float currentBoost;
+
     [SerializeField] float acceleration;
     [SerializeField] float deceleration;
     [SerializeField] float boostedDeceleration;
@@ -25,8 +28,6 @@ public class Player1Movement : MonoBehaviour
 
     [Header("Testing")]
     public bool testingReturn;
-
-    private float currentBoost;
 
     private void Start()
     {
