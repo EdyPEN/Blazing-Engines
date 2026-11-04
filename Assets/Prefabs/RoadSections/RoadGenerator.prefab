@@ -45,19 +45,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoadGenerator
   presets:
-  - prefab: {fileID: 8333035660302723110, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
+  - prefab: {fileID: 4250087652765413994, guid: b1b51840668b8504a81cedeea25b4f31, type: 3}
     weight: 10
   - prefab: {fileID: 2518142503804204966, guid: da05c63845671c9468ac15626c5713ce, type: 3}
     weight: 1
-  - prefab: {fileID: 4250087652765413994, guid: b1b51840668b8504a81cedeea25b4f31, type: 3}
+  - prefab: {fileID: 5889005233883992764, guid: 63f267e49d2a98f4b9a4057165ee3634, type: 3}
     weight: 1
   - prefab: {fileID: 633434660088374542, guid: 838dfd42e5c741f49aa78d9415d1b6e2, type: 3}
     weight: 1
-  - prefab: {fileID: 5889005233883992764, guid: 63f267e49d2a98f4b9a4057165ee3634, type: 3}
-    weight: 1
-  - prefab: {fileID: 1590749861712914293, guid: b9df87ce0c27d0c4298b60a953c5198e, type: 3}
+  - prefab: {fileID: 8333035660302723110, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
     weight: 1
   - prefab: {fileID: 3939761643521420343, guid: 82a04356597f45e4eae2762578106e71, type: 3}
+    weight: 1
+  - prefab: {fileID: 1590749861712914293, guid: b9df87ce0c27d0c4298b60a953c5198e, type: 3}
     weight: 1
   startSection: {fileID: 0}
   totalSections: 20

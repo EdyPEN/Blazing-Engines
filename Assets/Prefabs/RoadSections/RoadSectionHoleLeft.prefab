@@ -106,35 +106,35 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -2.4807148
+        z: -2.4804552
       TangentOut:
         x: 0
         y: 0
-        z: 2.4807148
+        z: 2.4804552
       Rotation:
         value:
-          x: -0.000000053235247
-          y: -0.007235339
-          z: -3.8518524e-10
-          w: 0.9999739
+          x: 0
+          y: 0
+          z: 0
+          w: 1
     - Position:
-        x: -0.35896683
-        y: 0.0000026412981
+        x: 0
+        y: 0
         z: 24.80455
       TangentIn:
         x: -0
         y: -0
-        z: -2.4807148
+        z: -2.4804552
       TangentOut:
         x: 0
         y: 0
-        z: 2.4807148
+        z: 2.4804552
       Rotation:
         value:
-          x: -0.000000053235247
-          y: -0.007235339
-          z: -3.8518524e-10
-          w: 0.9999739
+          x: 0
+          y: 0
+          z: 0
+          w: 1
     m_MetaData:
     - Mode: 0
       Tension: 0.5
@@ -264,7 +264,7 @@ Transform:
   m_GameObject: {fileID: 4304475902348348348}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 31.867, y: 0.17, z: 25.746}
+  m_LocalPosition: {x: 31.901, y: 0.17, z: 25.746}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -453,35 +453,35 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -3.870506
+        z: -3.870118
       TangentOut:
         x: 0
         y: 0
-        z: 3.870506
+        z: 3.870118
       Rotation:
         value:
-          x: -2.1356586e-10
-          y: 0.99997497
-          z: 0.000000030159693
-          w: 0.007080986
+          x: -4.271209e-10
+          y: 1
+          z: 0
+          w: 0
     - Position:
-        x: 0.5481262
-        y: 0.0000023347238
+        x: 0
+        y: 0
         z: -38.70118
       TangentIn:
         x: -0
         y: -0
-        z: -3.870506
+        z: -3.870118
       TangentOut:
         x: 0
         y: 0
-        z: 3.870506
+        z: 3.870118
       Rotation:
         value:
-          x: -2.135658e-10
-          y: 0.99997497
-          z: 0.000000030159693
-          w: 0.007080986
+          x: 0
+          y: 1
+          z: 0
+          w: 0
     m_MetaData:
     - Mode: 0
       Tension: 0.5
@@ -611,7 +611,7 @@ Transform:
   m_GameObject: {fileID: 8882005430360787712}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 32.115, y: 0.17, z: -58.16}
+  m_LocalPosition: {x: 32.171, y: 0.17, z: -58.189}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
