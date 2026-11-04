@@ -80,7 +80,7 @@ public class Lobby : NetworkBehaviour
             }
 
         NetworkManager.SceneManager
-            .LoadScene("Game", LoadSceneMode.Single);
+            .LoadScene("MainScene", LoadSceneMode.Single);
     }
 
     [Rpc(SendTo.Everyone)]
