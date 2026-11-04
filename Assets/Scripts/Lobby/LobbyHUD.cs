@@ -11,7 +11,7 @@ public class LobbyHud : MonoBehaviour
 
     void Start()
     {
-        .LobbyScene = gameObject.scene.name;
+        //GameManager.LobbyScene = gameObject.scene.name;
     }
 
     void OnGUI()
