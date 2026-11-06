@@ -37,6 +37,7 @@ public class Player1Movement : NetworkBehaviour
 
     void Update()
     {
+        if (!IsOwner) return;
         Acceleration();
 
         MoveCar();
