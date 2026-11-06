@@ -26,9 +26,12 @@ public class GameManager : NetworkBehaviour
     // Server only. Instantiate makes it here; Spawn makes it everywhere.
     void SpawnPlayer(ulong clientId)
     {
-        var player = Instantiate(PlayerPrefab);
-        var net = player.GetComponent<NetworkObject>();
-        net.SpawnAsPlayerObject(clientId);
+        //if (player1)
+        {
+            var player = Instantiate(PlayerPrefab);
+            var net = player.GetComponent<NetworkObject>();
+            net.SpawnAsPlayerObject(clientId);
+        }
     }
 
     // The host left, or we did. Netcode is down, so plain scene loading.
