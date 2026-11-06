@@ -365,6 +365,50 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5902753578562835175, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
   m_PrefabInstance: {fileID: 728542522}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &754251821
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 754251825}
+  - component: {fileID: 754251826}
+  m_Layer: 0
+  m_Name: HUD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &754251825
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 754251821}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.6243, y: -0, z: -77.8559}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &754251826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 754251821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4eb3b91fd74aa9f4184d4cb7b8759724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TempGameHud
 --- !u!1 &787553408
 GameObject:
   m_ObjectHideFlags: 0
@@ -1143,3 +1187,4 @@ SceneRoots:
   - {fileID: 1857097251}
   - {fileID: 787553409}
   - {fileID: 1321416024}
+  - {fileID: 754251825}
