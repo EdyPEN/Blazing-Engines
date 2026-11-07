@@ -59,7 +59,7 @@ public class Player2Camera : MonoBehaviour
 
     void RebuildBoundsIfNeeded()
     {
-        int count = roadGenerator.transform.childCount;
+        int count = roadGenerator.GetGeneratedSectionCount();
         if (count == cachedChildCount) return;
         cachedChildCount = count;
         sectionBounds.Clear();
@@ -67,8 +67,12 @@ public class Player2Camera : MonoBehaviour
         if (roadGenerator.startSection != null)
             sectionBounds.Add(GetBounds(roadGenerator.startSection));
 
-        foreach (Transform section in roadGenerator.transform)
-            sectionBounds.Add(GetBounds(section));
+        for (int i = 0; i < roadGenerator.GetGeneratedSectionCount(); i++)
+        {
+            Transform section = roadGenerator.GetGeneratedSection(i);
+            if (section != null)
+                sectionBounds.Add(GetBounds(section));
+        }
     }
 
     Bounds GetBounds(Transform section)

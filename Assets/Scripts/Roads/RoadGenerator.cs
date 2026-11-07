@@ -17,6 +17,9 @@ public class RoadGenerator : NetworkBehaviour
     public float heightOffset = 0.1f;
     public float overlap = 0.02f;
 
+    private NetworkList<NetworkObjectReference> generatedSectionReferences = new NetworkList<NetworkObjectReference>();
+    private List<Transform> generatedSections = new List<Transform>();
+
     public override void OnNetworkSpawn()
     {
         if (!IsHost) return;
@@ -65,7 +68,29 @@ public class RoadGenerator : NetworkBehaviour
 
             endPos = e.position;
             endRot = e.rotation;
+
+            generatedSections.Add(obj.transform);
+            generatedSectionReferences.Add(obj.GetComponent<NetworkObject>());
         }
+    }
+
+    public Transform GetGeneratedSection(int index)
+    {
+        if (index >= 0 && index < generatedSections.Count)
+            return generatedSections[index];
+
+        if (index >= 0 && index < generatedSectionReferences.Count)
+        {
+            if (generatedSectionReferences[index].TryGet(out NetworkObject netObj))
+                return netObj.transform;
+        }
+
+        return null;
+    }
+
+    public int GetGeneratedSectionCount()
+    {
+        return Mathf.Max(generatedSections.Count, generatedSectionReferences.Count);
     }
 
     Transform FindDeep(Transform parent, string name)
