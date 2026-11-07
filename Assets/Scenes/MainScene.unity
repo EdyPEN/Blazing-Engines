@@ -204,6 +204,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1517441427257030282, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -1517441427257030282, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 652426752
+      objectReference: {fileID: 0}
+    - target: {fileID: -1517441427257030282, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1517441427257030282, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2318002931
+      objectReference: {fileID: 0}
     - target: {fileID: 3102319449871542178, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -1152,6 +1168,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -6962163473255021676, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6962163473255021676, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2312747676
+      objectReference: {fileID: 0}
+    - target: {fileID: -6962163473255021676, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6962163473255021676, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1436959439
+      objectReference: {fileID: 0}
     - target: {fileID: 19700824196903092, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

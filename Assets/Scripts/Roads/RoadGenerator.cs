@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Netcode;
 
 [System.Serializable]
 public class RoadPreset
@@ -8,7 +9,7 @@ public class RoadPreset
     [Min(0f)] public float weight = 1f;
 }
 
-public class RoadGenerator : MonoBehaviour
+public class RoadGenerator : NetworkBehaviour
 {
     public List<RoadPreset> presets = new List<RoadPreset>();
     public Transform startSection;
@@ -16,8 +17,10 @@ public class RoadGenerator : MonoBehaviour
     public float heightOffset = 0.1f;
     public float overlap = 0.02f;
 
-    void Start()
+    public override void OnNetworkSpawn()
     {
+        if (!IsHost) return;
+
         if (startSection == null)
         {
             Debug.LogError("RoadGenerator: drag NormalRoadSection into Start Section.");
@@ -42,6 +45,8 @@ public class RoadGenerator : MonoBehaviour
             if (chosen == null || chosen.prefab == null) return;
 
             GameObject obj = Instantiate(chosen.prefab, transform);
+            obj.GetComponent<NetworkObject>().Spawn(true);
+
             Transform s = FindDeep(obj.transform, "StartPoint");
             Transform e = FindDeep(obj.transform, "EndPoint");
 

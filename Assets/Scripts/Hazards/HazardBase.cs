@@ -59,10 +59,8 @@ public class HazardBase : MonoBehaviour, IDamageable
 
     protected virtual void TrackPlayer()
     {
-        Debug.Log("track is running");
         if (transform.position.z - player1Transform.position.z <= distanceFromPlayer.z)
         {
-            Debug.Log("if is running");
             transform.position = new Vector3
             (
                 player1Script.roadOffset + distanceFromPlayer.x,
@@ -77,7 +75,6 @@ public class HazardBase : MonoBehaviour, IDamageable
         attackCooldown -= Time.deltaTime;
         if (attackCooldown <= 0)
         {
-            Debug.Log("Enemy Attacked");
             attackCooldown = data.attackRate;
         }
     }
@@ -85,6 +82,5 @@ public class HazardBase : MonoBehaviour, IDamageable
     protected virtual void DeathAction() 
     {
         // Player.score++;
-        Debug.Log("Hazard Died");
     }
 }

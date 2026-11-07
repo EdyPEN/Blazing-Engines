@@ -9,8 +9,8 @@ public class GameManager : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        //NetworkManager.OnClientStopped += OnStopped;
-        //if (!IsServer) return;
+        NetworkManager.OnClientStopped += OnStopped;
+        if (!IsServer) return;
         //foreach (var id in NetworkManager.ConnectedClientsIds)
         //    SpawnPlayer(id);
         //NetworkManager.OnClientConnectedCallback += SpawnPlayer;
@@ -18,9 +18,9 @@ public class GameManager : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
-        //NetworkManager.OnClientStopped -= OnStopped;
-        //if (IsServer)
-        //    NetworkManager.OnClientConnectedCallback -= SpawnPlayer;
+        NetworkManager.OnClientStopped -= OnStopped;
+        if (IsServer)
+            NetworkManager.OnClientConnectedCallback -= SpawnPlayer;
     }
 
     // Server only. Instantiate makes it here; Spawn makes it everywhere.
