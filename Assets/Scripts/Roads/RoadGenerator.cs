@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Netcode;
 
 [System.Serializable]
 public class RoadPreset
@@ -8,7 +9,7 @@ public class RoadPreset
     [Min(0f)] public float weight = 1f;
 }
 
-public class RoadGenerator : MonoBehaviour
+public class RoadGenerator : NetworkBehaviour
 {
     public List<RoadPreset> presets = new List<RoadPreset>();
     public Transform startSection;
@@ -16,8 +17,13 @@ public class RoadGenerator : MonoBehaviour
     public float heightOffset = 0.1f;
     public float overlap = 0.02f;
 
-    void Start()
+    private NetworkList<NetworkObjectReference> generatedSectionReferences = new NetworkList<NetworkObjectReference>();
+    private List<Transform> generatedSections = new List<Transform>();
+
+    public override void OnNetworkSpawn()
     {
+        if (!IsHost) return;
+
         if (startSection == null)
         {
             Debug.LogError("RoadGenerator: drag NormalRoadSection into Start Section.");
@@ -42,6 +48,8 @@ public class RoadGenerator : MonoBehaviour
             if (chosen == null || chosen.prefab == null) return;
 
             GameObject obj = Instantiate(chosen.prefab, transform);
+            obj.GetComponent<NetworkObject>().Spawn(true);
+
             Transform s = FindDeep(obj.transform, "StartPoint");
             Transform e = FindDeep(obj.transform, "EndPoint");
 
@@ -60,7 +68,29 @@ public class RoadGenerator : MonoBehaviour
 
             endPos = e.position;
             endRot = e.rotation;
+
+            generatedSections.Add(obj.transform);
+            generatedSectionReferences.Add(obj.GetComponent<NetworkObject>());
         }
+    }
+
+    public Transform GetGeneratedSection(int index)
+    {
+        if (index >= 0 && index < generatedSections.Count)
+            return generatedSections[index];
+
+        if (index >= 0 && index < generatedSectionReferences.Count)
+        {
+            if (generatedSectionReferences[index].TryGet(out NetworkObject netObj))
+                return netObj.transform;
+        }
+
+        return null;
+    }
+
+    public int GetGeneratedSectionCount()
+    {
+        return Mathf.Max(generatedSections.Count, generatedSectionReferences.Count);
     }
 
     Transform FindDeep(Transform parent, string name)
