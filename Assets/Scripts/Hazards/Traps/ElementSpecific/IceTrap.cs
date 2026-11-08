@@ -1,16 +1,15 @@
 using UnityEngine;
+using static ElementsScript;
 
-public class IceTrap : MonoBehaviour
+public class IceTrap : HazardBase
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    protected override Elements PlayerWeakElement => Elements.Lightning;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    //void Values()
+    //{
+    //    damage = ;
+    //    slowAmount = ;
+    //    slowDuration = ;
+    //    tractionLoss = ;
+    //}
 }

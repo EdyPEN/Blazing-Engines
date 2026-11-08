@@ -1,16 +1,15 @@
 using UnityEngine;
+using static ElementsScript;
 
-public class GroundTrap : MonoBehaviour
+public class GroundTrap : HazardBase
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    protected override Elements PlayerWeakElement => Elements.Fire;
+    protected override bool DamageOverTime => true;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    //void Values()
+    //{
+    //    damage = ;
+    //    slowAmount = ;
+    //    slowDuration = ;
+    //}
 }
