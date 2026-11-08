@@ -1133,6 +1133,18 @@ PrefabInstance:
       propertyPath: startSection
       value: 
       objectReference: {fileID: 204055666}
+    - target: {fileID: 4819684417413748124, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4819684417413748124, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4819684417413748124, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -206.29
+      objectReference: {fileID: 0}
     - target: {fileID: 5479237428371063160, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
       propertyPath: startSection
       value: 
@@ -1141,34 +1153,6 @@ PrefabInstance:
       propertyPath: startSection
       value: 
       objectReference: {fileID: 204055666}
-    - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
-      propertyPath: presets.Array.data[0].prefab
-      value: 
-      objectReference: {fileID: 8333035660302723110, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
-    - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
-      propertyPath: presets.Array.data[1].prefab
-      value: 
-      objectReference: {fileID: 2518142503804204966, guid: da05c63845671c9468ac15626c5713ce, type: 3}
-    - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
-      propertyPath: presets.Array.data[2].prefab
-      value: 
-      objectReference: {fileID: 4250087652765413994, guid: b1b51840668b8504a81cedeea25b4f31, type: 3}
-    - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
-      propertyPath: presets.Array.data[3].prefab
-      value: 
-      objectReference: {fileID: 633434660088374542, guid: 838dfd42e5c741f49aa78d9415d1b6e2, type: 3}
-    - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
-      propertyPath: presets.Array.data[4].prefab
-      value: 
-      objectReference: {fileID: 5889005233883992764, guid: 63f267e49d2a98f4b9a4057165ee3634, type: 3}
-    - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
-      propertyPath: presets.Array.data[5].prefab
-      value: 
-      objectReference: {fileID: 1590749861712914293, guid: b9df87ce0c27d0c4298b60a953c5198e, type: 3}
-    - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
-      propertyPath: presets.Array.data[6].prefab
-      value: 
-      objectReference: {fileID: 3939761643521420343, guid: 82a04356597f45e4eae2762578106e71, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
