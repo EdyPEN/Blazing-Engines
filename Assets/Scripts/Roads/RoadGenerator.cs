@@ -1,6 +1,7 @@
+using Unity.Netcode;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Unity.Netcode;
 
 [System.Serializable]
 public class RoadPreset
@@ -17,11 +18,21 @@ public class RoadGenerator : NetworkBehaviour
     public float heightOffset = 0.1f;
     public float overlap = 0.02f;
 
-    private NetworkList<NetworkObjectReference> generatedSectionReferences = new NetworkList<NetworkObjectReference>();
+    private NetworkList<NetworkObjectReference> generatedSectionReferences;
     private List<Transform> generatedSections = new List<Transform>();
+    private bool generationComplete = false;
+
+    void Awake()
+    {
+        generatedSectionReferences = new NetworkList<NetworkObjectReference>();
+    }
 
     public override void OnNetworkSpawn()
     {
+        // All clients subscribe to the NetworkList changes
+        generatedSectionReferences.OnListChanged += OnSectionListChanged;
+        RebuildLocalCache();
+
         if (!IsHost) return;
 
         if (startSection == null)
@@ -39,16 +50,33 @@ public class RoadGenerator : NetworkBehaviour
             return;
         }
 
+        // Start coroutine to generate sections with small delays between each spawn
+        StartCoroutine(GenerateRoadSectionsCoroutine(lastEnd));
+    }
+
+    IEnumerator GenerateRoadSectionsCoroutine(Transform lastEnd)
+    {
         Vector3 endPos = lastEnd.position;
         Quaternion endRot = lastEnd.rotation;
 
         for (int i = 1; i < totalSections; i++)
         {
             RoadPreset chosen = PickWeighted();
-            if (chosen == null || chosen.prefab == null) return;
+            if (chosen == null || chosen.prefab == null)
+            {
+                Debug.LogError("RoadGenerator: Failed to pick a road preset.");
+                yield break;
+            }
 
             GameObject obj = Instantiate(chosen.prefab, transform);
-            obj.GetComponent<NetworkObject>().Spawn(true);
+            NetworkObject netObj = obj.GetComponent<NetworkObject>();
+            
+            if (netObj == null)
+            {
+                Debug.LogError("RoadGenerator: Road prefab missing NetworkObject component.", chosen.prefab);
+                Destroy(obj);
+                yield break;
+            }
 
             Transform s = FindDeep(obj.transform, "StartPoint");
             Transform e = FindDeep(obj.transform, "EndPoint");
@@ -57,7 +85,7 @@ public class RoadGenerator : NetworkBehaviour
             {
                 Debug.LogError(chosen.prefab.name + " needs StartPoint and EndPoint children.", chosen.prefab);
                 Destroy(obj);
-                return;
+                yield break;
             }
 
             Quaternion delta = endRot * Quaternion.Inverse(s.rotation);
@@ -69,8 +97,40 @@ public class RoadGenerator : NetworkBehaviour
             endPos = e.position;
             endRot = e.rotation;
 
+            // Spawn the network object - this sends spawn message to all clients
+            netObj.Spawn(false);
+            
+            // Add to NetworkList after spawning
+            generatedSectionReferences.Add(netObj);
             generatedSections.Add(obj.transform);
-            generatedSectionReferences.Add(obj.GetComponent<NetworkObject>());
+
+            // Small delay to allow network messages to propagate before next spawn
+            yield return new WaitForSeconds(0.01f);
+        }
+
+        generationComplete = true;
+        Debug.Log("RoadGenerator: Road generation complete. Total sections: " + generatedSectionReferences.Count);
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        generatedSectionReferences.OnListChanged -= OnSectionListChanged;
+    }
+
+    void OnSectionListChanged(NetworkListEvent<NetworkObjectReference> changeEvent)
+    {
+        RebuildLocalCache();
+    }
+
+    void RebuildLocalCache()
+    {
+        generatedSections.Clear();
+        foreach (var netObjRef in generatedSectionReferences)
+        {
+            if (netObjRef.TryGet(out NetworkObject netObj))
+            {
+                generatedSections.Add(netObj.transform);
+            }
         }
     }
 
@@ -93,6 +153,11 @@ public class RoadGenerator : NetworkBehaviour
         return Mathf.Max(generatedSections.Count, generatedSectionReferences.Count);
     }
 
+    public bool IsGenerationComplete()
+    {
+        return generationComplete;
+    }
+
     Transform FindDeep(Transform parent, string name)
     {
         foreach (Transform t in parent.GetComponentsInChildren<Transform>())
@@ -102,21 +167,22 @@ public class RoadGenerator : NetworkBehaviour
 
     RoadPreset PickWeighted()
     {
-        float total = 0f;
-        foreach (var p in presets) total += p.weight;
-        if (total <= 0f)
+        if (presets.Count == 0) return null;
+
+        float totalWeight = 0;
+        foreach (var preset in presets)
+            totalWeight += preset.weight;
+
+        if (totalWeight <= 0) return presets[0];
+
+        float randomValue = Random.value * totalWeight;
+        foreach (var preset in presets)
         {
-            Debug.LogWarning("RoadGenerator: all weights are 0. Set Normal to 10 and the others to 1.");
-            return null;
+            randomValue -= preset.weight;
+            if (randomValue <= 0)
+                return preset;
         }
 
-        float roll = Random.value * total;
-        float sum = 0f;
-        foreach (var p in presets)
-        {
-            sum += p.weight;
-            if (roll <= sum) return p;
-        }
         return presets[presets.Count - 1];
     }
 }
