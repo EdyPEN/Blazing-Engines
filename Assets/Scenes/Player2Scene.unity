@@ -733,6 +733,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1517441427257030282, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 659263812
+      objectReference: {fileID: 0}
     - target: {fileID: 1407725664263857607, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
       propertyPath: m_Splines.Array.data[0].m_Knots.Array.data[1].Position.x
       value: 0
