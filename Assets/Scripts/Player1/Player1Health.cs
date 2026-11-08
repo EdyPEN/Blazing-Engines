@@ -1,6 +1,5 @@
 using UnityEngine;
 using Unity.Netcode;
-using System;
 using static Player1ElementSwitch;
 
 public class Player1Health : NetworkBehaviour
@@ -16,27 +15,21 @@ public class Player1Health : NetworkBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!IsHost) return;
+
         if (Fuel.Value > 0) return;
 
-        if (IsHost)
-        {
-            Console.WriteLine("Game Over");
-        }
-
-        else
-        {
-            Console.WriteLine("You win");
-        }
+        Death();
 
     }
     public void TakeDamage(HazardData hazardData)
     {
-        if (hazardData.elementName == Player1ElementSwitch.player1ElementWeakness)
+        if (hazardData.elementName == player1ElementWeakness)
         {
             Fuel.Value -= (hazardData.damage * 2);
             return;
         }
-        else if (hazardData.elementName == Player1ElementSwitch.player1ElementResistance)
+        else if (hazardData.elementName == player1ElementResistance)
             Fuel.Value -= (hazardData.damage / 2);
         else
             Fuel.Value -= hazardData.damage;

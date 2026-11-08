@@ -1,7 +1,6 @@
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static ElementsScript;
 using static Player1ElementSwitch;
 
 public class Player1Shooting : NetworkBehaviour
@@ -18,6 +17,8 @@ public class Player1Shooting : NetworkBehaviour
 
     void Update()
     {
+        if (!IsOwner) return;
+
         if (elementBulletsData.Length == 0 || elementBulletsData[((int)player1CurrentElement)] == null) return;
 
         ShootingCooldown();

@@ -19,6 +19,9 @@ public class Player1Movement : NetworkBehaviour
 
     private float currentBoost;
 
+    [Range(0f, 1f)]
+    public float traction;
+
     [SerializeField] float acceleration;
     [SerializeField] float deceleration;
     [SerializeField] float boostedDeceleration;
@@ -89,13 +92,13 @@ public class Player1Movement : NetworkBehaviour
         float minX = roadOffset - steeringRange;
         float maxX = roadOffset + steeringRange;
 
-        float horizontalMovement = strafeInput.x * steerSpeed;
+        float targetHorizontalMovement = strafeInput.x * steerSpeed;
+        float horizontalMovement = Mathf.MoveTowards(rb.linearVelocity.x, targetHorizontalMovement, steerSpeed * traction * Time.deltaTime);
 
         if ((transform.position.x <= minX && strafeInput.x < 0) || (transform.position.x >= maxX && strafeInput.x > 0))
         {
             horizontalMovement = 0f;
         }
-
 
         rb.linearVelocity = new Vector3(horizontalMovement, rb.linearVelocity.y, currentSpeed);
 
