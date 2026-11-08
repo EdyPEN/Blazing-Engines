@@ -1,6 +1,7 @@
 using UnityEngine;
 using Unity.Netcode;
 using System;
+using static Player1ElementSwitch;
 
 public class Player1Health : NetworkBehaviour
 {
@@ -26,6 +27,19 @@ public class Player1Health : NetworkBehaviour
         {
             Console.WriteLine("You win");
         }
-        
+
+    }
+    public void TakeDamage(HazardData hazardData)
+    {
+        if (hazardData.elementName == data.elementWeakness)
+        {
+            DeathAction();
+            return;
+        }
+        else
+            currentHealth -= hazardData.damage;
+
+        if (currentHealth <= 0)
+            DeathAction();
     }
 }

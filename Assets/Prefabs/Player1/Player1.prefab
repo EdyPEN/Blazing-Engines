@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4392107293738786723}
   - component: {fileID: 2228249926174866813}
   - component: {fileID: 9150345800186323326}
+  - component: {fileID: 2306085570344778384}
   - component: {fileID: 5684864775717215209}
   - component: {fileID: 3809376549457204392}
   - component: {fileID: 7862298875545291670}
@@ -81,7 +82,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -187,6 +188,18 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+--- !u!114 &2306085570344778384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 257091622132504299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de99f6fda0cab80498b9ad65a8225ee5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!114 &5684864775717215209
 MonoBehaviour:
   m_ObjectHideFlags: 0
