@@ -61,7 +61,7 @@ Transform:
   m_GameObject: {fileID: 3939761643521420343}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14.8, y: 0.1, z: -184}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.5818038, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -117,23 +117,23 @@ MonoBehaviour:
           z: 9.440098e-10
           w: 1
     - Position:
-        x: 0.323463
+        x: 0
         y: 0
         z: 10.833405
       TangentIn:
         x: -0
         y: -0
-        z: -3.599855
+        z: -3.5977232
       TangentOut:
         x: 0
         y: 0
-        z: 3.0222895
+        z: 3.0263991
       Rotation:
         value:
-          x: 2.8767122e-11
-          y: 0.024829103
-          z: 0.0000000011582476
-          w: 0.99969167
+          x: 3.2013697e-11
+          y: 0.027631685
+          z: 0.0000000011581441
+          w: 0.9996181
     - Position:
         x: 0.9234631
         y: 0
@@ -141,17 +141,17 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -2.8425064
+        z: -2.8706434
       TangentOut:
         x: 0
         y: 0
-        z: 3.4307454
+        z: 3.4585984
       Rotation:
         value:
-          x: 0.00000000931583
-          y: 0.21604413
-          z: 0.00000004210169
-          w: 0.97638357
+          x: 0.000000009719339
+          y: 0.22544385
+          z: 0.000000042002146
+          w: 0.9742561
     - Position:
         x: 9.63227
         y: 0
@@ -450,7 +450,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3309430302
+  GlobalObjectIdHash: 3974434569
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
