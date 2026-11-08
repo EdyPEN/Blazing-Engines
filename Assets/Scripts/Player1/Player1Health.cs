@@ -31,15 +31,22 @@ public class Player1Health : NetworkBehaviour
     }
     public void TakeDamage(HazardData hazardData)
     {
-        if (hazardData.elementName == data.elementWeakness)
+        if (hazardData.elementName == Player1ElementSwitch.player1ElementWeakness)
         {
-            DeathAction();
+            Fuel.Value -= (hazardData.damage * 2);
             return;
         }
+        else if (hazardData.elementName == Player1ElementSwitch.player1ElementResistance)
+            Fuel.Value -= (hazardData.damage / 2);
         else
-            currentHealth -= hazardData.damage;
+            Fuel.Value -= hazardData.damage;
 
-        if (currentHealth <= 0)
-            DeathAction();
+        if (Fuel.Value <= 0)
+            Death();
+    }
+
+    public void Death()
+    {
+        //PlayerDed
     }
 }

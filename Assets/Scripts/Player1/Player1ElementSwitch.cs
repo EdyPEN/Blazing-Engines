@@ -6,6 +6,8 @@ using static ElementsScript;
 public class Player1ElementSwitch : NetworkBehaviour
 {
     public static Elements player1CurrentElement;
+    public static Elements player1ElementResistance;
+    public static Elements player1ElementWeakness;
 
     // Update is called once per frame
     void Update()
