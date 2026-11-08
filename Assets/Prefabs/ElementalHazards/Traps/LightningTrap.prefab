@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 2540455468927596818}
   - component: {fileID: 5175938903945620987}
   - component: {fileID: 3149485613994601527}
-  - component: {fileID: 5613618665618168413}
+  - component: {fileID: 5154076182449057844}
+  - component: {fileID: 176702135581331637}
   m_Layer: 0
   m_Name: LightningTrap
   m_TagString: Untagged
@@ -91,8 +92,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &5613618665618168413
-MeshCollider:
+--- !u!65 &5154076182449057844
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -106,10 +107,34 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+  serializedVersion: 3
+  m_Size: {x: 10, y: 2.2204466e-16, z: 10.000001}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &176702135581331637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5828460690195097165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 924e60d2747feb3469bb67bdf4c5e649, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightningTrap
+  data: {fileID: 11400000, guid: 8a914dd3419419448ab92b520fcff4c3, type: 2}
+  type: 0
+  currentHealth: 0
+  attackCooldown: 0
+  distanceFromPlayer: {x: 0, y: 0, z: 0}
+  player1Transform: {fileID: 0}
+  damage: 10
+  slowAmount: 0.3
+  slowDuration: 2
+  tractionLoss: 0
+  neutralDamageMultiplier: 0.5
+  neutralSlowMultiplier: 0.25
+  tickRate: 1

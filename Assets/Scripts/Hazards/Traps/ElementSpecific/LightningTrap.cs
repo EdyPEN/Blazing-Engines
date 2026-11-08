@@ -1,16 +1,14 @@
 using UnityEngine;
+using static ElementsScript;
 
-public class LightningTrap : MonoBehaviour
+public class LightningTrap : HazardBase
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    protected override Elements PlayerWeakElement => Elements.Chaos;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    //void Values()
+    //{
+    //    damage = ;
+    //    slowAmount = ;
+    //    slowDuration = ;
+    //}
 }

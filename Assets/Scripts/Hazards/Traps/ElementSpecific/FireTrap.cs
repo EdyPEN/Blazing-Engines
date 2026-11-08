@@ -1,16 +1,14 @@
 using UnityEngine;
+using static ElementsScript;
 
-public class FireTrap : MonoBehaviour
+public class FireTrap : HazardBase
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    protected override Elements PlayerWeakElement => Elements.Ice;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    //void Values()
+    //{
+    //    damage = ;
+    //    slowAmount = ;
+    //    slowDuration = ;
+    //}
 }
