@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -7616725331039725323}
   - component: {fileID: -479531301494343395}
   m_Layer: 0
-  m_Name: EarthProjectile
+  m_Name: GroundProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

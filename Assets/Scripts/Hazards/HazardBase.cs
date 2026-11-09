@@ -18,7 +18,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     public Vector3 distanceFromPlayer;
     public Transform player1Transform;
     Player1Movement player1Script;
-    public BulletData[] elementBulletsData;
+    public BulletData elementBulletData;
     public Transform shootingPoint;
 
 
@@ -111,32 +111,22 @@ public class HazardBase : NetworkBehaviour, IDamageable
     {
         if (player1Transform == null || player1Script == null || shootingPoint == null) return;
 
-        int bulletIndex = (int)data.elementName;
-        if (elementBulletsData == null ||
-            bulletIndex < 0 ||
-            bulletIndex >= elementBulletsData.Length ||
-            elementBulletsData[bulletIndex] == null)
-        {
-            return;
-        }
-
-        BulletData activeData = elementBulletsData[bulletIndex];
         Vector3 targetPoint = BulletAiming.GetInterceptPoint(
             shootingPoint.position,
             player1Transform.position,
             player1Script.Velocity,
-            activeData.speed,
-            activeData.lifespan);
+            elementBulletData.speed,
+            elementBulletData.lifespan);
 
         Vector3 shootDirection = (targetPoint - shootingPoint.position).normalized;
         if (shootDirection.sqrMagnitude <= Mathf.Epsilon) return;
 
-        GameObject bulletObj = Instantiate(activeData.bulletPrefab, shootingPoint.position, Quaternion.identity);
+        GameObject bulletObj = Instantiate(elementBulletData.bulletPrefab, shootingPoint.position, Quaternion.identity);
         bulletObj.transform.rotation = Quaternion.LookRotation(shootDirection);
 
         if (bulletObj.TryGetComponent<BulletBehavior>(out BulletBehavior behavior))
         {
-            behavior.Initialize(activeData, shootDirection);
+            behavior.Initialize(elementBulletData, shootDirection, BulletTeam.Enemy);
         }
     }
 
@@ -202,4 +192,6 @@ public class HazardBase : NetworkBehaviour, IDamageable
         type == HazardType.enemy && player1Script != null
             ? player1Script.Velocity
             : Vector3.zero;
+
+    public bool IsEnemy => type == HazardType.enemy;
 }

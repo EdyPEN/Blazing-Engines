@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 360695d443fd33b4d95c7954fbbf5086, type: 3}
   m_Name: IceBullet
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  elementName: Ice
+  elementName: 1
   bulletPrefab: {fileID: 4772035402271233828, guid: ef9966ec20e3a22459a812d17623b944, type: 3}
   speed: 60
   damage: 2

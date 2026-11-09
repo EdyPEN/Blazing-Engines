@@ -12,8 +12,9 @@ GameObject:
   - component: {fileID: 1862007017330647181}
   - component: {fileID: 1389884009874363626}
   - component: {fileID: 4545593905579175349}
-  - component: {fileID: -37316098712808336}
   - component: {fileID: 7326274700564032815}
+  - component: {fileID: -902046736019556173}
+  - component: {fileID: -37316098712808336}
   m_Layer: 0
   m_Name: IceEnemy
   m_TagString: ElementalHazard
@@ -114,24 +115,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &-37316098712808336
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2648150273604700785}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3f3adaccc0548d47a8e26851d600695, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IceEnemy
-  data: {fileID: 11400000, guid: c247da396882c7b4f8604992ee5f1bfe, type: 2}
-  type: 1
-  currentHealth: 0
-  attackCooldown: 0
-  distanceFromPlayer: {x: -4, y: 0, z: 0}
-  player1Transform: {fileID: 0}
 --- !u!54 &7326274700564032815
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -159,3 +142,59 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 1
+--- !u!114 &-902046736019556173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2648150273604700785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1979845518
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!114 &-37316098712808336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2648150273604700785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3f3adaccc0548d47a8e26851d600695, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IceEnemy
+  ShowTopMostFoldoutHeaderGroup: 1
+  data: {fileID: 11400000, guid: c247da396882c7b4f8604992ee5f1bfe, type: 2}
+  type: 1
+  currentHealth: 0
+  attack: 0
+  attackCooldown: 0
+  distanceFromPlayer: {x: -4, y: 6, z: 20}
+  player1Transform: {fileID: 0}
+  elementBulletData: {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
+  shootingPoint: {fileID: 3205796299094241702}
+  damage: 10
+  slowAmount: 0.3
+  slowDuration: 2
+  tractionLoss: 0
+  neutralDamageMultiplier: 0.5
+  neutralSlowMultiplier: 0.25
+  tickRate: 1

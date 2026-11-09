@@ -1,3 +1,4 @@
+using System;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -75,7 +76,7 @@ public class Player1Shooting : NetworkBehaviour
 
         if (bulletObj.TryGetComponent<BulletBehavior>(out BulletBehavior behavior))
         {
-            behavior.Initialize(activeData, shootDirection);
+            behavior.Initialize(activeData, shootDirection, BulletTeam.Player);
         }
     }
 }
