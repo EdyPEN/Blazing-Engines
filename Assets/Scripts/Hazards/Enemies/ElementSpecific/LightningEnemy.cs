@@ -17,7 +17,7 @@ public class LightningEnemy : HazardBase
 
     protected override void Attack()
     {
-        Debug.Log("Lightning Attacked");
+        base.Attack();
     }
 
     protected override void DeathAction()

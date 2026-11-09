@@ -10,14 +10,14 @@ public class GroundEnemy : HazardBase
     }
 
     // Update is called once per frame
-    void Update()
+    new void Update()
     {
         base.Update();
     }
 
     protected override void Attack()
     {
-        Debug.Log("Ground Attacked");
+        base.Attack();
     }
 
     protected override void DeathAction()

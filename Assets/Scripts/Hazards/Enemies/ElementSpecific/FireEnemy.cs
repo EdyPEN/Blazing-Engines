@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class FireEnemy : HazardBase
 {
@@ -11,7 +10,7 @@ public class FireEnemy : HazardBase
     }
 
     // Update is called once per frame
-    void Update()
+    new void Update()
     {
         base.Update();
     }

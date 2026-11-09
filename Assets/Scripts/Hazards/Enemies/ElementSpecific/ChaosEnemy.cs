@@ -17,7 +17,7 @@ public class ChaosEnemy : HazardBase
 
     protected override void Attack()
     {
-        Debug.Log("Chaos Attacked");
+        base.Attack();
     }
 
     protected override void DeathAction()

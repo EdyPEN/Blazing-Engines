@@ -17,7 +17,7 @@ public class IceEnemy : HazardBase
 
     protected override void Attack()
     {
-        Debug.Log("Ice Attacked");
+        base.Attack();
     }
 
     protected override void DeathAction()
