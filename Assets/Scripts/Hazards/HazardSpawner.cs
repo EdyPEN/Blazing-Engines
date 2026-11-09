@@ -1,4 +1,3 @@
-
 using Unity.Netcode;
 using UnityEngine;
 using static ElementsScript;
@@ -12,10 +11,6 @@ public class HazardSpawner : MonoBehaviour
     public Elements currentElement;
     public Transform spawnPoint;
     public GameObject player1;
-
-    [Header("Lane Offsets (trap only, world X)")]
-    public float chaosLaneOffset = -1.5f;
-    public float lightningLaneOffset = 1.5f;
 
     [Header("State")]
     public bool occupied;
@@ -57,11 +52,17 @@ public class HazardSpawner : MonoBehaviour
 
         if (prefab == null) return false;
 
-        Vector3 position = spawnPoint.position;
-
-        if (hazardType == HazardType.trap)
+        if (networked && !prefab.TryGetComponent<NetworkObject>(out _))
         {
-            position += GetLaneOffset(element);
+            Debug.LogError("Prefab '" + prefab.name + "' has no NetworkObject on its root object.");
+            return false;
+        }
+
+        Vector3 position = spawnPoint.position + prefab.transform.position;
+
+        if (hazardType == HazardType.trap && (element == Elements.Ground || element == Elements.Ice))
+        {
+            position.y = 0.145f;
         }
 
         GameObject hazardObj = Instantiate(
@@ -74,29 +75,9 @@ public class HazardSpawner : MonoBehaviour
             hazardBase.Initialize(hazardType, player);
 
         if (networked)
-        {
-            if (hazardObj.TryGetComponent<NetworkObject>(out NetworkObject netObj))
-            {
-                netObj.Spawn();
-            }
-            else
-            {
-                Debug.LogError("Hazard prefab is missing a NetworkObject!");
-            }
-        }
+            hazardObj.GetComponent<NetworkObject>().Spawn();
 
         occupied = true;
         return true;
-    }
-
-    Vector3 GetLaneOffset(Elements element)
-    {
-        if (element == Elements.Chaos)
-            return Vector3.right * chaosLaneOffset;
-
-        if (element == Elements.Lightning)
-            return Vector3.right * lightningLaneOffset;
-
-        return Vector3.zero;
     }
 }

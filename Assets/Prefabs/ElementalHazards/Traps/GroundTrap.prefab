@@ -30,8 +30,8 @@ Transform:
   m_GameObject: {fileID: 7525671861508904219}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 46.2627, y: 0.08, z: -154.5927}
-  m_LocalScale: {x: 3.7799237, y: 1, z: 2.809907}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 2.023504, y: 1, z: 2.6742349}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 677824089
+  GlobalObjectIdHash: 3670152543
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -160,6 +160,8 @@ MonoBehaviour:
   attackCooldown: 0
   distanceFromPlayer: {x: 0, y: 0, z: 0}
   player1Transform: {fileID: 0}
+  elementBulletData: {fileID: 0}
+  shootingPoint: {fileID: 0}
   damage: 10
   slowAmount: 0.3
   slowDuration: 2
