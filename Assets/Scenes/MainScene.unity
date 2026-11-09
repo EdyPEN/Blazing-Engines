@@ -511,7 +511,8 @@ PrefabInstance:
       value: NormalRoadSection
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1794070240936904144, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 22e486e80725c49429f01bf7d564b696, type: 3}
