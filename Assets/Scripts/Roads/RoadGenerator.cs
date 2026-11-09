@@ -14,7 +14,7 @@ public class RoadGenerator : NetworkBehaviour
 {
     public List<RoadPreset> presets = new List<RoadPreset>();
     public Transform startSection;
-    public int totalSections = 20;
+    public int totalSections = 50;
     public float heightOffset = 0.1f;
     public float overlap = 0.02f;
 
@@ -29,7 +29,6 @@ public class RoadGenerator : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        // All clients subscribe to the NetworkList changes
         generatedSectionReferences.OnListChanged += OnSectionListChanged;
         RebuildLocalCache();
 
@@ -50,7 +49,6 @@ public class RoadGenerator : NetworkBehaviour
             return;
         }
 
-        // Start coroutine to generate sections with small delays between each spawn
         StartCoroutine(GenerateRoadSectionsCoroutine(lastEnd));
     }
 
@@ -97,14 +95,11 @@ public class RoadGenerator : NetworkBehaviour
             endPos = e.position;
             endRot = e.rotation;
 
-            // Spawn the network object - this sends spawn message to all clients
             netObj.Spawn(false);
             
-            // Add to NetworkList after spawning
             generatedSectionReferences.Add(netObj);
             generatedSections.Add(obj.transform);
 
-            // Small delay to allow network messages to propagate before next spawn
             yield return new WaitForSeconds(0.01f);
         }
 

@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 5175938903945620987}
   - component: {fileID: 3149485613994601527}
   - component: {fileID: 5154076182449057844}
-  - component: {fileID: 176702135581331637}
   - component: {fileID: 5138786553139386958}
+  - component: {fileID: 176702135581331637}
   m_Layer: 0
   m_Name: LightningTrap
   m_TagString: Untagged
@@ -30,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 5828460690195097165}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 18.4584, y: 2.22, z: -142.86}
+  m_LocalPosition: {x: 2.54, y: 1.6, z: -0}
   m_LocalScale: {x: 0.49384046, y: 1, z: 0.432}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -114,31 +114,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 10, y: 2.2204466e-16, z: 10.000001}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &176702135581331637
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5828460690195097165}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 924e60d2747feb3469bb67bdf4c5e649, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LightningTrap
-  data: {fileID: 11400000, guid: 8a914dd3419419448ab92b520fcff4c3, type: 2}
-  type: 0
-  currentHealth: 0
-  attackCooldown: 0
-  distanceFromPlayer: {x: 0, y: 0, z: 0}
-  player1Transform: {fileID: 0}
-  damage: 10
-  slowAmount: 0.3
-  slowDuration: 2
-  tractionLoss: 0
-  neutralDamageMultiplier: 0.5
-  neutralSlowMultiplier: 0.25
-  tickRate: 1
 --- !u!114 &5138786553139386958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -151,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 0
+  GlobalObjectIdHash: 2150742710
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -166,3 +141,32 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &176702135581331637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5828460690195097165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 924e60d2747feb3469bb67bdf4c5e649, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightningTrap
+  ShowTopMostFoldoutHeaderGroup: 1
+  data: {fileID: 11400000, guid: 8a914dd3419419448ab92b520fcff4c3, type: 2}
+  type: 0
+  currentHealth: 0
+  attackCooldown: 0
+  distanceFromPlayer: {x: 0, y: 0, z: 0}
+  player1Transform: {fileID: 0}
+  elementBulletData: {fileID: 0}
+  shootingPoint: {fileID: 0}
+  damage: 10
+  slowAmount: 0.3
+  slowDuration: 2
+  tractionLoss: 0
+  neutralDamageMultiplier: 0.5
+  neutralSlowMultiplier: 0.25
+  specialDuration: 1.5
+  tickRate: 1
