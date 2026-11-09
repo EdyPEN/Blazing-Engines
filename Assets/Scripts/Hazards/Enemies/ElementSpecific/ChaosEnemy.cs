@@ -22,7 +22,7 @@ public class ChaosEnemy : HazardBase
 
     protected override void DeathAction()
     {
-        // base.DeathAction();
+        base.DeathAction();
         Debug.Log("Chaos Died");
     }
 }

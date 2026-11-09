@@ -23,7 +23,7 @@ public class FireEnemy : HazardBase
 
     protected override void DeathAction()
     {
-        // base.DeathAction();
+        base.DeathAction();
         Debug.Log("Fire Died");
     }
 }

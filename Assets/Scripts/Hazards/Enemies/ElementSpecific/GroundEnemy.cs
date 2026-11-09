@@ -22,7 +22,7 @@ public class GroundEnemy : HazardBase
 
     protected override void DeathAction()
     {
-        // base.DeathAction();
+        base.DeathAction();
         Debug.Log("Ground Died");
     }
 }

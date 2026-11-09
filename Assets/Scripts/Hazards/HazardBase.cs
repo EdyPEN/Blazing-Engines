@@ -13,7 +13,6 @@ public class HazardBase : NetworkBehaviour, IDamageable
     public int currentHealth;
 
     [Header("Enemy Specific")]
-    public bool attack;
     public float attackCooldown;
     public Vector3 distanceFromPlayer;
     public Transform player1Transform;
@@ -132,7 +131,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     protected virtual void DeathAction() 
     {
-        if (type == HazardType.trap)
+        //if (type == HazardType.trap)
             Destroy(gameObject);
 
         // Player.score++;
