@@ -7,6 +7,8 @@ public class Player1Health : NetworkBehaviour, IDamageable
 {
     [SerializeField] private NetworkVariable<float> Fuel = new NetworkVariable<float>(100);
 
+    public Camera player1Camera;
+
     void Start()
     {
 
@@ -60,6 +62,9 @@ public class Player1Health : NetworkBehaviour, IDamageable
         if (!IsHost) return;
 
         this.GetComponentInChildren<MeshRenderer>().enabled = false;
+        this.GetComponent<Player1Movement>().enabled = false;
+        player1Camera.GetComponent<Player1CameraMovement>().enabled = false;
+
         //PlayerDed
     }
 }

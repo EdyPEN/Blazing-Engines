@@ -1,7 +1,7 @@
 using UnityEngine;
 using Unity.Netcode;
 
-public class CameraMovemnt : NetworkBehaviour
+public class Player1CameraMovement : NetworkBehaviour
 {
     [SerializeField] GameObject player1;
     [SerializeField] Vector3 cameraOffset;

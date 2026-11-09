@@ -29,12 +29,14 @@ public class Player1Movement : NetworkBehaviour
     [SerializeField] float naturalDeceleration;
     [SerializeField] float steeringRange;
     [SerializeField] float steerSpeed;
+    [SerializeField] float slowTransitionSpeed = 1f;
 
     [Header("Testing")]
     public bool testingReturn;
 
     float baseTraction;
     float slowFactor = 1f;
+    float targetSlowFactor = 1f;
     bool paralyzed;
     bool controlsInverted;
     Coroutine slowRoutine;
@@ -106,6 +108,11 @@ public class Player1Movement : NetworkBehaviour
             baseSpeed = Mathf.Clamp(baseSpeed, minSpeed, maxBoostedSpeed);
         }
 
+        slowFactor = Mathf.MoveTowards(
+            slowFactor,
+            targetSlowFactor,
+            slowTransitionSpeed * Time.deltaTime);
+
         currentSpeed = baseSpeed * slowFactor;
     }
 
@@ -165,9 +172,14 @@ public class Player1Movement : NetworkBehaviour
 
     IEnumerator SlowRoutine(float amount, float duration)
     {
-        slowFactor = Mathf.Min(slowFactor, 1f - Mathf.Clamp01(amount));
+        targetSlowFactor = Mathf.Min(slowFactor, 1f - Mathf.Clamp01(amount));
+
+        while (!Mathf.Approximately(slowFactor, targetSlowFactor))
+            yield return null;
+
         yield return new WaitForSeconds(duration);
-        slowFactor = 1f;
+
+        targetSlowFactor = 1f;
         slowRoutine = null;
     }
 
