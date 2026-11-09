@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8895603015115138317}
   - component: {fileID: -9198192930459566495}
   - component: {fileID: 4770115922394305815}
+  - component: {fileID: -7512336915923056719}
   m_Layer: 0
   m_Name: FireTrap
   m_TagString: Untagged
@@ -138,3 +139,30 @@ MonoBehaviour:
   neutralDamageMultiplier: 0.5
   neutralSlowMultiplier: 0.25
   tickRate: 1
+--- !u!114 &-7512336915923056719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3978095406198149816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 0
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
