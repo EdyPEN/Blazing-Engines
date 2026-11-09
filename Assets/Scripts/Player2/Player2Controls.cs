@@ -153,18 +153,42 @@ public class Player2Controls : NetworkBehaviour
 
     HazardSpawner GetSectionSpawner(int section, GameObject p1)
     {
-        HazardSpawner[] allSpawners = FindObjectsByType<HazardSpawner>(FindObjectsSortMode.None);
-        System.Collections.Generic.List<HazardSpawner> spawnersAhead = new System.Collections.Generic.List<HazardSpawner>();
+        RoadGenerator road = FindFirstObjectByType<RoadGenerator>();
+        if (road == null || road.startSection == null) return null;
 
-        foreach (HazardSpawner spawner in allSpawners)
+        System.Collections.Generic.List<Transform> sections = new System.Collections.Generic.List<Transform>();
+        sections.Add(road.startSection);
+
+        int count = road.GetGeneratedSectionCount();
+        for (int i = 0; i < count; i++)
         {
-            if (spawner.transform.position.z > p1.transform.position.z)
-                spawnersAhead.Add(spawner);
+            Transform s = road.GetGeneratedSection(i);
+            if (s != null) sections.Add(s);
         }
 
-        spawnersAhead.Sort((a, b) => a.transform.position.z.CompareTo(b.transform.position.z));
+        int current = 0;
+        for (int i = 0; i < sections.Count; i++)
+        {
+            Transform start = FindChildByName(sections[i], "StartPoint");
+            if (start == null) continue;
 
-        if (section >= spawnersAhead.Count) return null;
-        return spawnersAhead[section];
+            Vector3 toPlayer = p1.transform.position - start.position;
+            if (Vector3.Dot(toPlayer, start.forward) >= 0f)
+                current = i;
+            else
+                break;
+        }
+
+        int target = current + 1 + section;
+        if (target >= sections.Count) return null;
+
+        return sections[target].GetComponentInChildren<HazardSpawner>();
+    }
+
+    Transform FindChildByName(Transform parent, string childName)
+    {
+        foreach (Transform t in parent.GetComponentsInChildren<Transform>())
+            if (t.name == childName) return t;
+        return null;
     }
 }
