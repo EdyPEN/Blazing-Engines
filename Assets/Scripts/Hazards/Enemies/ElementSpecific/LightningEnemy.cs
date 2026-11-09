@@ -22,7 +22,7 @@ public class LightningEnemy : HazardBase
 
     protected override void DeathAction()
     {
-        // base.DeathAction();
+        base.DeathAction();
         Debug.Log("Lightning Died");
     }
 }

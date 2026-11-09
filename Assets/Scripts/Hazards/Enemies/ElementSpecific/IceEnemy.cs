@@ -22,7 +22,7 @@ public class IceEnemy : HazardBase
 
     protected override void DeathAction()
     {
-        // base.DeathAction();
+        base.DeathAction();
         Debug.Log("Ice Died");
     }
 }
