@@ -1,16 +1,17 @@
+using Unity.Netcode;
 using UnityEngine;
 using static ElementsScript;
 using static HazardSpawner;
 
-public class HazardBase : MonoBehaviour, IDamageable
+public class HazardBase : NetworkBehaviour, IDamageable
 {
     public HazardData data;
     [SerializeField] private HazardType type;
 
-    [Header ("General")]
+    [Header("General")]
     public int currentHealth;
 
-    [Header ("Enemy Specific")]
+    [Header("Enemy Specific")]
     public float attackCooldown;
     public Vector3 distanceFromPlayer;
     public Transform player1Transform;
@@ -23,12 +24,21 @@ public class HazardBase : MonoBehaviour, IDamageable
     [Range(0f, 1f)] public float tractionLoss = 0f;
     [Range(0f, 1f)] public float neutralDamageMultiplier = 0.5f;
     [Range(0f, 1f)] public float neutralSlowMultiplier = 0.25f;
+    public float specialDuration = 1.5f;
     public float tickRate = 1f;
     float tickTimer;
 
     protected virtual Elements PlayerWeakElement => default;
     protected virtual bool DamageOverTime => false;
 
+    protected virtual void Awake()
+    {
+        Values();
+    }
+
+    protected virtual void Values() { }
+
+    protected virtual void ApplySpecialEffects(Player1Movement player, float strength) { }
 
     public void Initialize(HazardType hazardType, GameObject player1)
     {
@@ -45,7 +55,7 @@ public class HazardBase : MonoBehaviour, IDamageable
 
     public void Update()
     {
-        //if (data == null) return;
+        if (!IsServer) return;
 
         if (type == HazardType.enemy)
             EnemyBehavior();
@@ -53,6 +63,8 @@ public class HazardBase : MonoBehaviour, IDamageable
 
     public void TakeDamage(BulletData bulletData)
     {
+        if (!IsServer) return;
+
         if (bulletData.elementName == data.elementWeakness)
         {
             DeathAction();
@@ -67,10 +79,11 @@ public class HazardBase : MonoBehaviour, IDamageable
 
     void EnemyBehavior()
     {
+        if (player1Transform == null || player1Script == null) return;
+
         TrackPlayer();
         Attack();
     }
-
 
     protected virtual void TrackPlayer()
     {
@@ -94,61 +107,70 @@ public class HazardBase : MonoBehaviour, IDamageable
         }
     }
 
-    protected virtual void DeathAction() 
+    protected virtual void DeathAction()
     {
         if (type == HazardType.trap)
-            Destroy(gameObject);
-
-        // Player.score++;
+        {
+            if (NetworkObject != null && NetworkObject.IsSpawned)
+                NetworkObject.Despawn();
+            else
+                Destroy(gameObject);
+        }
     }
 
     void OnTriggerEnter(Collider other)
     {
-        if (type != HazardType.trap) return;
- 
+        if (!IsServer || type != HazardType.trap) return;
+
         Player1Movement player = other.GetComponentInParent<Player1Movement>();
         if (player == null) return;
- 
+
         tickTimer = 0f;
-        //ApplyTrapEffects(player);
+        ApplyTrapEffects(player, other.GetComponentInParent<Player1Health>());
     }
- 
+
     void OnTriggerStay(Collider other)
     {
-        if (type != HazardType.trap || !DamageOverTime) return;
- 
+        if (!IsServer || type != HazardType.trap || !DamageOverTime) return;
+
         Player1Movement player = other.GetComponentInParent<Player1Movement>();
         if (player == null) return;
- 
+
         tickTimer += Time.deltaTime;
         if (tickTimer >= tickRate)
         {
             tickTimer = 0f;
-            //ApplyTrapEffects(player);
+            ApplyTrapEffects(player, other.GetComponentInParent<Player1Health>());
         }
     }
- 
-    //void ApplyTrapEffects(Player1Movement player)
-    //{
-    //    Elements playerElement = player.currentElement;
- 
-    //    if (playerElement == data.elementWeakness)
-    //    {
-    //        Debug.Log(name + " resisted");
-    //        return;
-    //    }
- 
-    //    bool isWeak = playerElement == PlayerWeakElement;
-    //    float damageMultiplier = isWeak ? 1f : neutralDamageMultiplier;
-    //    float slowMultiplier = isWeak ? 1f : neutralSlowMultiplier;
- 
-    //    int finalDamage = Mathf.RoundToInt(damage * damageMultiplier);
-    //    float finalSlow = slowAmount * slowMultiplier;
-    //    float finalTractionLoss = tractionLoss * slowMultiplier;
- 
-    //    Debug.Log(name + " hit player for " + finalDamage);
-    //    player.TakeDamage(finalDamage);
-    //    player.ApplyTractionLoss(finalTractionLoss, slowDuration);
-    //    player.ApplySlow(finalSlow, slowDuration);
-    //}
+
+    void ApplyTrapEffects(Player1Movement player, Player1Health health)
+    {
+        Elements playerElement = Player1ElementSwitch.player1CurrentElement;
+
+        if (playerElement == data.elementWeakness)
+        {
+            Debug.Log(name + " resisted");
+            return;
+        }
+
+        bool isWeak = playerElement == PlayerWeakElement;
+        float damageMultiplier = isWeak ? 1f : neutralDamageMultiplier;
+        float slowMultiplier = isWeak ? 1f : neutralSlowMultiplier;
+
+        int finalDamage = Mathf.RoundToInt(damage * damageMultiplier);
+        float finalSlow = slowAmount * slowMultiplier;
+        float finalTractionLoss = tractionLoss * slowMultiplier;
+
+        if (finalDamage > 0 && health != null)
+            health.TakeDamage(finalDamage);
+
+        if (finalTractionLoss > 0f)
+            player.ApplyTractionLoss(finalTractionLoss, slowDuration);
+
+        if (finalSlow > 0f)
+            player.ApplySlow(finalSlow, slowDuration);
+
+        ApplySpecialEffects(player, slowMultiplier);
+    }
 }

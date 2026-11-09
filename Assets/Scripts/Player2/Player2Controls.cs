@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -121,14 +120,45 @@ public class Player2Controls : NetworkBehaviour
         }
     }
 
-    HazardSpawner GetSectionSpawner(int section)
+    void PlaceHazard()
+    {
+        PlaceHazardServerRpc(selectedType, selectedElement, selectedSection);
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    void PlaceHazardServerRpc(HazardType hazardType, Elements element, int section)
+    {
+        GameObject p1 = GetPlayer1();
+        if (p1 == null) return;
+
+        HazardSpawner spawner = GetSectionSpawner(section, p1);
+        if (spawner == null) return;
+
+        if (!spawner.TrySpawn(hazardType, element, p1))
+        {
+            Debug.Log("Section " + (section + 1) + " already has a hazard");
+            return;
+        }
+
+        Debug.Log("Placed " + element + " " + hazardType + " in section " + (section + 1));
+    }
+
+    GameObject GetPlayer1()
+    {
+        if (player1 != null) return player1;
+
+        Player1Movement movement = FindFirstObjectByType<Player1Movement>();
+        return movement != null ? movement.gameObject : null;
+    }
+
+    HazardSpawner GetSectionSpawner(int section, GameObject p1)
     {
         HazardSpawner[] allSpawners = FindObjectsByType<HazardSpawner>(FindObjectsSortMode.None);
-        List<HazardSpawner> spawnersAhead = new List<HazardSpawner>();
+        System.Collections.Generic.List<HazardSpawner> spawnersAhead = new System.Collections.Generic.List<HazardSpawner>();
 
         foreach (HazardSpawner spawner in allSpawners)
         {
-            if (spawner.transform.position.z > player1.transform.position.z)
+            if (spawner.transform.position.z > p1.transform.position.z)
                 spawnersAhead.Add(spawner);
         }
 
@@ -136,18 +166,5 @@ public class Player2Controls : NetworkBehaviour
 
         if (section >= spawnersAhead.Count) return null;
         return spawnersAhead[section];
-    }
-
-    void PlaceHazard()
-    {
-        HazardSpawner spawner = GetSectionSpawner(selectedSection);
-        if (spawner == null) return;
-
-        spawner.player1 = player1;
-        spawner.type = selectedType;
-        spawner.currentElement = selectedElement;
-        spawner.spawn = true;
-
-        Debug.Log("Placed " + selectedElement + " " + selectedType + " in section " + (selectedSection + 1));
     }
 }
