@@ -2,8 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using static ElementsScript;
 using static HazardSpawner;
+using Unity.Netcode;
 
-public class HazardBase : MonoBehaviour, IDamageable
+public class HazardBase : NetworkBehaviour, IDamageable
 {
     public HazardData data;
     [SerializeField] private HazardType type;
@@ -34,9 +35,15 @@ public class HazardBase : MonoBehaviour, IDamageable
     protected virtual Elements PlayerWeakElement => default;
     protected virtual bool DamageOverTime => false;
 
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+    }
 
     public void Initialize(HazardType hazardType, GameObject player1)
     {
+        OnNetworkSpawn();
+
         currentHealth = data.health;
         type = hazardType;
 
@@ -102,10 +109,27 @@ public class HazardBase : MonoBehaviour, IDamageable
     }
     void ShootCurrentElement()
     {
-        if (player1Transform == null || shootingPoint == null) return;
+        if (player1Transform == null || player1Script == null || shootingPoint == null) return;
 
-        BulletData activeData = elementBulletsData[(int)data.elementName];
-        Vector3 shootDirection = (player1Transform.position - shootingPoint.position).normalized;
+        int bulletIndex = (int)data.elementName;
+        if (elementBulletsData == null ||
+            bulletIndex < 0 ||
+            bulletIndex >= elementBulletsData.Length ||
+            elementBulletsData[bulletIndex] == null)
+        {
+            return;
+        }
+
+        BulletData activeData = elementBulletsData[bulletIndex];
+        Vector3 targetPoint = BulletAiming.GetInterceptPoint(
+            shootingPoint.position,
+            player1Transform.position,
+            player1Script.Velocity,
+            activeData.speed,
+            activeData.lifespan);
+
+        Vector3 shootDirection = (targetPoint - shootingPoint.position).normalized;
+        if (shootDirection.sqrMagnitude <= Mathf.Epsilon) return;
 
         GameObject bulletObj = Instantiate(activeData.bulletPrefab, shootingPoint.position, Quaternion.identity);
         bulletObj.transform.rotation = Quaternion.LookRotation(shootDirection);
@@ -173,4 +197,9 @@ public class HazardBase : MonoBehaviour, IDamageable
     //    player.ApplyTractionLoss(finalTractionLoss, slowDuration);
     //    player.ApplySlow(finalSlow, slowDuration);
     //}
+
+    public Vector3 AimVelocity =>
+        type == HazardType.enemy && player1Script != null
+            ? player1Script.Velocity
+            : Vector3.zero;
 }

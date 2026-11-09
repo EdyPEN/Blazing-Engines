@@ -137,4 +137,6 @@ public class Player1Movement : NetworkBehaviour
         if (transform.position.z > 200)
             transform.position = new Vector3(transform.position.x, transform.position.y, -200);
     }
+
+    public Vector3 Velocity => rb != null ? rb.linearVelocity : Vector3.zero;
 }
