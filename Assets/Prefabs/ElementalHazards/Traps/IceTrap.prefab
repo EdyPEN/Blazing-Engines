@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 8781357364464193549}
   - component: {fileID: 5203780543152812154}
   - component: {fileID: 7039718424051126700}
-  - component: {fileID: -9119347912875864953}
   - component: {fileID: 885964461220000705}
+  - component: {fileID: -9119347912875864953}
   m_Layer: 0
   m_Name: IceTrap
   m_TagString: Untagged
@@ -114,31 +114,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 10, y: 2.220446e-16, z: 10}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &-9119347912875864953
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7843711444007907875}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ef2875ca63f67444b0e28b5af9abcff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IceTrap
-  data: {fileID: 11400000, guid: c247da396882c7b4f8604992ee5f1bfe, type: 2}
-  type: 0
-  currentHealth: 0
-  attackCooldown: 0
-  distanceFromPlayer: {x: 0, y: 0, z: 0}
-  player1Transform: {fileID: 0}
-  damage: 10
-  slowAmount: 0.3
-  slowDuration: 2
-  tractionLoss: 0
-  neutralDamageMultiplier: 0.5
-  neutralSlowMultiplier: 0.25
-  tickRate: 1
 --- !u!114 &885964461220000705
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -151,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 0
+  GlobalObjectIdHash: 2324135551
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -166,3 +141,30 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &-9119347912875864953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7843711444007907875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ef2875ca63f67444b0e28b5af9abcff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IceTrap
+  ShowTopMostFoldoutHeaderGroup: 1
+  data: {fileID: 11400000, guid: c247da396882c7b4f8604992ee5f1bfe, type: 2}
+  type: 0
+  currentHealth: 0
+  attackCooldown: 0
+  distanceFromPlayer: {x: 0, y: 0, z: 0}
+  player1Transform: {fileID: 0}
+  damage: 10
+  slowAmount: 0.3
+  slowDuration: 2
+  tractionLoss: 0
+  neutralDamageMultiplier: 0.5
+  neutralSlowMultiplier: 0.25
+  specialDuration: 1.5
+  tickRate: 1

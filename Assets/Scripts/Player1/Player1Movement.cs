@@ -19,7 +19,7 @@ public class Player1Movement : NetworkBehaviour
 
     private float currentBoost;
 
-    [Range (0f, 5f)]
+    [Range(0f, 5f)]
     public float traction;
 
     [SerializeField] float acceleration;
@@ -32,9 +32,21 @@ public class Player1Movement : NetworkBehaviour
     [Header("Testing")]
     public bool testingReturn;
 
+    float baseTraction;
+    float slowFactor = 1f;
+    bool paralyzed;
+    bool controlsInverted;
+    Coroutine slowRoutine;
+    Coroutine tractionRoutine;
+    Coroutine paralyzeRoutine;
+    Coroutine invertRoutine;
+
+    public bool ControlsInverted => controlsInverted;
+
     private void Start()
     {
         currentSpeed = minSpeed;
+        baseTraction = traction;
     }
 
 
@@ -66,11 +78,14 @@ public class Player1Movement : NetworkBehaviour
 
     void Acceleration()
     {
+        bool accelerating = accelerationInput && !paralyzed;
+        bool decelerating = decelerationInput && !paralyzed;
+
         if (currentBoost == 0 && currentSpeed <= maxSpeed)
         {
-            if (accelerationInput)
+            if (accelerating)
                 currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.deltaTime);
-            else if (decelerationInput)
+            else if (decelerating)
                 currentSpeed = Mathf.MoveTowards(currentSpeed, minSpeed, deceleration * Time.deltaTime);
             else
                 currentSpeed = Mathf.MoveTowards(currentSpeed, minSpeed, naturalDeceleration * Time.deltaTime);
@@ -92,7 +107,10 @@ public class Player1Movement : NetworkBehaviour
         float minX = roadOffset - steeringRange;
         float maxX = roadOffset + steeringRange;
 
-        float targetHorizontalMovement = strafeInput.x * steerSpeed;
+        Vector2 strafe = paralyzed ? Vector2.zero : strafeInput;
+        if (controlsInverted) strafe.x = -strafe.x;
+
+        float targetHorizontalMovement = strafe.x * steerSpeed;
         float horizontalMovement;
 
         if (traction > 0f)
@@ -105,12 +123,12 @@ public class Player1Movement : NetworkBehaviour
             horizontalMovement = rb.linearVelocity.x;
         }
 
-        if ((transform.position.x <= minX && strafeInput.x < 0) || (transform.position.x >= maxX && strafeInput.x > 0))
+        if ((transform.position.x <= minX && strafe.x < 0) || (transform.position.x >= maxX && strafe.x > 0))
         {
             horizontalMovement = 0f;
         }
 
-        rb.linearVelocity = new Vector3(horizontalMovement, rb.linearVelocity.y, currentSpeed);
+        rb.linearVelocity = new Vector3(horizontalMovement, rb.linearVelocity.y, currentSpeed * slowFactor);
 
         if (transform.position.x < minX || transform.position.x > maxX)
         {
@@ -130,6 +148,62 @@ public class Player1Movement : NetworkBehaviour
         yield return new WaitForSeconds(boostDuration);
 
         currentBoost = 0;
+    }
+
+    public void ApplySlow(float amount, float duration)
+    {
+        if (slowRoutine != null) StopCoroutine(slowRoutine);
+        slowRoutine = StartCoroutine(SlowRoutine(amount, duration));
+    }
+
+    IEnumerator SlowRoutine(float amount, float duration)
+    {
+        slowFactor = Mathf.Min(slowFactor, 1f - Mathf.Clamp01(amount));
+        yield return new WaitForSeconds(duration);
+        slowFactor = 1f;
+        slowRoutine = null;
+    }
+
+    public void ApplyTractionLoss(float loss, float duration)
+    {
+        if (tractionRoutine != null) StopCoroutine(tractionRoutine);
+        tractionRoutine = StartCoroutine(TractionRoutine(loss, duration));
+    }
+
+    IEnumerator TractionRoutine(float loss, float duration)
+    {
+        traction = Mathf.Min(traction, baseTraction * (1f - Mathf.Clamp01(loss)));
+        yield return new WaitForSeconds(duration);
+        traction = baseTraction;
+        tractionRoutine = null;
+    }
+
+    public void Paralyze(float duration)
+    {
+        if (paralyzeRoutine != null) StopCoroutine(paralyzeRoutine);
+        paralyzeRoutine = StartCoroutine(ParalyzeRoutine(duration));
+    }
+
+    IEnumerator ParalyzeRoutine(float duration)
+    {
+        paralyzed = true;
+        yield return new WaitForSeconds(duration);
+        paralyzed = false;
+        paralyzeRoutine = null;
+    }
+
+    public void InvertControls(float duration)
+    {
+        if (invertRoutine != null) StopCoroutine(invertRoutine);
+        invertRoutine = StartCoroutine(InvertRoutine(duration));
+    }
+
+    IEnumerator InvertRoutine(float duration)
+    {
+        controlsInverted = true;
+        yield return new WaitForSeconds(duration);
+        controlsInverted = false;
+        invertRoutine = null;
     }
 
     void Testing()
