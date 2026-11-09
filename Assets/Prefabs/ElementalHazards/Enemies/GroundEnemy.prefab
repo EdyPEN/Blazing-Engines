@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: -3319008907808058707}
   - component: {fileID: 6834421431123923034}
   - component: {fileID: -4418583349035965107}
+  - component: {fileID: 1830004996662223412}
   m_Layer: 0
   m_Name: GroundEnemy
   m_TagString: ElementalHazard
@@ -185,7 +186,6 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: c4e47a7650017bc4fbd47f38263679b7, type: 2}
   type: 1
   currentHealth: 0
-  attack: 0
   attackCooldown: 0
   distanceFromPlayer: {x: 0, y: 0, z: 30}
   player1Transform: {fileID: 0}
@@ -194,7 +194,54 @@ MonoBehaviour:
   damage: 10
   slowAmount: 0.3
   slowDuration: 2
-  tractionLoss: 0
+  trapTraction: 0
   neutralDamageMultiplier: 0.5
   neutralSlowMultiplier: 0.25
+  specialDuration: 1.5
   tickRate: 1
+--- !u!114 &1830004996662223412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2648150273604700785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkTransform
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkTransformExpanded: 0
+  AutoOwnerAuthorityTickOffset: 1
+  PositionInterpolationType: 0
+  RotationInterpolationType: 0
+  ScaleInterpolationType: 0
+  PositionLerpSmoothing: 1
+  PositionMaxInterpolationTime: 0.1
+  RotationLerpSmoothing: 1
+  RotationMaxInterpolationTime: 0.1
+  ScaleLerpSmoothing: 1
+  ScaleMaxInterpolationTime: 0.1
+  AuthorityMode: 0
+  TickSyncChildren: 0
+  UseUnreliableDeltas: 0
+  SyncPositionX: 1
+  SyncPositionY: 1
+  SyncPositionZ: 1
+  SyncRotAngleX: 1
+  SyncRotAngleY: 1
+  SyncRotAngleZ: 1
+  SyncScaleX: 1
+  SyncScaleY: 1
+  SyncScaleZ: 1
+  PositionThreshold: 0.001
+  RotAngleThreshold: 0.01
+  ScaleThreshold: 0.01
+  UseQuaternionSynchronization: 0
+  UseQuaternionCompression: 0
+  UseHalfFloatPrecision: 0
+  InLocalSpace: 0
+  SwitchTransformSpaceWhenParented: 0
+  Interpolate: 1
+  SlerpPosition: 0

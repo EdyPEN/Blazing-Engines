@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: IceHazard
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   elementName: 1
+  elementResistance: 0
   elementWeakness: 0
   enemyPrefab: {fileID: 2648150273604700785, guid: 120951e7e94213e46ac9dd5423f23618, type: 3}
   trapPrefab: {fileID: 7843711444007907875, guid: eeaadfad7ad39d84bbc91a49ac7b294e, type: 3}
   health: 2
   damage: 4
-  attackRate: 0
+  attackRate: 2.5

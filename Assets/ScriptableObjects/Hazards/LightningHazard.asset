@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: LightningHazard
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   elementName: 2
+  elementResistance: 0
   elementWeakness: 1
   enemyPrefab: {fileID: 2648150273604700785, guid: f13283b38ef40e243860a09adb39ad3d, type: 3}
   trapPrefab: {fileID: 5828460690195097165, guid: ffea7044281b7dd43afe2cf3dbc94380, type: 3}
   health: 6
   damage: 3
-  attackRate: 0
+  attackRate: 1

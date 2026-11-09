@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Netcode;
 
 public enum BulletTeam
 {
@@ -6,7 +7,7 @@ public enum BulletTeam
     Enemy
 }
 
-public class BulletBehavior : MonoBehaviour
+public class BulletBehavior : NetworkBehaviour
 {
     private BulletData data;
     private Rigidbody rb;
@@ -19,6 +20,7 @@ public class BulletBehavior : MonoBehaviour
 
     public void Initialize(BulletData bulletData, Vector3 direction, BulletTeam firingTeam)
     {
+        OnNetworkSpawn();
         data = bulletData;
         team = firingTeam;
 
