@@ -10,11 +10,11 @@ public class LightningTrap : HazardBase
         damage = 5;
         slowAmount = 0f;
         slowDuration = 0f;
-        specialDuration = 1.5f;
+        specialDuration = 4f;
     }
 
-    protected override void ApplySpecialEffects(Player1Movement player, float strength)
+    protected override void ApplySpecialEffects(Player1Movement player)
     {
-        player.Paralyze(specialDuration * strength);
+        player.Paralyze(specialDuration);
     }
 }

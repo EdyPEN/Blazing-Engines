@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using static ElementsScript;
 using static HazardSpawner;
-using Unity.Netcode;
 
 public class HazardBase : NetworkBehaviour, IDamageable
 {
@@ -20,7 +19,6 @@ public class HazardBase : NetworkBehaviour, IDamageable
     Player1Movement player1Script;
     public BulletData elementBulletData;
     public Transform shootingPoint;
-
 
     [Header("Trap Specific")]
     public int damage = 10;
@@ -43,7 +41,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     protected virtual void Values() { }
 
-    protected virtual void ApplySpecialEffects(Player1Movement player, float strength) { }
+    protected virtual void ApplySpecialEffects(Player1Movement player) { }
 
     public void Initialize(HazardType hazardType, GameObject player1)
     {
@@ -108,13 +106,14 @@ public class HazardBase : NetworkBehaviour, IDamageable
     protected virtual void Attack()
     {
         attackCooldown -= Time.deltaTime;
-        
+
         if (attackCooldown <= 0)
         {
             ShootCurrentElement();
             attackCooldown = data.attackRate;
         }
     }
+
     void ShootCurrentElement()
     {
         if (player1Transform == null || player1Script == null || shootingPoint == null) return;
@@ -198,6 +197,6 @@ public class HazardBase : NetworkBehaviour, IDamageable
         if (finalSlow > 0f)
             player.ApplySlow(finalSlow, slowDuration);
 
-        ApplySpecialEffects(player, slowMultiplier);
+        ApplySpecialEffects(player);
     }
 }

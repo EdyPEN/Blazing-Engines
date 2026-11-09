@@ -169,4 +169,4 @@ MonoBehaviour:
   neutralDamageMultiplier: 0.5
   neutralSlowMultiplier: 0.75
   specialDuration: 4
-  tickRate: 2
+  tickRate: 0.5
