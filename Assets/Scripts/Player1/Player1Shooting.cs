@@ -17,7 +17,7 @@ public class Player1Shooting : NetworkBehaviour
 
     void Update()
     {
-        if (!IsOwner) return;
+        if (!IsHost) return;
 
         if (elementBulletsData.Length == 0 || elementBulletsData[((int)player1CurrentElement)] == null) return;
 
