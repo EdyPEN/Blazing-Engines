@@ -69,17 +69,30 @@ public class Player1Health : NetworkBehaviour, IDamageable
         player1Camera.GetComponent<Player1CameraMovement>().enabled = false;
     }
 
+    public float CurrentFuel => Fuel.Value;
+    public event Action<float> FuelChanged;
+
     public override void OnNetworkSpawn()
     {
         base.OnNetworkSpawn();
+
+        Fuel.OnValueChanged += OnFuelChanged;
         isDead.OnValueChanged += OnDeathChanged;
+
+        FuelChanged?.Invoke(Fuel.Value);
         ApplyDeathVisual(isDead.Value);
     }
 
     public override void OnNetworkDespawn()
     {
+        Fuel.OnValueChanged -= OnFuelChanged;
         isDead.OnValueChanged -= OnDeathChanged;
         base.OnNetworkDespawn();
+    }
+
+    void OnFuelChanged(float previousValue, float newValue)
+    {
+        FuelChanged?.Invoke(newValue);
     }
 
     void OnDeathChanged(bool previousValue, bool newValue)
