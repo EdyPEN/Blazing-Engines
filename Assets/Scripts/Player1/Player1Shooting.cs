@@ -40,16 +40,37 @@ public class Player1Shooting : NetworkBehaviour
 
     void ShootCurrentElement()
     {
+        if (shootingPoint == null || Camera.main == null || Mouse.current == null) return;
 
-        BulletData activeData = elementBulletsData[((int)player1CurrentElement)];
-
+        BulletData activeData = elementBulletsData[(int)player1CurrentElement];
         Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
         Ray ray = Camera.main.ScreenPointToRay(mouseScreenPosition);
-        Vector3 targetPoint = Physics.Raycast(ray, out RaycastHit hit, 1000f) ? hit.point : ray.GetPoint(100f);
+        Vector3 targetPoint;
 
-        GameObject bulletObj = Instantiate(activeData.bulletPrefab, shootingPoint.position, Quaternion.identity);
+        if (Physics.Raycast(ray, out RaycastHit hit, 1000f))
+        {
+            targetPoint = hit.point;
+
+            HazardBase target = hit.collider.GetComponentInParent<HazardBase>();
+            if (target != null)
+            {
+                targetPoint = BulletAiming.GetInterceptPoint(
+                    shootingPoint.position,
+                    hit.collider.bounds.center,
+                    new Vector3 (0, 0, target.AimVelocity.z),
+                    activeData.speed,
+                    activeData.lifespan);
+            }
+        }
+        else
+        {
+            targetPoint = ray.GetPoint(100f);
+        }
 
         Vector3 shootDirection = (targetPoint - shootingPoint.position).normalized;
+        if (shootDirection.sqrMagnitude <= Mathf.Epsilon) return;
+
+        GameObject bulletObj = Instantiate(activeData.bulletPrefab, shootingPoint.position, Quaternion.identity);
         bulletObj.transform.rotation = Quaternion.LookRotation(shootDirection);
 
         if (bulletObj.TryGetComponent<BulletBehavior>(out BulletBehavior behavior))
