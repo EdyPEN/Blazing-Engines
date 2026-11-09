@@ -82,7 +82,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7993272289397286446}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -167,4 +167,5 @@ MonoBehaviour:
   currentElement: 0
   spawnPoint: {fileID: 4904903533073124554}
   player1: {fileID: 0}
+  occupied: 0
   spawn: 0
