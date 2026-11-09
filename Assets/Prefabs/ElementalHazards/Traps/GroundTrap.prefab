@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3670152543
+  GlobalObjectIdHash: 677824089
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -163,10 +163,10 @@ MonoBehaviour:
   elementBulletData: {fileID: 0}
   shootingPoint: {fileID: 0}
   damage: 10
-  slowAmount: 0.3
+  slowAmount: 0.75
   slowDuration: 2
-  tractionLoss: 0
+  trapTraction: 2
   neutralDamageMultiplier: 0.5
-  neutralSlowMultiplier: 0.25
-  specialDuration: 1.5
-  tickRate: 1
+  neutralSlowMultiplier: 0.75
+  specialDuration: 4
+  tickRate: 2

@@ -6,6 +6,7 @@ using System;
 public class Player1Health : NetworkBehaviour, IDamageable
 {
     [SerializeField] private NetworkVariable<float> Fuel = new NetworkVariable<float>(100);
+    private NetworkVariable<bool> isDead = new NetworkVariable<bool>(false);
 
     public Camera player1Camera;
 
@@ -59,12 +60,37 @@ public class Player1Health : NetworkBehaviour, IDamageable
 
     public void Death()
     {
-        if (!IsHost) return;
+        if (!IsHost || isDead.Value) return;
 
-        this.GetComponentInChildren<MeshRenderer>().enabled = false;
-        this.GetComponent<Player1Movement>().enabled = false;
+        isDead.Value = true;
+        ApplyDeathVisual(true);
+
+        GetComponent<Player1Movement>().enabled = false;
         player1Camera.GetComponent<Player1CameraMovement>().enabled = false;
+    }
 
-        //PlayerDed
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+        isDead.OnValueChanged += OnDeathChanged;
+        ApplyDeathVisual(isDead.Value);
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        isDead.OnValueChanged -= OnDeathChanged;
+        base.OnNetworkDespawn();
+    }
+
+    void OnDeathChanged(bool previousValue, bool newValue)
+    {
+        ApplyDeathVisual(newValue);
+    }
+
+    void ApplyDeathVisual(bool dead)
+    {
+        MeshRenderer meshRenderer = GetComponentInChildren<MeshRenderer>();
+        if (meshRenderer != null)
+            meshRenderer.enabled = !dead;
     }
 }

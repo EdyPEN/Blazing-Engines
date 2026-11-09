@@ -162,11 +162,11 @@ MonoBehaviour:
   player1Transform: {fileID: 0}
   elementBulletData: {fileID: 0}
   shootingPoint: {fileID: 0}
-  damage: 0
-  slowAmount: 0.97
-  slowDuration: 5
+  damage: 10
+  slowAmount: 0.75
+  slowDuration: 6
   trapTraction: 1
   neutralDamageMultiplier: 0.5
   neutralSlowMultiplier: 0.75
-  specialDuration: 3
-  tickRate: 1
+  specialDuration: 4
+  tickRate: 10

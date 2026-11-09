@@ -163,10 +163,10 @@ MonoBehaviour:
   elementBulletData: {fileID: 0}
   shootingPoint: {fileID: 0}
   damage: 10
-  slowAmount: 0.3
+  slowAmount: 0.75
   slowDuration: 2
-  tractionLoss: 0
+  trapTraction: 5
   neutralDamageMultiplier: 0.5
-  neutralSlowMultiplier: 0.25
+  neutralSlowMultiplier: 0.75
   specialDuration: 1.5
-  tickRate: 1
+  tickRate: 10
