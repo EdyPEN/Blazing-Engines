@@ -190,22 +190,14 @@ public class HazardBase : NetworkBehaviour, IDamageable
     {
         Elements playerElement = Player1ElementSwitch.player1CurrentElement;
 
-        if (playerElement == data.elementWeakness)
-        {
-            Debug.Log(name + " resisted");
-            return;
-        }
-
         bool isWeak = playerElement == PlayerWeakElement;
-        float damageMultiplier = isWeak ? 1f : neutralDamageMultiplier;
         float slowMultiplier = isWeak ? 1f : neutralSlowMultiplier;
 
-        int finalDamage = Mathf.RoundToInt(damage * damageMultiplier);
         float finalSlow = slowAmount * slowMultiplier;
         float finalTractionLoss = tractionLoss * slowMultiplier;
 
-        if (finalDamage > 0 && health != null)
-            health.TakeDamage(finalDamage);
+        if (health != null)
+            health.TakeHazardDamage(data);
 
         if (finalTractionLoss > 0f)
             player.ApplyTractionLoss(finalTractionLoss, slowDuration);

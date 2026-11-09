@@ -1,10 +1,11 @@
 using UnityEngine;
 using Unity.Netcode;
 using static Player1ElementSwitch;
+using System;
 
-public class Player1Health : NetworkBehaviour
+public class Player1Health : NetworkBehaviour, IDamageable
 {
-    private NetworkVariable<float> Fuel = new NetworkVariable<float>(100);
+    [SerializeField] private NetworkVariable<float> Fuel = new NetworkVariable<float>(100);
 
     void Start()
     {
@@ -15,23 +16,15 @@ public class Player1Health : NetworkBehaviour
     {
         if (!IsHost) return;
 
+        Console.WriteLine(Fuel);
+
         if (Fuel.Value > 0) return;
 
         Death();
 
     }
 
-    public void TakeDamage(float amount)
-    {
-        if (!IsServer) return;
-
-        Fuel.Value -= amount;
-
-        if (Fuel.Value <= 0)
-            Death();
-    }
-
-    public void TakeDamage(HazardData hazardData)
+    public void TakeHazardDamage(HazardData hazardData)
     {
         if (hazardData.elementName == player1ElementWeakness)
         {
@@ -46,9 +39,27 @@ public class Player1Health : NetworkBehaviour
         if (Fuel.Value <= 0)
             Death();
     }
+    public void TakeDamage(BulletData bulletData)
+    {
+        if (bulletData.elementName == player1ElementWeakness)
+        {
+            Fuel.Value -= (bulletData.damage * 2);
+            return;
+        }
+        else if (bulletData.elementName == player1ElementResistance)
+            Fuel.Value -= (bulletData.damage / 2);
+        else
+            Fuel.Value -= bulletData.damage;
+
+        if (Fuel.Value <= 0)
+            Death();
+    }
 
     public void Death()
     {
+        if (!IsHost) return;
+
+        this.GetComponent<MeshRenderer>().enabled = false;
         //PlayerDed
     }
 }
