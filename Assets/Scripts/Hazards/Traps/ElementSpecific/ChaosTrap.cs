@@ -10,11 +10,11 @@ public class ChaosTrap : HazardBase
         damage = 5;
         slowAmount = 0f;
         slowDuration = 0f;
-        specialDuration = 3f;
+        specialDuration = 4f;
     }
 
-    protected override void ApplySpecialEffects(Player1Movement player, float strength)
+    protected override void ApplySpecialEffects(Player1Movement player)
     {
-        player.InvertControls(specialDuration * strength);
+        player.InvertControls(specialDuration);
     }
 }

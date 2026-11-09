@@ -3530,12 +3530,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2518142503804204966, guid: da05c63845671c9468ac15626c5713ce, type: 3}
     - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
+      propertyPath: presets.Array.data[1].weight
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
       propertyPath: presets.Array.data[2].prefab
       value: 
       objectReference: {fileID: 4250087652765413994, guid: b1b51840668b8504a81cedeea25b4f31, type: 3}
     - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
       propertyPath: presets.Array.data[2].weight
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
       propertyPath: presets.Array.data[3].prefab
