@@ -1133,6 +1133,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7862298875545291670, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: player1Camera
+      value: 
+      objectReference: {fileID: 850522433}
     - target: {fileID: 9150345800186323326, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
       propertyPath: SyncScaleX
       value: 0
