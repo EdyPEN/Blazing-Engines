@@ -26,7 +26,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     public int damage = 10;
     [Range(0f, 1f)] public float slowAmount = 0.3f;
     public float slowDuration = 2f;
-    [Range(0f, 1f)] public float tractionLoss = 0f;
+    [Range(0f, 5f)] public float trapTraction = 0f;
     [Range(0f, 1f)] public float neutralDamageMultiplier = 0.5f;
     [Range(0f, 1f)] public float neutralSlowMultiplier = 0.25f;
     public float specialDuration = 1.5f;
@@ -36,10 +36,6 @@ public class HazardBase : NetworkBehaviour, IDamageable
     protected virtual Elements PlayerWeakElement => default;
     protected virtual bool DamageOverTime => false;
 
-    // public override void OnNetworkSpawn()
-    // {
-    //     base.OnNetworkSpawn();
-    // }
     protected virtual void Awake()
     {
         Values();
@@ -144,13 +140,10 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     protected virtual void DeathAction()
     {
-        if (type == HazardType.trap)
-        {
-            if (NetworkObject != null && NetworkObject.IsSpawned)
-                NetworkObject.Despawn();
-            else
-                Destroy(gameObject);
-        }
+        if (NetworkObject != null && NetworkObject.IsSpawned)
+            NetworkObject.Despawn();
+        else
+            Destroy(gameObject);
     }
 
     void OnTriggerEnter(Collider other)
@@ -194,13 +187,13 @@ public class HazardBase : NetworkBehaviour, IDamageable
         float slowMultiplier = isWeak ? 1f : neutralSlowMultiplier;
 
         float finalSlow = slowAmount * slowMultiplier;
-        float finalTractionLoss = tractionLoss * slowMultiplier;
+        float finalTractionLoss = trapTraction / slowMultiplier;
 
         if (health != null)
             health.TakeHazardDamage(data);
 
         if (finalTractionLoss > 0f)
-            player.ApplyTractionLoss(finalTractionLoss, slowDuration);
+            player.ApplyTraction(finalTractionLoss, slowDuration);
 
         if (finalSlow > 0f)
             player.ApplySlow(finalSlow, slowDuration);

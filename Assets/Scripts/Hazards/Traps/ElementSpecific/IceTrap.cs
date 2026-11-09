@@ -11,7 +11,7 @@ public class IceTrap : HazardBase
         damage = 0;
         slowAmount = 0.1f;
         slowDuration = 1f;
-        tractionLoss = 0.7f;
+        trapTraction = 0.7f;
         tickRate = 0.5f;
     }
 }

@@ -59,7 +59,7 @@ public class Player1Health : NetworkBehaviour, IDamageable
     {
         if (!IsHost) return;
 
-        this.GetComponent<MeshRenderer>().enabled = false;
+        this.GetComponentInChildren<MeshRenderer>().enabled = false;
         //PlayerDed
     }
 }

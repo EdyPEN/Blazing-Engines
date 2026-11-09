@@ -2,6 +2,7 @@ using Unity.Netcode;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System;
 
 public class Player1Movement : NetworkBehaviour
 {
@@ -43,8 +44,11 @@ public class Player1Movement : NetworkBehaviour
 
     public bool ControlsInverted => controlsInverted;
 
+    private float baseSpeed;
+
     private void Start()
     {
+        baseSpeed = minSpeed;
         currentSpeed = minSpeed;
         baseTraction = traction;
     }
@@ -81,25 +85,28 @@ public class Player1Movement : NetworkBehaviour
         bool accelerating = accelerationInput && !paralyzed;
         bool decelerating = decelerationInput && !paralyzed;
 
-        if (currentBoost == 0 && currentSpeed <= maxSpeed)
+        if (currentBoost == 0 && baseSpeed <= maxSpeed)
         {
             if (accelerating)
-                currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.deltaTime);
+                baseSpeed = Mathf.MoveTowards(baseSpeed, maxSpeed, acceleration * Time.deltaTime);
             else if (decelerating)
-                currentSpeed = Mathf.MoveTowards(currentSpeed, minSpeed, deceleration * Time.deltaTime);
+                baseSpeed = Mathf.MoveTowards(baseSpeed, minSpeed, deceleration * Time.deltaTime);
             else
-                currentSpeed = Mathf.MoveTowards(currentSpeed, minSpeed, naturalDeceleration * Time.deltaTime);
+                baseSpeed = Mathf.MoveTowards(baseSpeed, minSpeed, naturalDeceleration * Time.deltaTime);
 
-            currentSpeed = Mathf.Clamp(currentSpeed, minSpeed, maxSpeed);
+            baseSpeed = Mathf.Clamp(baseSpeed, minSpeed, maxSpeed);
         }
         else if (currentBoost == 0)
-            currentSpeed = Mathf.MoveTowards(currentSpeed, minSpeed, boostedDeceleration * Time.deltaTime);
+        {
+            baseSpeed = Mathf.MoveTowards(baseSpeed, minSpeed, boostedDeceleration * Time.deltaTime);
+        }
         else
         {
-            currentSpeed = Mathf.MoveTowards(currentSpeed, maxBoostedSpeed, currentBoost * Time.deltaTime);
-            currentSpeed = Mathf.Clamp(currentSpeed, minSpeed, maxBoostedSpeed);
+            baseSpeed = Mathf.MoveTowards(baseSpeed, maxBoostedSpeed, currentBoost * Time.deltaTime);
+            baseSpeed = Mathf.Clamp(baseSpeed, minSpeed, maxBoostedSpeed);
         }
 
+        currentSpeed = baseSpeed * slowFactor;
     }
 
     void MoveCar()
@@ -128,7 +135,7 @@ public class Player1Movement : NetworkBehaviour
             horizontalMovement = 0f;
         }
 
-        rb.linearVelocity = new Vector3(horizontalMovement, rb.linearVelocity.y, currentSpeed * slowFactor);
+        rb.linearVelocity = new Vector3(horizontalMovement, rb.linearVelocity.y, currentSpeed);
 
         if (transform.position.x < minX || transform.position.x > maxX)
         {
@@ -164,15 +171,15 @@ public class Player1Movement : NetworkBehaviour
         slowRoutine = null;
     }
 
-    public void ApplyTractionLoss(float loss, float duration)
+    public void ApplyTraction(float trapTraction, float duration)
     {
         if (tractionRoutine != null) StopCoroutine(tractionRoutine);
-        tractionRoutine = StartCoroutine(TractionRoutine(loss, duration));
+        tractionRoutine = StartCoroutine(TractionRoutine(trapTraction, duration));
     }
 
     IEnumerator TractionRoutine(float loss, float duration)
     {
-        traction = Mathf.Min(traction, baseTraction * (1f - Mathf.Clamp01(loss)));
+        traction = Mathf.Min(baseTraction, Mathf.Clamp(loss, 0, 5));
         yield return new WaitForSeconds(duration);
         traction = baseTraction;
         tractionRoutine = null;
