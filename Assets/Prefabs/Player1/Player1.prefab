@@ -200,6 +200,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de99f6fda0cab80498b9ad65a8225ee5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &5684864775717215209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219,6 +220,7 @@ MonoBehaviour:
   minSpeed: 8
   currentSpeed: 0
   roadOffset: 0
+  traction: 5
   acceleration: 1
   deceleration: 4
   boostedDeceleration: 1.5
@@ -238,13 +240,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 520846155bf5ad6408a26fa359622b4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  ShowTopMostFoldoutHeaderGroup: 1
   elementBulletsData:
   - {fileID: 11400000, guid: c124d9638e1b87842ab235fe073d5b3e, type: 2}
   - {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
   - {fileID: 11400000, guid: ab96bc8d95c3ce047a1156b4aadabe4b, type: 2}
   - {fileID: 11400000, guid: 70d808f8e3968074d99ac90ef1ce6214, type: 2}
   - {fileID: 11400000, guid: 53396db4cd25e45438a030adb83b16aa, type: 2}
-  currentElement: 0
   shootingPoint: {fileID: 3201487512245598343}
   shootingCooldown: 0
   playerRigidBody: {fileID: 0}
