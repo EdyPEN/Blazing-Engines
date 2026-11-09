@@ -8,7 +8,7 @@ public class Player1Shooting : NetworkBehaviour
     public BulletData[] elementBulletsData;
     public Transform shootingPoint;
     public float shootingCooldown;
-    public Rigidbody playerRigidBody;
+    private Rigidbody playerRigidBody;
 
     private void Start()
     {

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using static ElementsScript;
 using static HazardSpawner;
 
@@ -10,11 +11,15 @@ public class HazardBase : MonoBehaviour, IDamageable
     [Header ("General")]
     public int currentHealth;
 
-    [Header ("Enemy Specific")]
+    [Header("Enemy Specific")]
+    public bool attack;
     public float attackCooldown;
     public Vector3 distanceFromPlayer;
     public Transform player1Transform;
     Player1Movement player1Script;
+    public BulletData[] elementBulletsData;
+    public Transform shootingPoint;
+
 
     [Header("Trap Specific")]
     public int damage = 10;
@@ -45,7 +50,7 @@ public class HazardBase : MonoBehaviour, IDamageable
 
     public void Update()
     {
-        //if (data == null) return;
+        if (data == null) return;
 
         if (type == HazardType.enemy)
             EnemyBehavior();
@@ -88,9 +93,26 @@ public class HazardBase : MonoBehaviour, IDamageable
     protected virtual void Attack()
     {
         attackCooldown -= Time.deltaTime;
+        
         if (attackCooldown <= 0)
         {
+            ShootCurrentElement();
             attackCooldown = data.attackRate;
+        }
+    }
+    void ShootCurrentElement()
+    {
+        if (player1Transform == null || shootingPoint == null) return;
+
+        BulletData activeData = elementBulletsData[(int)data.elementName];
+        Vector3 shootDirection = (player1Transform.position - shootingPoint.position).normalized;
+
+        GameObject bulletObj = Instantiate(activeData.bulletPrefab, shootingPoint.position, Quaternion.identity);
+        bulletObj.transform.rotation = Quaternion.LookRotation(shootDirection);
+
+        if (bulletObj.TryGetComponent<BulletBehavior>(out BulletBehavior behavior))
+        {
+            behavior.Initialize(activeData, shootDirection);
         }
     }
 

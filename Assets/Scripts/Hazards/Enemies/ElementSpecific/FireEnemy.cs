@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class FireEnemy : HazardBase
 {
@@ -17,7 +18,7 @@ public class FireEnemy : HazardBase
 
     protected override void Attack()
     {
-        Debug.Log("Fire Attacked");
+        base.Attack();
     }
 
     protected override void DeathAction()
