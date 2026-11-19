@@ -217,8 +217,8 @@ MonoBehaviour:
   player1Transform: {fileID: 0}
   elementBulletData: {fileID: 0}
   shootingPoint: {fileID: 0}
-  groundTrackingSpeed: 40
-  groundTrackingResponsiveness: 5
+  trackingSpeed: 40
+  trackingResponsiveness: 4
   damage: 10
   slowAmount: 0.3
   slowDuration: 2

@@ -21,8 +21,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
     Player1Movement player1Script;
     public BulletData elementBulletData;
     public Transform shootingPoint;
-    [SerializeField] float groundTrackingSpeed = 20f;
-    [SerializeField] float groundTrackingResponsiveness = 4f;
+    [SerializeField] float trackingSpeed;
+    [SerializeField] float trackingResponsiveness;
 
     Rigidbody enemyRigidbody;
 
@@ -92,36 +92,18 @@ public class HazardBase : NetworkBehaviour, IDamageable
     void EnemyBehavior()
     {
         if (player1Transform == null || player1Script == null) return;
-
-        if (isFlyingEnemy)
-            TrackPlayer();
-
         Attack();
     }
 
     protected virtual void FixedUpdate()
     {
-        if (!IsServer || type != HazardType.enemy || isFlyingEnemy) return;
+        if (!IsServer || type != HazardType.enemy) return;
         if (player1Transform == null || player1Script == null || enemyRigidbody == null) return;
 
-        TrackGroundPlayer();
+        TrackPlayer();
     }
 
-    protected virtual void TrackPlayer()
-    {
-        if (transform.position.z - player1Transform.position.z > distanceFromPlayer.z) return;
-
-        tracking = true;
-
-        transform.position = new Vector3
-        (
-            player1Script.roadOffset + distanceFromPlayer.x,
-            player1Transform.position.y + distanceFromPlayer.y,
-            player1Transform.position.z + distanceFromPlayer.z
-        );
-    }
-
-    void TrackGroundPlayer()
+    void TrackPlayer()
     {
         if (transform.position.z - player1Transform.position.z > distanceFromPlayer.z) return;
 
@@ -134,19 +116,37 @@ public class HazardBase : NetworkBehaviour, IDamageable
         float forwardError = targetZ - enemyRigidbody.position.z;
 
         float targetVelocityX = Mathf.Clamp(
-            horizontalError * groundTrackingResponsiveness,
-            -groundTrackingSpeed,
-            groundTrackingSpeed);
+            horizontalError * trackingResponsiveness,
+            -trackingSpeed,
+            trackingSpeed);
+
 
         float targetVelocityZ = Mathf.Clamp(
-            player1Script.Velocity.z + forwardError * groundTrackingResponsiveness,
-            -groundTrackingSpeed,
-            groundTrackingSpeed);
+            player1Script.Velocity.z + forwardError * trackingResponsiveness,
+            -trackingSpeed,
+            trackingSpeed);
 
-        enemyRigidbody.linearVelocity = new Vector3(
-            targetVelocityX,
-            enemyRigidbody.linearVelocity.y,
-            targetVelocityZ);
+        if (isFlyingEnemy)
+        {
+            float targetY = player1Transform.position.y + distanceFromPlayer.y;
+
+            float verticalError = targetY - enemyRigidbody.position.y;
+
+            float targetVelocityY = Mathf.Clamp(
+                player1Script.Velocity.y + verticalError * trackingResponsiveness,
+                -trackingSpeed,
+                trackingSpeed);
+
+            enemyRigidbody.linearVelocity = new Vector3(
+                targetVelocityX,
+                targetVelocityY,
+                targetVelocityZ);
+        }
+        else
+            enemyRigidbody.linearVelocity = new Vector3(
+                targetVelocityX,
+                enemyRigidbody.linearVelocity.y,
+                targetVelocityZ);
     }
 
     protected virtual void Attack()

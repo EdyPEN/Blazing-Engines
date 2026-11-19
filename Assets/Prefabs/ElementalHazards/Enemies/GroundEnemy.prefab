@@ -218,8 +218,8 @@ MonoBehaviour:
   player1Transform: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: 53396db4cd25e45438a030adb83b16aa, type: 2}
   shootingPoint: {fileID: 2914159309705181734}
-  groundTrackingSpeed: 40
-  groundTrackingResponsiveness: 5
+  trackingSpeed: 40
+  trackingResponsiveness: 4
   damage: 10
   slowAmount: 0.3
   slowDuration: 2
