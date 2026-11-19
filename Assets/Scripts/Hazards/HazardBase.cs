@@ -23,6 +23,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
     public Transform shootingPoint;
     [SerializeField] float trackingSpeed;
     [SerializeField] float trackingResponsiveness;
+    [SerializeField] float smoothTrackingDuration;
+    float smoothTrackingTimer;
 
     Rigidbody enemyRigidbody;
 
@@ -62,6 +64,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
             player1Transform = player1.transform;
             player1Script = player1.GetComponent<Player1Movement>();
             enemyRigidbody = GetComponent<Rigidbody>();
+            smoothTrackingTimer = smoothTrackingDuration;
         }
     }
 
@@ -128,12 +131,24 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         if (isFlyingEnemy)
         {
-            float targetY = player1Transform.position.y + distanceFromPlayer.y;
+            if (smoothTrackingTimer <= 0)
+            {
+                enemyRigidbody.position = new Vector3(
+                    targetX,
+                    player1Transform.position.y + distanceFromPlayer.y,
+                    targetZ);
 
+                enemyRigidbody.linearVelocity = Vector3.zero;
+                return;
+            }
+
+            smoothTrackingTimer -= Time.fixedDeltaTime;
+
+            float targetY = player1Transform.position.y + distanceFromPlayer.y;
             float verticalError = targetY - enemyRigidbody.position.y;
 
             float targetVelocityY = Mathf.Clamp(
-                player1Script.Velocity.y + verticalError * trackingResponsiveness,
+                verticalError * trackingResponsiveness,
                 -trackingSpeed,
                 trackingSpeed);
 

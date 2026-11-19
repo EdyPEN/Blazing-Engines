@@ -194,7 +194,8 @@ MonoBehaviour:
   elementBulletData: {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
   shootingPoint: {fileID: 3205796299094241702}
   trackingSpeed: 40
-  trackingResponsiveness: 4
+  trackingResponsiveness: 9
+  smoothTrackingDuration: 0.5
   damage: 10
   slowAmount: 0.3
   slowDuration: 2

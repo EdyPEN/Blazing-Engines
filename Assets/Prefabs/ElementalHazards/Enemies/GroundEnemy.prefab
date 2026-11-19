@@ -220,6 +220,8 @@ MonoBehaviour:
   shootingPoint: {fileID: 2914159309705181734}
   trackingSpeed: 40
   trackingResponsiveness: 4
+  smoothTrackingDuration: 0
+  smoothTrackingTimer: 0
   damage: 10
   slowAmount: 0.3
   slowDuration: 2

@@ -118,9 +118,6 @@ public class Player1Movement : NetworkBehaviour
 
     void MoveCar()
     {
-        float minX = roadOffset - steeringRange;
-        float maxX = roadOffset + steeringRange;
-
         Vector2 strafe = paralyzed ? Vector2.zero : strafeInput;
         if (controlsInverted) strafe.x = -strafe.x;
 
@@ -137,16 +134,16 @@ public class Player1Movement : NetworkBehaviour
             horizontalMovement = rb.linearVelocity.x;
         }
 
-        if ((transform.position.x <= minX && strafe.x < 0) || (transform.position.x >= maxX && strafe.x > 0))
+        if ((transform.position.x <= -steeringRange && strafe.x < 0) || (transform.position.x >= steeringRange && strafe.x > 0))
         {
             horizontalMovement = 0f;
         }
 
         rb.linearVelocity = new Vector3(horizontalMovement, rb.linearVelocity.y, currentSpeed);
 
-        if (transform.position.x < minX || transform.position.x > maxX)
+        if (transform.position.x < -steeringRange || transform.position.x > steeringRange)
         {
-            transform.position = new Vector3(Mathf.Clamp(transform.position.x, minX, maxX), transform.position.y, transform.position.z);
+            transform.position = new Vector3(Mathf.Clamp(transform.position.x, -steeringRange, steeringRange), transform.position.y, transform.position.z);
         }
     }
 
