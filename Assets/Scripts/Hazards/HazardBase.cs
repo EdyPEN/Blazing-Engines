@@ -153,7 +153,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
         if (player == null) return;
 
         tickTimer = 0f;
-        ApplyTrapEffects(player, other.GetComponentInParent<Player1Health>());
+        ApplyTrapEffects(player, other.GetComponentInParent<Player1Fuel>());
     }
 
     void OnTriggerStay(Collider other)
@@ -167,7 +167,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
         if (tickTimer >= tickRate)
         {
             tickTimer = 0f;
-            ApplyTrapEffects(player, other.GetComponentInParent<Player1Health>());
+            ApplyTrapEffects(player, other.GetComponentInParent<Player1Fuel>());
         }
     }
 
@@ -178,7 +178,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     public bool IsEnemy => type == HazardType.enemy;
 
-    void ApplyTrapEffects(Player1Movement player, Player1Health health)
+    void ApplyTrapEffects(Player1Movement player, Player1Fuel health)
     {
         Elements playerElement = Player1ElementSwitch.player1CurrentElement;
 

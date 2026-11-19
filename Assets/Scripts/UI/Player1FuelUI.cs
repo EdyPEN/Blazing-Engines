@@ -4,24 +4,24 @@ using TMPro;
 
 public class Player1FuelUI : MonoBehaviour
 {
-    [SerializeField] private Player1Health player1Health;
+    [SerializeField] private Player1Fuel player1Fuel;
     [SerializeField] private TMP_Text fuelText;
 
     private void OnEnable()
     {
-        if (player1Health == null || fuelText == null)
+        if (player1Fuel == null || fuelText == null)
             return;
 
-        player1Health.FuelChanged += UpdateFuelText;
+        player1Fuel.FuelChanged += UpdateFuelText;
 
         // Display the initial fuel value.
-        UpdateFuelText(player1Health.CurrentFuel);
+        UpdateFuelText(player1Fuel.CurrentFuel);
     }
 
     private void OnDisable()
     {
-        if (player1Health != null)
-            player1Health.FuelChanged -= UpdateFuelText;
+        if (player1Fuel != null)
+            player1Fuel.FuelChanged -= UpdateFuelText;
     }
 
     private void UpdateFuelText(float fuel)

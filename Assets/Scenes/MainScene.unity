@@ -1172,6 +1172,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player1
       objectReference: {fileID: 0}
+    - target: {fileID: 1316865581046897288, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: player1Camera
+      value: 
+      objectReference: {fileID: 850522433}
     - target: {fileID: 2228249926174866813, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
       propertyPath: m_InScenePlaced
       value: 1
@@ -1264,7 +1268,8 @@ PrefabInstance:
       propertyPath: SyncRotAngleZ
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7862298875545291670, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1281,15 +1286,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &728542525 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7862298875545291670, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1316865581046897288, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
   m_PrefabInstance: {fileID: 728542522}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 728542523}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ed7f3287961f86419f0cae3dc977868, type: 3}
+  m_Script: {fileID: 11500000, guid: e636c8ec3b9b37b43b11e1de56979b8f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
+  m_EditorClassIdentifier: Assembly-CSharp::Player1Fuel
 --- !u!1 &787553408
 GameObject:
   m_ObjectHideFlags: 0

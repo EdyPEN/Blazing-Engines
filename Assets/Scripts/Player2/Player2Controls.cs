@@ -26,11 +26,8 @@ public class Player2Controls : NetworkBehaviour
 
     void Start()
     {
-        player2Canvas.enabled = false;
-
-        SetHighlight(elementHighlights, -1);
-        SetHighlight(typeHighlights, -1);
-        SetHighlight(sectionHighlights, -1);
+        if (IsHost)
+            player2Canvas.enabled = false;
     }
 
     void Update()

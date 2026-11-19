@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 2306085570344778384}
   - component: {fileID: 5684864775717215209}
   - component: {fileID: 3809376549457204392}
-  - component: {fileID: 7862298875545291670}
+  - component: {fileID: 1316865581046897288}
   - component: {fileID: 4243834968609398212}
   - component: {fileID: 207238641712055456}
   m_Layer: 0
@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2676653746
+  GlobalObjectIdHash: 2688498327
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -221,12 +221,13 @@ MonoBehaviour:
   currentSpeed: 0
   roadOffset: 0
   traction: 5
-  acceleration: 1
+  acceleration: 1.5
   deceleration: 4
   boostedDeceleration: 1.5
   naturalDeceleration: 0.6
   steeringRange: 5
-  steerSpeed: 4
+  steerSpeed: 5
+  slowTransitionSpeed: 1
   testingReturn: 0
 --- !u!114 &3809376549457204392
 MonoBehaviour:
@@ -249,7 +250,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 53396db4cd25e45438a030adb83b16aa, type: 2}
   shootingPoint: {fileID: 3201487512245598343}
   shootingCooldown: 0
---- !u!114 &7862298875545291670
+--- !u!114 &1316865581046897288
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -258,15 +259,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 257091622132504299}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ed7f3287961f86419f0cae3dc977868, type: 3}
+  m_Script: {fileID: 11500000, guid: e636c8ec3b9b37b43b11e1de56979b8f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
+  m_EditorClassIdentifier: Assembly-CSharp::Player1Fuel
   ShowTopMostFoldoutHeaderGroup: 1
   Fuel:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 100
+  maxFuel: 100
+  fuelLossRate: 0.5
+  checkpointFuelGain: 30
+  player1Camera: {fileID: 0}
 --- !u!114 &4243834968609398212
 MonoBehaviour:
   m_ObjectHideFlags: 0

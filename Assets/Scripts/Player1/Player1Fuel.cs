@@ -3,28 +3,39 @@ using Unity.Netcode;
 using static Player1ElementSwitch;
 using System;
 
-public class Player1Health : NetworkBehaviour, IDamageable
+public class Player1Fuel : NetworkBehaviour, IDamageable
 {
     [SerializeField] private NetworkVariable<float> Fuel = new NetworkVariable<float>(100);
     private NetworkVariable<bool> isDead = new NetworkVariable<bool>(false);
 
+    [SerializeField] private float maxFuel;
+    [SerializeField] private float fuelLossRate;
+    [SerializeField] private float checkpointFuelGain;
+
     public Camera player1Camera;
 
-    void Start()
+    private void Start()
     {
+        if (!IsHost) return;
 
+        Fuel.Value = maxFuel;
     }
 
     void Update()
     {
         if (!IsHost) return;
 
-        Console.WriteLine(Fuel);
+        PassiveFuelLoss();
 
         if (Fuel.Value > 0) return;
 
         Death();
 
+    }
+
+    public void PassiveFuelLoss()
+    {
+        Fuel.Value -= fuelLossRate * Time.deltaTime;
     }
 
     public void TakeHazardDamage(HazardData hazardData)
@@ -42,6 +53,7 @@ public class Player1Health : NetworkBehaviour, IDamageable
         if (Fuel.Value <= 0)
             Death();
     }
+
     public void TakeDamage(BulletData bulletData)
     {
         if (bulletData.elementName == player1ElementWeakness)
@@ -56,6 +68,10 @@ public class Player1Health : NetworkBehaviour, IDamageable
 
         if (Fuel.Value <= 0)
             Death();
+    }
+    public void CheckpointFuelGain()
+    {
+        Fuel.Value = Mathf.Clamp(Fuel.Value + checkpointFuelGain, Fuel.Value, maxFuel);
     }
 
     public void Death()
