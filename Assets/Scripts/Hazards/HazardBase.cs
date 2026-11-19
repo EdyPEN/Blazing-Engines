@@ -13,12 +13,18 @@ public class HazardBase : NetworkBehaviour, IDamageable
     public int currentHealth;
 
     [Header("Enemy Specific")]
+    public bool isFlyingEnemy;
+    public bool tracking;
     public float attackCooldown;
     public Vector3 distanceFromPlayer;
     public Transform player1Transform;
     Player1Movement player1Script;
     public BulletData elementBulletData;
     public Transform shootingPoint;
+    [SerializeField] float groundTrackingSpeed = 20f;
+    [SerializeField] float groundTrackingResponsiveness = 4f;
+
+    Rigidbody enemyRigidbody;
 
     [Header("Trap Specific")]
     public int damage = 10;
@@ -55,6 +61,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
             attackCooldown = data.attackRate;
             player1Transform = player1.transform;
             player1Script = player1.GetComponent<Player1Movement>();
+            enemyRigidbody = GetComponent<Rigidbody>();
         }
     }
 
@@ -86,25 +93,66 @@ public class HazardBase : NetworkBehaviour, IDamageable
     {
         if (player1Transform == null || player1Script == null) return;
 
-        TrackPlayer();
+        if (isFlyingEnemy)
+            TrackPlayer();
+
         Attack();
+    }
+
+    protected virtual void FixedUpdate()
+    {
+        if (!IsServer || type != HazardType.enemy || isFlyingEnemy) return;
+        if (player1Transform == null || player1Script == null || enemyRigidbody == null) return;
+
+        TrackGroundPlayer();
     }
 
     protected virtual void TrackPlayer()
     {
-        if (transform.position.z - player1Transform.position.z <= distanceFromPlayer.z)
-        {
-            transform.position = new Vector3
-            (
-                player1Script.roadOffset + distanceFromPlayer.x,
-                player1Transform.position.y + distanceFromPlayer.y,
-                player1Transform.position.z + distanceFromPlayer.z
-            );
-        }
+        if (transform.position.z - player1Transform.position.z > distanceFromPlayer.z) return;
+
+        tracking = true;
+
+        transform.position = new Vector3
+        (
+            player1Script.roadOffset + distanceFromPlayer.x,
+            player1Transform.position.y + distanceFromPlayer.y,
+            player1Transform.position.z + distanceFromPlayer.z
+        );
+    }
+
+    void TrackGroundPlayer()
+    {
+        if (transform.position.z - player1Transform.position.z > distanceFromPlayer.z) return;
+
+        tracking = true;
+
+        float targetX = player1Script.roadOffset + distanceFromPlayer.x;
+        float targetZ = player1Transform.position.z + distanceFromPlayer.z;
+
+        float horizontalError = targetX - enemyRigidbody.position.x;
+        float forwardError = targetZ - enemyRigidbody.position.z;
+
+        float targetVelocityX = Mathf.Clamp(
+            horizontalError * groundTrackingResponsiveness,
+            -groundTrackingSpeed,
+            groundTrackingSpeed);
+
+        float targetVelocityZ = Mathf.Clamp(
+            player1Script.Velocity.z + forwardError * groundTrackingResponsiveness,
+            -groundTrackingSpeed,
+            groundTrackingSpeed);
+
+        enemyRigidbody.linearVelocity = new Vector3(
+            targetVelocityX,
+            enemyRigidbody.linearVelocity.y,
+            targetVelocityZ);
     }
 
     protected virtual void Attack()
     {
+        if (!tracking) return;
+
         attackCooldown -= Time.deltaTime;
 
         if (attackCooldown <= 0)

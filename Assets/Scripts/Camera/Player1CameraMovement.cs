@@ -9,7 +9,7 @@ public class Player1CameraMovement : NetworkBehaviour
     [SerializeField] int maxFOV;
 
     Player1Movement player1Script;
-    Camera camera;
+    new Camera camera;
 
     private void Start()
     {

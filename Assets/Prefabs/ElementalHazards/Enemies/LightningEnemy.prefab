@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1862007017330647181}
   - component: {fileID: 1389884009874363626}
   - component: {fileID: 4545593905579175349}
+  - component: {fileID: -8618701002023713943}
   - component: {fileID: 6394103207531799630}
   - component: {fileID: 1292269243283174718}
   - component: {fileID: -7224391512581509141}
@@ -116,6 +117,29 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!136 &-8618701002023713943
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2648150273604700785}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &6394103207531799630
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -186,11 +210,15 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 8a914dd3419419448ab92b520fcff4c3, type: 2}
   type: 1
   currentHealth: 0
+  isFlyingEnemy: 0
+  tracking: 0
   attackCooldown: 0
-  distanceFromPlayer: {x: 0, y: 0, z: 15}
+  distanceFromPlayer: {x: 3, y: 0, z: 15}
   player1Transform: {fileID: 0}
   elementBulletData: {fileID: 0}
-  shootingPoint: {fileID: 3205796299094241702}
+  shootingPoint: {fileID: 0}
+  groundTrackingSpeed: 40
+  groundTrackingResponsiveness: 5
   damage: 10
   slowAmount: 0.3
   slowDuration: 2
@@ -229,12 +257,12 @@ MonoBehaviour:
   SyncPositionX: 1
   SyncPositionY: 1
   SyncPositionZ: 1
-  SyncRotAngleX: 1
-  SyncRotAngleY: 1
-  SyncRotAngleZ: 1
-  SyncScaleX: 1
-  SyncScaleY: 1
-  SyncScaleZ: 1
+  SyncRotAngleX: 0
+  SyncRotAngleY: 0
+  SyncRotAngleZ: 0
+  SyncScaleX: 0
+  SyncScaleY: 0
+  SyncScaleZ: 0
   PositionThreshold: 0.001
   RotAngleThreshold: 0.01
   ScaleThreshold: 0.01

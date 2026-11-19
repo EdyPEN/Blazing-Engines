@@ -186,6 +186,8 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: c247da396882c7b4f8604992ee5f1bfe, type: 2}
   type: 1
   currentHealth: 0
+  isFlyingEnemy: 1
+  tracking: 0
   attackCooldown: 0
   distanceFromPlayer: {x: -4, y: 6, z: 20}
   player1Transform: {fileID: 0}
@@ -229,12 +231,12 @@ MonoBehaviour:
   SyncPositionX: 1
   SyncPositionY: 1
   SyncPositionZ: 1
-  SyncRotAngleX: 1
-  SyncRotAngleY: 1
-  SyncRotAngleZ: 1
-  SyncScaleX: 1
-  SyncScaleY: 1
-  SyncScaleZ: 1
+  SyncRotAngleX: 0
+  SyncRotAngleY: 0
+  SyncRotAngleZ: 0
+  SyncScaleX: 0
+  SyncScaleY: 0
+  SyncScaleZ: 0
   PositionThreshold: 0.001
   RotAngleThreshold: 0.01
   ScaleThreshold: 0.01

@@ -122,7 +122,7 @@ public class Player2Controls : NetworkBehaviour
         PlaceHazardServerRpc(selectedType, selectedElement, selectedSection);
     }
 
-    [ServerRpc(RequireOwnership = false)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     void PlaceHazardServerRpc(HazardType hazardType, Elements element, int section)
     {
         GameObject p1 = GetPlayer1();

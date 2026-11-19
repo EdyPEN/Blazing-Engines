@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 8858849078603243539}
   - component: {fileID: 3267399412555134515}
   - component: {fileID: -7616725331039725323}
-  - component: {fileID: -479531301494343395}
   - component: {fileID: 3488576032921665084}
+  - component: {fileID: -479531301494343395}
   - component: {fileID: -6890872614213532888}
   m_Layer: 0
   m_Name: GroundProjectile
@@ -143,18 +143,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &-479531301494343395
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8950958246373067709}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17def009e06b07248bd7f7fc6f82cb61, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BulletBehavior
 --- !u!114 &3488576032921665084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,6 +170,19 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &-479531301494343395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8950958246373067709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17def009e06b07248bd7f7fc6f82cb61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletBehavior
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &-6890872614213532888
 MonoBehaviour:
   m_ObjectHideFlags: 0
