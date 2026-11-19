@@ -89,6 +89,8 @@ MonoBehaviour:
   - prefab: {fileID: 1590749861712914293, guid: b9df87ce0c27d0c4298b60a953c5198e, type: 3}
     weight: 1
   startSection: {fileID: 0}
-  totalSections: 20
+  totalSections: 100
   heightOffset: 0.1
   overlap: 0.02
+  checkpointPrefab: {fileID: 8333035660302723110, guid: fb9056d8ab3016c4088f1028b41fe6a8, type: 3}
+  checkpointInterval: 20

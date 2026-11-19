@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3374413636505399167}
   - component: {fileID: -2916053282693719174}
   - component: {fileID: 8254390195261323156}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Checkpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -153,4 +153,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14bd3c637506d2841bb008b03c35c523, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  ShowTopMostFoldoutHeaderGroup: 1

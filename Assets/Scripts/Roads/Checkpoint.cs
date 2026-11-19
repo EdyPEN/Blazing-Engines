@@ -1,20 +1,17 @@
 using UnityEngine;
-using Unity.Netcode;
 
-public class Checkpoint : NetworkBehaviour
+public class Checkpoint : MonoBehaviour
 {
-    private Player1Fuel player1Health;
+    private Player1Fuel player1Fuel;
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter(Collider collision)
     {
-        if (!IsHost) return;
-
         if (collision.CompareTag("Player"))
         {
-            if (player1Health == null)
-                player1Health = GetComponent<Player1Fuel>();
+            if (player1Fuel == null)
+                player1Fuel = collision.GetComponent<Player1Fuel>();
 
-            player1Health.CheckpointFuelGain();
+            player1Fuel.CheckpointFuelGain();
 
         }
     }

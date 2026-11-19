@@ -2734,7 +2734,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ae5d16a7ef5d864eb5e9d0430accaab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player1FuelUI
-  player1Health: {fileID: 728542525}
+  player1Fuel: {fileID: 728542525}
   fuelText: {fileID: 1254503189}
 --- !u!114 &1254503189
 MonoBehaviour:
@@ -3783,10 +3783,6 @@ PrefabInstance:
       propertyPath: startSection
       value: 
       objectReference: {fileID: 204055666}
-    - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
-      propertyPath: totalSections
-      value: 50
-      objectReference: {fileID: 0}
     - target: {fileID: 7380977243603322914, guid: 3bb50dba5ef72d847be241062d39d237, type: 3}
       propertyPath: presets.Array.data[0].prefab
       value: 

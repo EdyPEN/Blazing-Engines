@@ -17,6 +17,8 @@ public class RoadGenerator : NetworkBehaviour
     public int totalSections = 50;
     public float heightOffset = 0.1f;
     public float overlap = 0.02f;
+    public GameObject checkpointPrefab;
+    [Min(1)] public int checkpointInterval = 20;
 
     private NetworkList<NetworkObjectReference> generatedSectionReferences;
     private List<Transform> generatedSections = new List<Transform>();
@@ -59,19 +61,37 @@ public class RoadGenerator : NetworkBehaviour
 
         for (int i = 1; i < totalSections; i++)
         {
-            RoadPreset chosen = PickWeighted();
-            if (chosen == null || chosen.prefab == null)
+            int sectionNumber = i + 1;
+            bool isCheckpointSection =
+                checkpointInterval > 0 && sectionNumber % checkpointInterval == 0;
+
+            GameObject sectionPrefab;
+
+            if (isCheckpointSection)
             {
-                Debug.LogError("RoadGenerator: Failed to pick a road preset.");
+                sectionPrefab = checkpointPrefab;
+            }
+            else
+            {
+                RoadPreset chosen = PickWeighted();
+                sectionPrefab = chosen != null ? chosen.prefab : null;
+            }
+
+            if (sectionPrefab == null)
+            {
+                Debug.LogError(
+                    isCheckpointSection
+                        ? "RoadGenerator: Checkpoint prefab is not assigned."
+                        : "RoadGenerator: Failed to pick a road preset.");
                 yield break;
             }
 
-            GameObject obj = Instantiate(chosen.prefab, transform);
+            GameObject obj = Instantiate(sectionPrefab, transform);
             NetworkObject netObj = obj.GetComponent<NetworkObject>();
-            
+
             if (netObj == null)
             {
-                Debug.LogError("RoadGenerator: Road prefab missing NetworkObject component.", chosen.prefab);
+                Debug.LogError("RoadGenerator: Road prefab missing NetworkObject component.", sectionPrefab);
                 Destroy(obj);
                 yield break;
             }
@@ -81,7 +101,7 @@ public class RoadGenerator : NetworkBehaviour
 
             if (s == null || e == null)
             {
-                Debug.LogError(chosen.prefab.name + " needs StartPoint and EndPoint children.", chosen.prefab);
+                Debug.LogError(sectionPrefab.name + " needs StartPoint and EndPoint children.", sectionPrefab);
                 Destroy(obj);
                 yield break;
             }
@@ -96,7 +116,7 @@ public class RoadGenerator : NetworkBehaviour
             endRot = e.rotation;
 
             netObj.Spawn(false);
-            
+
             generatedSectionReferences.Add(netObj);
             generatedSections.Add(obj.transform);
 
