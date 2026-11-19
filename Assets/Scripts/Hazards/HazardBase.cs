@@ -181,10 +181,12 @@ public class HazardBase : NetworkBehaviour, IDamageable
     {
         if (player1Transform == null || player1Script == null || shootingPoint == null) return;
 
+        Vector3 targetVelocity = new Vector3(0f, 0f, player1Script.Velocity.z);
+
         Vector3 targetPoint = BulletAiming.GetInterceptPoint(
             shootingPoint.position,
             player1Transform.position,
-            player1Script.Velocity,
+            targetVelocity,
             elementBulletData.speed,
             elementBulletData.lifespan);
 

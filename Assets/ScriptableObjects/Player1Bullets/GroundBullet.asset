@@ -17,4 +17,4 @@ MonoBehaviour:
   speed: 20
   damage: 5
   shootingRate: 1.2
-  lifespan: 3
+  lifespan: 5
