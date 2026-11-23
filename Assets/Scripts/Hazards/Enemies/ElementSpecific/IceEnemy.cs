@@ -1,7 +1,12 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class IceEnemy : HazardBase
 {
+    public List<GameObject> IceEnemies;
+    public bool isBoss;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
