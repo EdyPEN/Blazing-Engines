@@ -1192,6 +1192,34 @@ PrefabInstance:
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 2688498327
       objectReference: {fileID: 0}
+    - target: {fileID: 2306085570344778384, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: carMeshRenderer
+      value: 
+      objectReference: {fileID: 728542526}
+    - target: {fileID: 2306085570344778384, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: carElementMaterials.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2306085570344778384, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: 'carElementMaterials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3be3beac903ae6b40a8d98d98d4964a0, type: 2}
+    - target: {fileID: 2306085570344778384, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: 'carElementMaterials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1e012e3bd24feac4083959d401f2d6ea, type: 2}
+    - target: {fileID: 2306085570344778384, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: 'carElementMaterials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ac094a2aef03c994e9951244b7777eba, type: 2}
+    - target: {fileID: 2306085570344778384, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: 'carElementMaterials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9c1f90e3299d06d46b8a577327841a4a, type: 2}
+    - target: {fileID: 2306085570344778384, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: 'carElementMaterials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2896ca0297fad984f8e9102814859a6f, type: 2}
     - target: {fileID: 3300219857273926477, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1311,6 +1339,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e636c8ec3b9b37b43b11e1de56979b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player1Fuel
+--- !u!23 &728542526 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3570062990637470137, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+  m_PrefabInstance: {fileID: 728542522}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &787553408
 GameObject:
   m_ObjectHideFlags: 0
