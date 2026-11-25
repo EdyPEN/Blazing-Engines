@@ -1196,6 +1196,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f0b47d89898c71149892fb5519eda14a, type: 2}
+    - target: {fileID: 3570062990637470137, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1e012e3bd24feac4083959d401f2d6ea, type: 2}
     - target: {fileID: 4243834968609398212, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
       propertyPath: camera1
       value: 
