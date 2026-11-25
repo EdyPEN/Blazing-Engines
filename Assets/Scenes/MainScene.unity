@@ -1217,8 +1217,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 957383410}
     - target: {fileID: 5684864775717215209, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: maxSpeed
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 5684864775717215209, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5684864775717215209, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: acceleration
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5684864775717215209, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
+      propertyPath: maxBoostedSpeed
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 5902753578562835175, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
       propertyPath: m_LocalPosition.x
