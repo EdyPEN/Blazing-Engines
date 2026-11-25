@@ -6,7 +6,7 @@ using System;
 public class Player1Fuel : NetworkBehaviour, IDamageable
 {
     [SerializeField] private NetworkVariable<float> Fuel = new NetworkVariable<float>(100);
-    private NetworkVariable<bool> isDead = new NetworkVariable<bool>(false);
+    static NetworkVariable<bool> isDead = new NetworkVariable<bool>(false);
 
     [SerializeField] private float maxFuel;
     [SerializeField] private float fuelLossRate;

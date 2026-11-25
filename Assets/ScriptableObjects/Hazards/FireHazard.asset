@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: FireHazard
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   elementName: 0
+  elementResistance: 1
   elementWeakness: 4
   enemyPrefab: {fileID: 2648150273604700785, guid: cb41e14a368ff744499a0777350a2f81, type: 3}
   trapPrefab: {fileID: 3978095406198149816, guid: d7ec15f96065b514a991742abfccc5d4, type: 3}
