@@ -8,12 +8,6 @@ public class Player1Shooting : NetworkBehaviour
     public BulletData[] elementBulletsData;
     public Transform shootingPoint;
     public float shootingCooldown;
-    private Rigidbody playerRigidBody;
-
-    private void Start()
-    {
-        playerRigidBody = GetComponent<Rigidbody>();
-    }
 
     void Update()
     {
@@ -43,6 +37,8 @@ public class Player1Shooting : NetworkBehaviour
         if (shootingPoint == null || Camera.main == null || Mouse.current == null) return;
 
         BulletData activeData = elementBulletsData[(int)player1CurrentElement];
+        if (activeData == null || activeData.bulletPrefab == null) return;
+
         Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
         Ray ray = Camera.main.ScreenPointToRay(mouseScreenPosition);
         Vector3 targetPoint;
@@ -57,7 +53,7 @@ public class Player1Shooting : NetworkBehaviour
                 targetPoint = BulletAiming.GetInterceptPoint(
                     shootingPoint.position,
                     hit.collider.bounds.center,
-                    new Vector3 (0, 0, target.AimVelocity.z),
+                    new Vector3(0, 0, target.AimVelocity.z),
                     activeData.speed,
                     activeData.lifespan);
             }
@@ -73,9 +69,15 @@ public class Player1Shooting : NetworkBehaviour
         GameObject bulletObj = Instantiate(activeData.bulletPrefab, shootingPoint.position, Quaternion.identity);
         bulletObj.transform.rotation = Quaternion.LookRotation(shootDirection);
 
-        if (bulletObj.TryGetComponent<BulletBehavior>(out BulletBehavior behavior))
+        if (!bulletObj.TryGetComponent<NetworkObject>(out NetworkObject networkObject) ||
+            !bulletObj.TryGetComponent<BulletBehavior>(out BulletBehavior behavior))
         {
-            behavior.Initialize(activeData, shootDirection, BulletTeam.Player);
+            Debug.LogError("Player bullet prefab needs a root NetworkObject and BulletBehavior.", activeData.bulletPrefab);
+            Destroy(bulletObj);
+            return;
         }
+
+        behavior.Initialize(activeData, shootDirection, BulletTeam.Player);
+        networkObject.Spawn();
     }
 }

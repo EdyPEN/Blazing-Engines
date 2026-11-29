@@ -180,6 +180,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     void ShootCurrentElement()
     {
         if (player1Transform == null || player1Script == null || shootingPoint == null) return;
+        if (elementBulletData == null || elementBulletData.bulletPrefab == null) return;
 
         Vector3 targetVelocity = new Vector3(0f, 0f, player1Script.Velocity.z);
 
@@ -193,13 +194,22 @@ public class HazardBase : NetworkBehaviour, IDamageable
         Vector3 shootDirection = (targetPoint - shootingPoint.position).normalized;
         if (shootDirection.sqrMagnitude <= Mathf.Epsilon) return;
 
-        GameObject bulletObj = Instantiate(elementBulletData.bulletPrefab, shootingPoint.position, Quaternion.identity);
+        GameObject bulletObj = Instantiate(
+            elementBulletData.bulletPrefab,
+            shootingPoint.position,
+            Quaternion.identity);
         bulletObj.transform.rotation = Quaternion.LookRotation(shootDirection);
 
-        if (bulletObj.TryGetComponent<BulletBehavior>(out BulletBehavior behavior))
+        if (!bulletObj.TryGetComponent<NetworkObject>(out NetworkObject networkObject) ||
+            !bulletObj.TryGetComponent<BulletBehavior>(out BulletBehavior behavior))
         {
-            behavior.Initialize(elementBulletData, shootDirection, BulletTeam.Enemy);
+            Debug.LogError("Enemy bullet prefab needs a root NetworkObject and BulletBehavior.", elementBulletData.bulletPrefab);
+            Destroy(bulletObj);
+            return;
         }
+
+        behavior.Initialize(elementBulletData, shootDirection, BulletTeam.Enemy);
+        networkObject.Spawn();
     }
 
     protected virtual void DeathAction()

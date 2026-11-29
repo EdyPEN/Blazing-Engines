@@ -1,5 +1,6 @@
-using UnityEngine;
+using System.Collections;
 using Unity.Netcode;
+using UnityEngine;
 
 public enum BulletTeam
 {
@@ -26,19 +27,31 @@ public class BulletBehavior : NetworkBehaviour
 
         if (rb != null)
             rb.linearVelocity = direction * data.speed;
+    }
 
-        Destroy(gameObject, data.lifespan);
+    public override void OnNetworkSpawn()
+    {
+        if (IsServer && data != null)
+            StartCoroutine(DespawnAfter(data.lifespan));
+    }
+
+    IEnumerator DespawnAfter(float lifespan)
+    {
+        yield return new WaitForSeconds(lifespan);
+
+        if (IsServer && IsSpawned)
+            NetworkObject.Despawn(true);
     }
 
     void OnTriggerEnter(Collider collision)
     {
-        if (IsFriendly(collision))
+        if (!IsServer || !IsSpawned || IsFriendly(collision))
             return;
 
         if (collision.gameObject.TryGetComponent<IDamageable>(out IDamageable damageable))
             damageable.TakeDamage(data);
 
-        Destroy(gameObject);
+        NetworkObject.Despawn(true);
     }
 
     bool IsFriendly(Collider collision)
