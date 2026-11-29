@@ -14,7 +14,11 @@ public class RoadGenerator : NetworkBehaviour
 {
     public List<RoadPreset> presets = new List<RoadPreset>();
     public Transform startSection;
-    public int totalSections = 50;
+    public int initialSections = 10;
+    public int sectionsPerBatch = 10;
+    public int generateWhenSectionsAheadAtMost = 5;
+    public int sectionsToKeepBehind = 1;
+    public Transform player1;
     public float heightOffset = 0.1f;
     public float overlap = 0.02f;
     public GameObject checkpointPrefab;
@@ -23,6 +27,14 @@ public class RoadGenerator : NetworkBehaviour
     private NetworkList<NetworkObjectReference> generatedSectionReferences;
     private List<Transform> generatedSections = new List<Transform>();
     private bool generationComplete = false;
+
+    private List<Transform> sectionStartPoints = new List<Transform>();
+    private Vector3 endPos;
+    private Quaternion endRot;
+    private bool isGenerating = false;
+    private bool ready = false;
+    private int playerSectionIndex = -1;
+    private int nextToDespawn = -1;
 
     void Awake()
     {
@@ -51,17 +63,83 @@ public class RoadGenerator : NetworkBehaviour
             return;
         }
 
-        StartCoroutine(GenerateRoadSectionsCoroutine(lastEnd));
+        endPos = lastEnd.position;
+        endRot = lastEnd.rotation;
+        ready = true;
+
+        StartCoroutine(GenerateRoadSectionsCoroutine(initialSections));
     }
 
-    IEnumerator GenerateRoadSectionsCoroutine(Transform lastEnd)
+    void Update()
     {
-        Vector3 endPos = lastEnd.position;
-        Quaternion endRot = lastEnd.rotation;
+        if (!IsHost || !ready || !generationComplete || isGenerating) return;
 
-        for (int i = 1; i < totalSections; i++)
+        if (player1 == null && NetworkManager.LocalClient != null && NetworkManager.LocalClient.PlayerObject != null)
+            player1 = NetworkManager.LocalClient.PlayerObject.transform;
+
+        if (player1 == null) return;
+
+        UpdatePlayerSectionIndex();
+        DespawnOldSections();
+
+        int sectionsAhead = sectionStartPoints.Count - 1 - playerSectionIndex;
+        if (sectionsAhead <= generateWhenSectionsAheadAtMost)
+            StartCoroutine(GenerateRoadSectionsCoroutine(sectionsPerBatch));
+    }
+
+    void UpdatePlayerSectionIndex()
+    {
+        while (playerSectionIndex + 1 < sectionStartPoints.Count)
         {
-            int sectionNumber = i + 1;
+            Transform next = sectionStartPoints[playerSectionIndex + 1];
+            if (Vector3.Dot(player1.position - next.position, next.forward) >= 0f)
+                playerSectionIndex++;
+            else
+                break;
+        }
+    }
+
+    void DespawnOldSections()
+    {
+        int despawnUpTo = playerSectionIndex - 1 - sectionsToKeepBehind;
+
+        while (nextToDespawn <= despawnUpTo)
+        {
+            if (nextToDespawn == -1)
+            {
+                DespawnObject(startSection);
+            }
+            else if (nextToDespawn < generatedSectionReferences.Count)
+            {
+                if (generatedSectionReferences[nextToDespawn].TryGet(out NetworkObject netObj))
+                    netObj.Despawn(true);
+
+                if (nextToDespawn < generatedSections.Count)
+                    generatedSections[nextToDespawn] = null;
+            }
+
+            nextToDespawn++;
+        }
+    }
+
+    void DespawnObject(Transform target)
+    {
+        if (target == null) return;
+
+        NetworkObject netObj = target.GetComponent<NetworkObject>();
+        if (netObj != null && netObj.IsSpawned)
+            netObj.Despawn(true);
+        else
+            Destroy(target.gameObject);
+    }
+
+    IEnumerator GenerateRoadSectionsCoroutine(int amount)
+    {
+        isGenerating = true;
+
+        for (int i = 0; i < amount; i++)
+        {
+            int sectionNumber = generatedSectionReferences.Count + 2;
             bool isCheckpointSection =
                 checkpointInterval > 0 && sectionNumber % checkpointInterval == 0;
 
@@ -83,6 +161,7 @@ public class RoadGenerator : NetworkBehaviour
                     isCheckpointSection
                         ? "RoadGenerator: Checkpoint prefab is not assigned."
                         : "RoadGenerator: Failed to pick a road preset.");
+                isGenerating = false;
                 yield break;
             }
 
@@ -93,6 +172,7 @@ public class RoadGenerator : NetworkBehaviour
             {
                 Debug.LogError("RoadGenerator: Road prefab missing NetworkObject component.", sectionPrefab);
                 Destroy(obj);
+                isGenerating = false;
                 yield break;
             }
 
@@ -103,6 +183,7 @@ public class RoadGenerator : NetworkBehaviour
             {
                 Debug.LogError(sectionPrefab.name + " needs StartPoint and EndPoint children.", sectionPrefab);
                 Destroy(obj);
+                isGenerating = false;
                 yield break;
             }
 
@@ -119,12 +200,14 @@ public class RoadGenerator : NetworkBehaviour
 
             generatedSectionReferences.Add(netObj);
             generatedSections.Add(obj.transform);
+            sectionStartPoints.Add(s);
 
             yield return new WaitForSeconds(0.01f);
         }
 
+        isGenerating = false;
         generationComplete = true;
-        Debug.Log("RoadGenerator: Road generation complete. Total sections: " + generatedSectionReferences.Count);
+        Debug.Log("RoadGenerator: Road generation batch complete. Total sections: " + generatedSectionReferences.Count);
     }
 
     public override void OnNetworkDespawn()
@@ -143,15 +226,15 @@ public class RoadGenerator : NetworkBehaviour
         foreach (var netObjRef in generatedSectionReferences)
         {
             if (netObjRef.TryGet(out NetworkObject netObj))
-            {
                 generatedSections.Add(netObj.transform);
-            }
+            else
+                generatedSections.Add(null);
         }
     }
 
     public Transform GetGeneratedSection(int index)
     {
-        if (index >= 0 && index < generatedSections.Count)
+        if (index >= 0 && index < generatedSections.Count && generatedSections[index] != null)
             return generatedSections[index];
 
         if (index >= 0 && index < generatedSectionReferences.Count)
@@ -166,6 +249,11 @@ public class RoadGenerator : NetworkBehaviour
     public int GetGeneratedSectionCount()
     {
         return Mathf.Max(generatedSections.Count, generatedSectionReferences.Count);
+    }
+
+    public int GetPlayerSectionIndex()
+    {
+        return playerSectionIndex;
     }
 
     public bool IsGenerationComplete()
