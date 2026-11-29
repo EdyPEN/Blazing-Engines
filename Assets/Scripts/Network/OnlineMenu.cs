@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 // The online menu's buttons call these methods; the menu itself is built
 // in the editor (OnlineMenu scene). Host or join with a code, wait for the
-// others, and the host starts the match in Arena for everyone.
+// others, and the host starts the match in MainScene for everyone.
 public class OnlineMenu : MonoBehaviour
 {
     public InputField NameField, CodeField;
@@ -20,10 +20,10 @@ public class OnlineMenu : MonoBehaviour
     void Start()
     {
         // OnlineSession sits on the NetworkManager, which Netcode keeps
-        // alive across scene loads, so the session goes with us to Arena.
+        // alive across scene loads, so the session goes with us to MainScene.
         online = NetworkManager.Singleton.GetComponent<OnlineSession>();
         online.Ended += ShowStatus;
-        NameField.text = NetworkHud.PlayerName;
+        //NameField.text = NetworkHud.PlayerName;
     }
 
     void OnDestroy()
@@ -47,16 +47,16 @@ public class OnlineMenu : MonoBehaviour
     }
 
     // The name is set before connecting: PlayerIdentity reads it when the
-    // player spawns in Arena.
+    // player spawns in MainScene.
     public void HostOnline()
     {
-        NetworkHud.PlayerName = NameField.text;
+        //NetworkHud.PlayerName = NameField.text;
         Run(online.Host(), "Creating the session…");
     }
 
     public void JoinOnline()
     {
-        NetworkHud.PlayerName = NameField.text;
+        //NetworkHud.PlayerName = NameField.text;
         Run(online.Join(CodeField.text), "Joining…");
     }
 
@@ -65,11 +65,11 @@ public class OnlineMenu : MonoBehaviour
 
     public void StartMatch()
     {
-        // Server only: the host loads Arena through Netcode, and every
+        // Server only: the host loads MainScene through Netcode, and every
         // connected client is moved to the same scene with it.
         var net = NetworkManager.Singleton;
         if (!net.IsServer) return;
-        net.SceneManager.LoadScene("Arena", LoadSceneMode.Single);
+        net.SceneManager.LoadScene("MainScene", LoadSceneMode.Single);
     }
 
     void ShowStatus(string text) => StatusText.text = text;
