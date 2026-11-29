@@ -5,10 +5,9 @@ public class Player2Camera : MonoBehaviour
 {
     public Transform player1;
     public RoadGenerator roadGenerator;
-    public float moveSpeed = 4f;
+    public float moveSpeed = 6f;
 
     readonly List<Bounds> sectionBounds = new List<Bounds>();
-    int cachedChildCount = -1;
     int currentIndex;
     bool initialized;
     Vector3 offset;
@@ -38,40 +37,43 @@ public class Player2Camera : MonoBehaviour
 
     int GetNearestSectionIndex()
     {
-        int best = 0;
-        float bestDist = float.MaxValue;
-        Vector3 p = player1.position;
-        p.y = 0f;
+        int best = currentIndex;
+        float bestDist = SqrDistanceToPlayer(best);
 
-        for (int i = 0; i < sectionBounds.Count; i++)
+        while (best + 1 < sectionBounds.Count)
         {
-            Vector3 c = sectionBounds[i].center;
-            c.y = 0f;
-            float d = (c - p).sqrMagnitude;
-            if (d < bestDist)
-            {
-                bestDist = d;
-                best = i;
-            }
+            float d = SqrDistanceToPlayer(best + 1);
+            if (d >= bestDist) break;
+            bestDist = d;
+            best++;
         }
         return best;
     }
 
+    float SqrDistanceToPlayer(int index)
+    {
+        Vector3 p = player1.position;
+        p.y = 0f;
+        Vector3 c = sectionBounds[index].center;
+        c.y = 0f;
+        return (c - p).sqrMagnitude;
+    }
+
     void RebuildBoundsIfNeeded()
     {
-        int count = roadGenerator.GetGeneratedSectionCount();
-        if (count == cachedChildCount) return;
-        cachedChildCount = count;
-        sectionBounds.Clear();
-
-        if (roadGenerator.startSection != null)
-            sectionBounds.Add(GetBounds(roadGenerator.startSection));
-
-        for (int i = 0; i < roadGenerator.GetGeneratedSectionCount(); i++)
+        if (sectionBounds.Count == 0)
         {
-            Transform section = roadGenerator.GetGeneratedSection(i);
-            if (section != null)
-                sectionBounds.Add(GetBounds(section));
+            if (roadGenerator.startSection == null) return;
+            sectionBounds.Add(GetBounds(roadGenerator.startSection));
+        }
+
+        int count = roadGenerator.GetGeneratedSectionCount();
+
+        while (sectionBounds.Count - 1 < count)
+        {
+            Transform section = roadGenerator.GetGeneratedSection(sectionBounds.Count - 1);
+            if (section == null) break;
+            sectionBounds.Add(GetBounds(section));
         }
     }
 
