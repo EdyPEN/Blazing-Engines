@@ -1,8 +1,8 @@
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using static ElementsScript;
 using static HazardSpawner;
+using static Player1ElementSwitch;
 
 public class HazardBase : NetworkBehaviour, IDamageable
 {
@@ -266,9 +266,9 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     void ApplyTrapEffects(Player1Movement player, Player1Fuel fuel)
     {
-        Elements playerElement = Player1ElementSwitch.player1CurrentElement;
+        Elements playerElement = player1CurrentElement;
 
-        bool isWeak = playerElement == PlayerWeakElement;
+        bool isWeak = playerElement == player1ElementWeakness;
         float slowMultiplier = isWeak ? 1f : neutralSlowMultiplier;
 
         float finalSlow = slowAmount * slowMultiplier;

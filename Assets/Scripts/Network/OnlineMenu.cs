@@ -10,7 +10,7 @@ using UnityEngine.UI;
 // others, and the host starts the match in MainScene for everyone.
 public class OnlineMenu : MonoBehaviour
 {
-    public InputField NameField, CodeField;
+    public InputField CodeField;
     public GameObject ConnectPanel, RoomPanel, StartButton;
     public Text CodeText, PlayersText, StatusText;
     public CanvasGroup Buttons;
@@ -23,7 +23,6 @@ public class OnlineMenu : MonoBehaviour
         // alive across scene loads, so the session goes with us to MainScene.
         online = NetworkManager.Singleton.GetComponent<OnlineSession>();
         online.Ended += ShowStatus;
-        //NameField.text = NetworkHud.PlayerName;
     }
 
     void OnDestroy()
@@ -50,13 +49,11 @@ public class OnlineMenu : MonoBehaviour
     // player spawns in MainScene.
     public void HostOnline()
     {
-        //NetworkHud.PlayerName = NameField.text;
         Run(online.Host(), "Creating the session…");
     }
 
     public void JoinOnline()
     {
-        //NetworkHud.PlayerName = NameField.text;
         Run(online.Join(CodeField.text), "Joining…");
     }
 
