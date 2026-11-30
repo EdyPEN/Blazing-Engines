@@ -70,6 +70,13 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
         player1Camera.GetComponent<Player1CameraMovement>().enabled = false;
     }
 
+    public void GainFuel(float enemyFuelGain)
+    {
+        if (!IsHost) return;
+
+        Fuel.Value = Mathf.Clamp(Fuel.Value + enemyFuelGain, 0f, maxFuel);
+    }
+
     public float CurrentFuel => Fuel.Value;
     public event Action<float> FuelChanged;
 

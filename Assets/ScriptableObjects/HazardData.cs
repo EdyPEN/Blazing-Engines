@@ -12,4 +12,5 @@ public class HazardData : ScriptableObject
     public int health;
     public int damage;
     public float attackRate;
+    public int enemyDefeatedFuelGain;
 }
