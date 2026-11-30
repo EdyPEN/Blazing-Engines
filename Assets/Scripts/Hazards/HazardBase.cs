@@ -264,7 +264,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
         float finalTractionLoss = trapTraction / slowMultiplier;
 
         if (health != null)
-            health.TakeHazardDamage(data);
+            health.TakeDamage(data.elementName, data.damage);
 
         if (finalTractionLoss > 0f)
             player.ApplyTraction(finalTractionLoss, slowDuration);
