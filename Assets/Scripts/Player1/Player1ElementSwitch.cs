@@ -10,52 +10,80 @@ public class Player1ElementSwitch : NetworkBehaviour
 
     public MeshRenderer carMeshRenderer;
 
-
     public static Elements player1CurrentElement;
     public static Elements player1ElementResistance;
     public static Elements player1ElementWeakness;
 
-    private Elements player1PreviousElement;
+    private readonly NetworkVariable<Elements> currentElement = new NetworkVariable<Elements>(
+        Elements.Fire,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
 
-    private void Start()
+    public override void OnNetworkSpawn()
     {
         carOriginalMaterials = carMeshRenderer.sharedMaterials;
-        ApplyElementMaterial();
+        currentElement.OnValueChanged += OnElementChanged;
+        ApplyElement(currentElement.Value);
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        currentElement.OnValueChanged -= OnElementChanged;
     }
 
     private void Update()
     {
+        if (!IsOwner)
+            return;
+
         HandleElementSwitching();
-
-        if (player1PreviousElement != player1CurrentElement)
-        {
-            ApplyElementMaterial();
-        }
-    }
-
-    private void ApplyElementMaterial()
-    {
-        int elementIndex = (int)player1CurrentElement;
-
-        Material[] materials = carMeshRenderer.sharedMaterials;
-
-        materials[0] = carElementMaterials[elementIndex];
-        carMeshRenderer.sharedMaterials = materials;
-
-        player1PreviousElement = player1CurrentElement;
     }
 
     private void HandleElementSwitching()
     {
         if (Keyboard.current == null)
+            return;
+
+        if (Keyboard.current.digit1Key.wasPressedThisFrame) SetElementServerRpc(Elements.Fire);
+        if (Keyboard.current.digit2Key.wasPressedThisFrame) SetElementServerRpc(Elements.Ice);
+        if (Keyboard.current.digit3Key.wasPressedThisFrame) SetElementServerRpc(Elements.Lightning);
+        if (Keyboard.current.digit4Key.wasPressedThisFrame) SetElementServerRpc(Elements.Chaos);
+        if (Keyboard.current.digit5Key.wasPressedThisFrame) SetElementServerRpc(Elements.Ground);
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    private void SetElementServerRpc(Elements element)
+    {
+        if (!System.Enum.IsDefined(typeof(Elements), element))
+            return;
+
+        currentElement.Value = element;
+    }
+
+    private void OnElementChanged(Elements previousElement, Elements newElement)
+    {
+        ApplyElement(newElement);
+    }
+
+    private void ApplyElement(Elements element)
+    {
+        int elementIndex = (int)element;
+
+        if (carMeshRenderer == null ||
+            carElementMaterials == null ||
+            elementIndex < 0 ||
+            elementIndex >= carElementMaterials.Length ||
+            carElementMaterials[elementIndex] == null)
         {
             return;
         }
 
-        if (Keyboard.current.digit1Key.wasPressedThisFrame) player1CurrentElement = Elements.Fire;
-        if (Keyboard.current.digit2Key.wasPressedThisFrame) player1CurrentElement = Elements.Ice;
-        if (Keyboard.current.digit3Key.wasPressedThisFrame) player1CurrentElement = Elements.Lightning;
-        if (Keyboard.current.digit4Key.wasPressedThisFrame) player1CurrentElement = Elements.Chaos;
-        if (Keyboard.current.digit5Key.wasPressedThisFrame) player1CurrentElement = Elements.Ground;
+        Material[] materials = carMeshRenderer.sharedMaterials;
+        if (materials.Length == 0)
+            return;
+
+        materials[0] = carElementMaterials[elementIndex];
+        carMeshRenderer.sharedMaterials = materials;
+        player1CurrentElement = element;
     }
 }
