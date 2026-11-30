@@ -1,4 +1,6 @@
+using static ElementsScript;
+
 public interface IDamageable
 {
-    public void TakeDamage(BulletData bulletData);
+    public void TakeDamage(Elements elementName, int damage);
 }

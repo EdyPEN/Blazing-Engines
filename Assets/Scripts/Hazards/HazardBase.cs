@@ -76,17 +76,17 @@ public class HazardBase : NetworkBehaviour, IDamageable
             EnemyBehavior();
     }
 
-    public void TakeDamage(BulletData bulletData)
+    public void TakeDamage(Elements elementName, int damage)
     {
         if (!IsServer) return;
 
-        if (bulletData.elementName == data.elementWeakness)
+        if (elementName == data.elementWeakness)
         {
             DeathAction();
             return;
         }
         else
-            currentHealth -= bulletData.damage;
+            currentHealth -= damage;
 
         if (currentHealth <= 0)
             DeathAction();

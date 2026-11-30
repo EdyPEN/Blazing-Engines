@@ -1,7 +1,8 @@
-using UnityEngine;
-using Unity.Netcode;
-using static Player1ElementSwitch;
 using System;
+using Unity.Netcode;
+using UnityEngine;
+using static ElementsScript;
+using static Player1ElementSwitch;
 
 public class Player1Fuel : NetworkBehaviour, IDamageable
 {
@@ -36,37 +37,22 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
         Fuel.Value -= fuelLossRate * Time.deltaTime;
     }
 
-    public void TakeHazardDamage(HazardData hazardData)
+    public void TakeDamage(Elements elementName, int damage)
     {
         if (Fuel.Value > 0)
         {
-            if (hazardData.elementName == player1ElementWeakness)
+            if (elementName == player1ElementWeakness)
             {
-                Fuel.Value -= Mathf.Clamp((hazardData.damage * 2), 0, Fuel.Value);
+                Fuel.Value -= Mathf.Clamp((damage * 2), 0, Fuel.Value);
                 return;
             }
-            else if (hazardData.elementName == player1ElementResistance)
-                Fuel.Value -= Mathf.Clamp((hazardData.damage / 2), 0, Fuel.Value);
+            else if (elementName == player1ElementResistance)
+                Fuel.Value -= Mathf.Clamp((damage / 2), 0, Fuel.Value);
             else
-                Fuel.Value -= Mathf.Clamp(hazardData.damage, 0, Fuel.Value);
+                Fuel.Value -= Mathf.Clamp(damage, 0, Fuel.Value);
         }
     }
 
-    public void TakeDamage(BulletData bulletData)
-    {
-        if (Fuel.Value > 0)
-        {
-            if (bulletData.elementName == player1ElementWeakness)
-            {
-                Fuel.Value -= Mathf.Clamp((bulletData.damage * 2), 0, Fuel.Value);
-                return;
-            }
-            else if (bulletData.elementName == player1ElementResistance)
-                Fuel.Value -= Mathf.Clamp((bulletData.damage / 2), 0, Fuel.Value);
-            else
-                Fuel.Value -= Mathf.Clamp(bulletData.damage, 0, Fuel.Value);
-        }
-    }
     public void CheckpointFuelGain()
     {
         Fuel.Value = Mathf.Clamp(Fuel.Value + checkpointFuelGain, Fuel.Value, maxFuel);

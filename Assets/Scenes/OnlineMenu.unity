@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 19274767}
   - component: {fileID: 19274766}
   m_Layer: 0
-  m_Name: PushBall online
+  m_Name: Blazing Engines
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -210,7 +210,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: PushBall online
+  m_Text: Blazing Engines
 --- !u!222 &19274768
 CanvasRenderer:
   m_ObjectHideFlags: 0
