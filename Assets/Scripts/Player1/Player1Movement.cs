@@ -44,11 +44,15 @@ public class Player1Movement : NetworkBehaviour
     Coroutine tractionRoutine;
     Coroutine paralyzeRoutine;
     Coroutine invertRoutine;
+    Coroutine blinkRoutine;
 
     public bool ControlsInverted => controlsInverted;
 
     private float baseSpeed;
     private float lastGroundedHeight;
+
+    public float respawnBlinkDuration = 1f;
+    public float respawnBlinkInterval = 0.1f;
 
     private void Start()
     {
@@ -155,6 +159,7 @@ public class Player1Movement : NetworkBehaviour
 
     public void Respawn(Vector3 position)
     {
+        position.y = lastGroundedHeight;
         baseSpeed = minSpeed;
         currentSpeed = minSpeed;
         currentBoost = 0f;
@@ -168,6 +173,38 @@ public class Player1Movement : NetworkBehaviour
             transform.position = position;
 
         rb.position = position;
+
+        BlinkClientRpc();
+    }
+
+    [ClientRpc]
+    void BlinkClientRpc()
+    {
+        if (blinkRoutine != null) StopCoroutine(blinkRoutine);
+        blinkRoutine = StartCoroutine(BlinkRoutine());
+    }
+
+    IEnumerator BlinkRoutine()
+    {
+        MeshRenderer[] renderers = GetComponentsInChildren<MeshRenderer>();
+        float elapsed = 0f;
+        bool visible = false;
+
+        while (elapsed < respawnBlinkDuration)
+        {
+            foreach (MeshRenderer meshRenderer in renderers)
+                meshRenderer.enabled = visible;
+
+            visible = !visible;
+            yield return new WaitForSeconds(respawnBlinkInterval);
+            elapsed += respawnBlinkInterval;
+        }
+
+        bool dead = Player1Fuel.isDead.Value;
+        foreach (MeshRenderer meshRenderer in renderers)
+            meshRenderer.enabled = !dead;
+
+        blinkRoutine = null;
     }
 
     public void Boosting(float boostDuration, float boostStrength)

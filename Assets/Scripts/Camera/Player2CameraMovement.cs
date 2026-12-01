@@ -15,6 +15,7 @@ public class Player2Camera : MonoBehaviour
     void LateUpdate()
     {
         if (!player1 || !roadGenerator) return;
+        if (Player1Fuel.isDead.Value) return;
 
         RebuildBoundsIfNeeded();
         if (sectionBounds.Count == 0) return;

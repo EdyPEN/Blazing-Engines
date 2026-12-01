@@ -58,10 +58,7 @@ public class HoleLogic : MonoBehaviour
     Vector3 GetRespawnPosition(Vector3 playerPosition)
     {
         Bounds b = holeRenderer.bounds;
-
-        Vector3 forward = transform.forward;
-        forward.y = 0f;
-        forward.Normalize();
+        Vector3 forward = GetRoadDirection();
 
         float halfLength = Mathf.Abs(forward.x) * b.extents.x + Mathf.Abs(forward.z) * b.extents.z;
         Vector3 position = b.center + forward * (halfLength + spawnMargin);
@@ -70,5 +67,35 @@ public class HoleLogic : MonoBehaviour
         position.y = playerPosition.y;
 
         return position;
+    }
+
+    Vector3 GetRoadDirection()
+    {
+        Transform section = transform;
+        NetworkObject sectionObject = GetComponentInParent<NetworkObject>();
+        if (sectionObject != null)
+            section = sectionObject.transform;
+
+        Transform s = FindDeep(section, "StartPoint");
+        Transform e = FindDeep(section, "EndPoint");
+
+        if (s != null && e != null)
+        {
+            Vector3 direction = e.position - s.position;
+            direction.y = 0f;
+            if (direction.sqrMagnitude > 0.0001f)
+                return direction.normalized;
+        }
+
+        Vector3 fallback = transform.forward;
+        fallback.y = 0f;
+        return fallback.normalized;
+    }
+
+    Transform FindDeep(Transform parent, string name)
+    {
+        foreach (Transform t in parent.GetComponentsInChildren<Transform>())
+            if (t.name == name) return t;
+        return null;
     }
 }

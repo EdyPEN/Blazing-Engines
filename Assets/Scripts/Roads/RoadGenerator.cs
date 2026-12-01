@@ -101,7 +101,7 @@ public class RoadGenerator : NetworkBehaviour
 
     void DespawnOldSections()
     {
-        int despawnUpTo = playerSectionIndex - 1 - sectionsToKeepBehind;
+        int despawnUpTo = playerSectionIndex - 1 - Mathf.Max(1, sectionsToKeepBehind);
 
         while (nextToDespawn <= despawnUpTo)
         {
