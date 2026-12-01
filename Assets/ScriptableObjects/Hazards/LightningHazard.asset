@@ -20,3 +20,4 @@ MonoBehaviour:
   health: 6
   damage: 3
   attackRate: 1
+  enemyDefeatedFuelGain: 3

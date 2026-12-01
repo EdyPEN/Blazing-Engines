@@ -2,6 +2,7 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static Player1ElementSwitch;
+using static Player1Fuel;
 
 public class Player1Shooting : NetworkBehaviour
 {
@@ -12,6 +13,8 @@ public class Player1Shooting : NetworkBehaviour
     void Update()
     {
         if (!IsHost) return;
+
+        if (isDead.Value == true) return;
 
         if (elementBulletsData.Length == 0 || elementBulletsData[((int)player1CurrentElement)] == null) return;
 

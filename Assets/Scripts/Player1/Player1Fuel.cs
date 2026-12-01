@@ -1,12 +1,13 @@
-using UnityEngine;
-using Unity.Netcode;
-using static Player1ElementSwitch;
 using System;
+using Unity.Netcode;
+using UnityEngine;
+using static ElementsScript;
+using static Player1ElementSwitch;
 
 public class Player1Fuel : NetworkBehaviour, IDamageable
 {
     [SerializeField] private NetworkVariable<float> Fuel = new NetworkVariable<float>(100);
-    static NetworkVariable<bool> isDead = new NetworkVariable<bool>(false);
+    public static NetworkVariable<bool> isDead = new NetworkVariable<bool>(false);
 
     [SerializeField] private float maxFuel;
     [SerializeField] private float fuelLossRate;
@@ -25,12 +26,10 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
     {
         if (!IsHost) return;
 
-        PassiveFuelLoss();
-
-        if (Fuel.Value > 0) return;
-
-        Death();
-
+        if (Fuel.Value > 0)
+            PassiveFuelLoss();
+        else
+            Death();
     }
 
     public void PassiveFuelLoss()
@@ -38,46 +37,20 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
         Fuel.Value -= fuelLossRate * Time.deltaTime;
     }
 
-    public void TakeHazardDamage(HazardData hazardData)
+    public void TakeDamage(Elements elementName, int damage)
     {
-        if (hazardData.elementName == player1ElementWeakness)
+        if (Fuel.Value > 0)
         {
-            Fuel.Value -= (hazardData.damage * 2);
-            return;
+            if (elementName == player1ElementWeakness)
+            {
+                Fuel.Value -= Mathf.Clamp((damage * 2), 0, Fuel.Value);
+                return;
+            }
+            else if (elementName == player1ElementResistance)
+                Fuel.Value -= Mathf.Clamp((damage / 2), 0, Fuel.Value);
+            else
+                Fuel.Value -= Mathf.Clamp(damage, 0, Fuel.Value);
         }
-        else if (hazardData.elementName == player1ElementResistance)
-            Fuel.Value -= (hazardData.damage / 2);
-        else
-            Fuel.Value -= hazardData.damage;
-
-        if (Fuel.Value <= 0)
-            Death();
-    }
-
-    public void TakeDamage(BulletData bulletData)
-    {
-        if (bulletData.elementName == player1ElementWeakness)
-        {
-            Fuel.Value -= (bulletData.damage * 2);
-            return;
-        }
-        else if (bulletData.elementName == player1ElementResistance)
-            Fuel.Value -= (bulletData.damage / 2);
-        else
-            Fuel.Value -= bulletData.damage;
-
-        if (Fuel.Value <= 0)
-            Death();
-    }
-
-    public void LoseFuel(float amount)
-    {
-        if (!IsHost) return;
-
-        Fuel.Value -= amount;
-
-        if (Fuel.Value <= 0)
-            Death();
     }
 
     public void CheckpointFuelGain()
@@ -89,11 +62,19 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
     {
         if (!IsHost || isDead.Value) return;
 
+        Fuel.Value = 0;
         isDead.Value = true;
         ApplyDeathVisual(true);
 
         GetComponent<Player1Movement>().enabled = false;
         player1Camera.GetComponent<Player1CameraMovement>().enabled = false;
+    }
+
+    public void GainFuel(float enemyFuelGain)
+    {
+        if (!IsHost) return;
+
+        Fuel.Value = Mathf.Clamp(Fuel.Value + enemyFuelGain, 0f, maxFuel);
     }
 
     public float CurrentFuel => Fuel.Value;

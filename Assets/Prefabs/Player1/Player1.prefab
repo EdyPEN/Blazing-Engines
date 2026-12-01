@@ -201,6 +201,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   ShowTopMostFoldoutHeaderGroup: 1
+  carElementMaterials:
+  - {fileID: 2100000, guid: 3be3beac903ae6b40a8d98d98d4964a0, type: 2}
+  - {fileID: 2100000, guid: 1e012e3bd24feac4083959d401f2d6ea, type: 2}
+  - {fileID: 2100000, guid: ac094a2aef03c994e9951244b7777eba, type: 2}
+  - {fileID: 2100000, guid: 9c1f90e3299d06d46b8a577327841a4a, type: 2}
+  - {fileID: 2100000, guid: 2896ca0297fad984f8e9102814859a6f, type: 2}
+  carOriginalMaterials: []
+  carMeshRenderer: {fileID: 0}
 --- !u!114 &5684864775717215209
 MonoBehaviour:
   m_ObjectHideFlags: 0

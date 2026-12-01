@@ -1,8 +1,8 @@
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using static ElementsScript;
 using static HazardSpawner;
+using static Player1ElementSwitch;
 
 public class HazardBase : NetworkBehaviour, IDamageable
 {
@@ -19,6 +19,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     public Vector3 distanceFromPlayer;
     public Transform player1Transform;
     Player1Movement player1Script;
+    public Player1Fuel player1Fuel;
     public BulletData elementBulletData;
     public Transform shootingPoint;
     [SerializeField] float trackingSpeed;
@@ -38,6 +39,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
     public float specialDuration = 1.5f;
     public float tickRate = 1f;
     float tickTimer;
+
+    private bool deathHandled;
 
     protected virtual Elements PlayerWeakElement => default;
     protected virtual bool DamageOverTime => false;
@@ -63,6 +66,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
             attackCooldown = data.attackRate;
             player1Transform = player1.transform;
             player1Script = player1.GetComponent<Player1Movement>();
+            player1Fuel = player1.GetComponent<Player1Fuel>();
             enemyRigidbody = GetComponent<Rigidbody>();
             smoothTrackingTimer = smoothTrackingDuration;
         }
@@ -76,17 +80,17 @@ public class HazardBase : NetworkBehaviour, IDamageable
             EnemyBehavior();
     }
 
-    public void TakeDamage(BulletData bulletData)
+    public void TakeDamage(Elements elementName, int damage)
     {
         if (!IsServer) return;
 
-        if (bulletData.elementName == data.elementWeakness)
+        if (elementName == data.elementWeakness)
         {
             DeathAction();
             return;
         }
         else
-            currentHealth -= bulletData.damage;
+            currentHealth -= damage;
 
         if (currentHealth <= 0)
             DeathAction();
@@ -214,6 +218,13 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     protected virtual void DeathAction()
     {
+        if (deathHandled) return;
+
+        deathHandled = true;
+
+        if (type == HazardType.enemy && player1Transform != null)
+                player1Fuel.GainFuel(data.enemyDefeatedFuelGain);
+
         if (NetworkObject != null && NetworkObject.IsSpawned)
             NetworkObject.Despawn();
         else
@@ -253,18 +264,18 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     public bool IsEnemy => type == HazardType.enemy;
 
-    void ApplyTrapEffects(Player1Movement player, Player1Fuel health)
+    void ApplyTrapEffects(Player1Movement player, Player1Fuel fuel)
     {
-        Elements playerElement = Player1ElementSwitch.player1CurrentElement;
+        Elements playerElement = player1CurrentElement;
 
-        bool isWeak = playerElement == PlayerWeakElement;
+        bool isWeak = playerElement == player1ElementWeakness;
         float slowMultiplier = isWeak ? 1f : neutralSlowMultiplier;
 
         float finalSlow = slowAmount * slowMultiplier;
         float finalTractionLoss = trapTraction / slowMultiplier;
 
-        if (health != null)
-            health.TakeHazardDamage(data);
+        if (fuel != null)
+            fuel.TakeDamage(data.elementName, data.damage);
 
         if (finalTractionLoss > 0f)
             player.ApplyTraction(finalTractionLoss, slowDuration);

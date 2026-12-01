@@ -49,7 +49,7 @@ public class BulletBehavior : NetworkBehaviour
             return;
 
         if (collision.gameObject.TryGetComponent<IDamageable>(out IDamageable damageable))
-            damageable.TakeDamage(data);
+            damageable.TakeDamage(data.elementName, data.damage);
 
         NetworkObject.Despawn(true);
     }
