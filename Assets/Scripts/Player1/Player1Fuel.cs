@@ -69,6 +69,17 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
         if (Fuel.Value <= 0)
             Death();
     }
+
+    public void LoseFuel(float amount)
+    {
+        if (!IsHost) return;
+
+        Fuel.Value -= amount;
+
+        if (Fuel.Value <= 0)
+            Death();
+    }
+
     public void CheckpointFuelGain()
     {
         Fuel.Value = Mathf.Clamp(Fuel.Value + checkpointFuelGain, Fuel.Value, maxFuel);

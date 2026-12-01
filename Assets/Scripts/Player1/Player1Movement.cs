@@ -1,4 +1,5 @@
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -47,12 +48,14 @@ public class Player1Movement : NetworkBehaviour
     public bool ControlsInverted => controlsInverted;
 
     private float baseSpeed;
+    private float lastGroundedHeight;
 
     private void Start()
     {
         baseSpeed = minSpeed;
         currentSpeed = minSpeed;
         baseTraction = traction;
+        lastGroundedHeight = transform.position.y;
     }
 
 
@@ -62,6 +65,9 @@ public class Player1Movement : NetworkBehaviour
         Acceleration();
 
         MoveCar();
+
+        if (Mathf.Abs(rb.linearVelocity.y) < 0.1f)
+            lastGroundedHeight = transform.position.y;
 
         if (testingReturn)
             Testing();
@@ -145,6 +151,23 @@ public class Player1Movement : NetworkBehaviour
         {
             transform.position = new Vector3(Mathf.Clamp(transform.position.x, -steeringRange, steeringRange), transform.position.y, transform.position.z);
         }
+    }
+
+    public void Respawn(Vector3 position)
+    {
+        baseSpeed = minSpeed;
+        currentSpeed = minSpeed;
+        currentBoost = 0f;
+
+        rb.linearVelocity = new Vector3(0f, 0f, minSpeed);
+
+        NetworkTransform networkTransform = GetComponent<NetworkTransform>();
+        if (networkTransform != null)
+            networkTransform.Teleport(position, transform.rotation, transform.localScale);
+        else
+            transform.position = position;
+
+        rb.position = position;
     }
 
     public void Boosting(float boostDuration, float boostStrength)
