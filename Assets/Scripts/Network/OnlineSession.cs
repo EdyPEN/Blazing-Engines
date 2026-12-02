@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
@@ -21,6 +22,8 @@ public class OnlineSession : MonoBehaviour
     public bool InSession => session != null;
     public event Action<string> Ended;
 
+    CancellationTokenSource searching;
+
     // On quit the SDK leaves the session by itself (Application.quitting).
     void Start() => NetworkManager.Singleton.OnClientStopped += OnNetworkStopped;
 
@@ -39,6 +42,8 @@ public class OnlineSession : MonoBehaviour
         Track(await MultiplayerService.Instance.CreateSessionAsync(options));
         return session.Code;
     }
+    SessionOptions HostOptions() =>
+        new SessionOptions { MaxPlayers = 4 }.WithRelayNetwork().WithNetworkOptions(Protocol());
 
     public async Task Join(string code)
     {
@@ -49,6 +54,23 @@ public class OnlineSession : MonoBehaviour
         var options = new JoinSessionOptions().WithNetworkOptions(Protocol());
         Track(await MultiplayerService.Instance.JoinSessionByCodeAsync(code.Trim().ToUpperInvariant(), options));
     }
+
+    public async Task FindMatch()
+    {
+        await SignIn();
+        searching = new CancellationTokenSource();
+        var ticket = new MatchmakerOptions { QueueName = "default-queue" };
+        try { Track(await MultiplayerService.Instance.MatchmakeSessionAsync(ticket, HostOptions(), searching.Token)); }
+        // We pressed Cancel: that's not an error.
+        catch (SessionException e) when (e.Error == SessionError.MatchmakerCancelled) { }
+        // The pool waited 30 s and found nobody to match us with.
+        catch (SessionException e) when (e.Error == SessionError.MatchmakerAssignmentTimeout)
+        { throw new Exception("No match found. Try again."); }
+        finally { searching = null; }
+    }
+
+    public void CancelFindMatch() => searching?.Cancel();
+
 
     public async Task Leave()
     {

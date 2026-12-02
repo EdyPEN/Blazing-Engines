@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Unity.Netcode;
 using UnityEngine;
@@ -16,6 +17,8 @@ public class OnlineMenu : MonoBehaviour
     public CanvasGroup Buttons;
 
     OnlineSession online;
+
+    CancellationTokenSource searching;
 
     void Start()
     {
@@ -56,6 +59,13 @@ public class OnlineMenu : MonoBehaviour
     {
         Run(online.Join(CodeField.text), "Joining…");
     }
+    public void FindMatch()
+    {
+        Run(online.FindMatch(), "Searching…");
+    }
+
+    public void CancelFindMatch() => searching?.Cancel();
+
 
     public void CopyCode() => GUIUtility.systemCopyBuffer = online.Code;
     public void Leave() => Run(online.Leave(), "Leaving…");
