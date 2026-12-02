@@ -96,7 +96,7 @@ Transform:
   m_GameObject: {fileID: 2737196729722833147}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.2, z: -58.2132}
+  m_LocalPosition: {x: 0, y: 0, z: -58.2132}
   m_LocalScale: {x: 0.3373339, y: 1, z: 1.333123}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -321,7 +321,7 @@ Transform:
   m_GameObject: {fileID: 3206204806358920653}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.5, y: 0.2, z: -19.9689}
+  m_LocalPosition: {x: -2.5, y: 0, z: -19.9689}
   m_LocalScale: {x: 0.50219584, y: 1, z: 1.0477095}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -446,7 +446,7 @@ Transform:
   m_GameObject: {fileID: 4304475902348348348}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0.2, z: 25.746}
+  m_LocalPosition: {x: 0, y: 0, z: 25.746}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -480,7 +480,7 @@ Transform:
   m_GameObject: {fileID: 7234116125978118521}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.5, y: 0.2, z: -19.9482}
+  m_LocalPosition: {x: 2.5, y: 0, z: -19.9482}
   m_LocalScale: {x: 0.50219584, y: 1, z: 1.0400922}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -595,7 +595,7 @@ Transform:
   m_GameObject: {fileID: 8372333413513682940}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.2, z: 25.7263}
+  m_LocalPosition: {x: 0, y: 0, z: 25.7263}
   m_LocalScale: {x: 0.3373339, y: 1, z: 1.045574}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -816,7 +816,7 @@ Transform:
   m_GameObject: {fileID: 8882005430360787712}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0.2, z: -58.189}
+  m_LocalPosition: {x: 0, y: 0, z: -58.189}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
