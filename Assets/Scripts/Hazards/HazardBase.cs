@@ -104,10 +104,9 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     protected virtual void FixedUpdate()
     {
-        if (!trackPlayer) return;
         if (!IsServer || type != HazardType.enemy) return;
         if (player1Transform == null || player1Script == null || enemyRigidbody == null) return;
-
+        
         TrackPlayer();
     }
 
@@ -116,6 +115,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
         if (transform.position.z - player1Transform.position.z > distanceFromPlayer.z) return;
 
         trackingPlayer = true;
+
+        if (!trackPlayer) return;
 
         float targetX = player1Script.roadOffset + distanceFromPlayer.x;
         float targetZ = player1Transform.position.z + distanceFromPlayer.z;
