@@ -20,7 +20,7 @@ public class ChaosEnemy : HazardBase
         base.Attack();
     }
 
-    protected override void DeathAction()
+    public override void DeathAction()
     {
         base.DeathAction();
         Debug.Log("Chaos Died");

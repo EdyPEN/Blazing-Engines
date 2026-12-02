@@ -1,11 +1,9 @@
-using NUnit.Framework;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class IceEnemy : HazardBase
 {
-    public List<GameObject> IceEnemies;
-    public bool isBoss;
+    public GameObject[] IceMinion = new GameObject[4];
+    public bool killed;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -25,9 +23,21 @@ public class IceEnemy : HazardBase
         base.Attack();
     }
 
-    protected override void DeathAction()
+    public override void DeathAction()
     {
+        if (killed) return;
+
         base.DeathAction();
-        Debug.Log("Ice Died");
+
+        killed = true;
+
+        for (int i = 0; i < IceMinion.Length; i++)
+        {
+            if (IceMinion[i] != null)
+            {
+
+            }
+
+        }
     }
 }

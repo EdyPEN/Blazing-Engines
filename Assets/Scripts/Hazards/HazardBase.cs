@@ -110,7 +110,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
         TrackPlayer();
     }
 
-    void TrackPlayer()
+    protected virtual void TrackPlayer()
     {
         if (transform.position.z - player1Transform.position.z > distanceFromPlayer.z) return;
 
@@ -216,7 +216,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
         networkObject.Spawn();
     }
 
-    protected virtual void DeathAction()
+    public virtual void DeathAction()
     {
         if (deathHandled) return;
 
