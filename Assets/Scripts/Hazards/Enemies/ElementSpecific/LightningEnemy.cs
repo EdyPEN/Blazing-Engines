@@ -20,9 +20,9 @@ public class LightningEnemy : HazardBase
         base.Attack();
     }
 
-    public override void DeathAction()
+    public override void DeathAction(bool killedByWeakness)
     {
-        base.DeathAction();
+        base.DeathAction(killedByWeakness);
         Debug.Log("Lightning Died");
     }
 }

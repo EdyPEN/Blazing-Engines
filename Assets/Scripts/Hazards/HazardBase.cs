@@ -14,7 +14,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     [Header("Enemy Specific")]
     public bool isFlyingEnemy;
-    public bool tracking;
+    public bool trackingPlayer;
+    public bool trackPlayer;
     public float attackCooldown;
     public Vector3 distanceFromPlayer;
     public Transform player1Transform;
@@ -63,7 +64,6 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         if (type == HazardType.enemy)
         {
-            attackCooldown = data.attackRate;
             player1Transform = player1.transform;
             player1Script = player1.GetComponent<Player1Movement>();
             player1Fuel = player1.GetComponent<Player1Fuel>();
@@ -86,14 +86,14 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         if (elementName == data.elementWeakness)
         {
-            DeathAction();
+            DeathAction(true);
             return;
         }
         else
             currentHealth -= damage;
 
         if (currentHealth <= 0)
-            DeathAction();
+            DeathAction(false);
     }
 
     void EnemyBehavior()
@@ -104,6 +104,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     protected virtual void FixedUpdate()
     {
+        if (!trackPlayer) return;
         if (!IsServer || type != HazardType.enemy) return;
         if (player1Transform == null || player1Script == null || enemyRigidbody == null) return;
 
@@ -114,7 +115,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     {
         if (transform.position.z - player1Transform.position.z > distanceFromPlayer.z) return;
 
-        tracking = true;
+        trackingPlayer = true;
 
         float targetX = player1Script.roadOffset + distanceFromPlayer.x;
         float targetZ = player1Transform.position.z + distanceFromPlayer.z;
@@ -170,7 +171,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     protected virtual void Attack()
     {
-        if (!tracking) return;
+        if (!trackingPlayer) return;
 
         attackCooldown -= Time.deltaTime;
 
@@ -216,7 +217,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
         networkObject.Spawn();
     }
 
-    public virtual void DeathAction()
+    public virtual void DeathAction(bool killedByWeakness)
     {
         if (deathHandled) return;
 

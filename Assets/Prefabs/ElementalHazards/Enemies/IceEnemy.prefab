@@ -14,10 +14,10 @@ GameObject:
   - component: {fileID: 7517337234072920576}
   - component: {fileID: 5583346385621292107}
   - component: {fileID: 5428281582637314526}
-  - component: {fileID: 5026536429311136926}
+  - component: {fileID: 8711950219529419448}
   - component: {fileID: 8255759907006622952}
   m_Layer: 0
-  m_Name: IceEnemy (1)
+  m_Name: IceEnemyMinion
   m_TagString: ElementalHazard
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32,7 +32,7 @@ Transform:
   m_GameObject: {fileID: 134186607836044900}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.5, y: -1.5, z: 0}
+  m_LocalPosition: {x: 1, y: -1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -170,7 +170,7 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
---- !u!114 &5026536429311136926
+--- !u!114 &8711950219529419448
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -179,21 +179,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 134186607836044900}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c0f35f7f0af469489e4540daaa60cd1, type: 3}
+  m_Script: {fileID: 11500000, guid: d3f3adaccc0548d47a8e26851d600695, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IceEnemyMinion
+  m_EditorClassIdentifier: Assembly-CSharp::IceEnemy
   ShowTopMostFoldoutHeaderGroup: 1
   data: {fileID: 11400000, guid: c247da396882c7b4f8604992ee5f1bfe, type: 2}
   type: 1
   currentHealth: 0
   isFlyingEnemy: 1
   tracking: 0
-  attackCooldown: 0
-  distanceFromPlayer: {x: 0, y: 0, z: 0}
+  trackPlayer: 0
+  attackCooldown: 1
+  distanceFromPlayer: {x: -4, y: 6, z: 20}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
-  shootingPoint: {fileID: 6872111113049053262}
+  shootingPoint: {fileID: 3205796299094241702}
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
@@ -205,7 +206,12 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
-  IceBoss: {fileID: 2648150273604700785}
+  OtherIceEnemies:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  killed: 0
 --- !u!114 &8255759907006622952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -266,10 +272,10 @@ GameObject:
   - component: {fileID: 5853439906926800415}
   - component: {fileID: 2126137726129118792}
   - component: {fileID: 5190778187330425098}
-  - component: {fileID: 166412717376557519}
+  - component: {fileID: 3281629953352315965}
   - component: {fileID: 6997276921184467489}
   m_Layer: 0
-  m_Name: IceEnemy (3)
+  m_Name: IceEnemyMinion
   m_TagString: ElementalHazard
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -284,7 +290,7 @@ Transform:
   m_GameObject: {fileID: 828536741190739301}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.5, y: 1.5, z: 0}
+  m_LocalPosition: {x: -1, y: 1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -422,7 +428,7 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
---- !u!114 &166412717376557519
+--- !u!114 &3281629953352315965
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -431,21 +437,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 828536741190739301}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c0f35f7f0af469489e4540daaa60cd1, type: 3}
+  m_Script: {fileID: 11500000, guid: d3f3adaccc0548d47a8e26851d600695, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IceEnemyMinion
+  m_EditorClassIdentifier: Assembly-CSharp::IceEnemy
   ShowTopMostFoldoutHeaderGroup: 1
   data: {fileID: 11400000, guid: c247da396882c7b4f8604992ee5f1bfe, type: 2}
   type: 1
   currentHealth: 0
   isFlyingEnemy: 1
   tracking: 0
-  attackCooldown: 0
-  distanceFromPlayer: {x: 0, y: 0, z: 0}
+  trackPlayer: 0
+  attackCooldown: 2
+  distanceFromPlayer: {x: -4, y: 6, z: 20}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
-  shootingPoint: {fileID: 2028072914028053002}
+  shootingPoint: {fileID: 3205796299094241702}
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
@@ -457,7 +464,12 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
-  IceBoss: {fileID: 2648150273604700785}
+  OtherIceEnemies:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  killed: 0
 --- !u!114 &6997276921184467489
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -521,7 +533,7 @@ GameObject:
   - component: {fileID: -37316098712808336}
   - component: {fileID: -7201695146599326214}
   m_Layer: 0
-  m_Name: BossIceEnemy
+  m_Name: IceEnemy
   m_TagString: ElementalHazard
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -663,7 +675,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3805065088
+  GlobalObjectIdHash: 1979845518
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -696,6 +708,7 @@ MonoBehaviour:
   currentHealth: 0
   isFlyingEnemy: 1
   tracking: 0
+  trackPlayer: 1
   attackCooldown: 0
   distanceFromPlayer: {x: -4, y: 6, z: 20}
   player1Transform: {fileID: 0}
@@ -713,7 +726,7 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
-  IceMinion:
+  OtherIceEnemies:
   - {fileID: 6979317495452659826}
   - {fileID: 134186607836044900}
   - {fileID: 9012711844689963482}
@@ -779,10 +792,10 @@ GameObject:
   - component: {fileID: 6843772929891207160}
   - component: {fileID: 4027996424146971231}
   - component: {fileID: 37048501806333637}
-  - component: {fileID: 3701697423828256592}
+  - component: {fileID: 2921766084719012462}
   - component: {fileID: 1885362412886570230}
   m_Layer: 0
-  m_Name: IceEnemy
+  m_Name: IceEnemyMinion
   m_TagString: ElementalHazard
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -797,7 +810,7 @@ Transform:
   m_GameObject: {fileID: 6979317495452659826}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.5, y: 1.5, z: 0}
+  m_LocalPosition: {x: 1.5, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -935,7 +948,7 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
---- !u!114 &3701697423828256592
+--- !u!114 &2921766084719012462
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -944,21 +957,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 6979317495452659826}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c0f35f7f0af469489e4540daaa60cd1, type: 3}
+  m_Script: {fileID: 11500000, guid: d3f3adaccc0548d47a8e26851d600695, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IceEnemyMinion
+  m_EditorClassIdentifier: Assembly-CSharp::IceEnemy
   ShowTopMostFoldoutHeaderGroup: 1
   data: {fileID: 11400000, guid: c247da396882c7b4f8604992ee5f1bfe, type: 2}
   type: 1
   currentHealth: 0
   isFlyingEnemy: 1
   tracking: 0
-  attackCooldown: 0
-  distanceFromPlayer: {x: 0, y: 0, z: 0}
+  trackPlayer: 0
+  attackCooldown: 0.5
+  distanceFromPlayer: {x: -4, y: 6, z: 20}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
-  shootingPoint: {fileID: 5228967870570844821}
+  shootingPoint: {fileID: 3205796299094241702}
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
@@ -970,7 +984,12 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
-  IceBoss: {fileID: 2648150273604700785}
+  OtherIceEnemies:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  killed: 0
 --- !u!114 &1885362412886570230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1031,10 +1050,10 @@ GameObject:
   - component: {fileID: 8912338115156454483}
   - component: {fileID: 2933174375444151578}
   - component: {fileID: 4927092890562740618}
-  - component: {fileID: 8655383372916848084}
+  - component: {fileID: 6790549184663078834}
   - component: {fileID: 860624980984650041}
   m_Layer: 0
-  m_Name: IceEnemy (2)
+  m_Name: IceEnemyMinion
   m_TagString: ElementalHazard
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1049,7 +1068,7 @@ Transform:
   m_GameObject: {fileID: 9012711844689963482}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.5, y: -1.5, z: 0}
+  m_LocalPosition: {x: -1.5, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1187,7 +1206,7 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
---- !u!114 &8655383372916848084
+--- !u!114 &6790549184663078834
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1196,21 +1215,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 9012711844689963482}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c0f35f7f0af469489e4540daaa60cd1, type: 3}
+  m_Script: {fileID: 11500000, guid: d3f3adaccc0548d47a8e26851d600695, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IceEnemyMinion
+  m_EditorClassIdentifier: Assembly-CSharp::IceEnemy
   ShowTopMostFoldoutHeaderGroup: 1
   data: {fileID: 11400000, guid: c247da396882c7b4f8604992ee5f1bfe, type: 2}
   type: 1
   currentHealth: 0
   isFlyingEnemy: 1
   tracking: 0
-  attackCooldown: 0
-  distanceFromPlayer: {x: 0, y: 0, z: 0}
+  trackPlayer: 0
+  attackCooldown: 1.5
+  distanceFromPlayer: {x: -4, y: 6, z: 20}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
-  shootingPoint: {fileID: 2028072914028053002}
+  shootingPoint: {fileID: 3205796299094241702}
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
@@ -1222,7 +1242,12 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
-  IceBoss: {fileID: 2648150273604700785}
+  OtherIceEnemies:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  killed: 0
 --- !u!114 &860624980984650041
 MonoBehaviour:
   m_ObjectHideFlags: 0
