@@ -198,6 +198,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
+  smoothingDistance: 5
   damage: 10
   slowAmount: 0.3
   slowDuration: 2
@@ -206,12 +207,7 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
-  OtherIceEnemies:
-  - {fileID: 3278022510334376708}
-  - {fileID: 6894810596633817895}
-  - {fileID: 7242627291721398691}
-  - {fileID: 8371710061998202808}
-  EnemyParent: {fileID: 0}
+  enemyParent: {fileID: 8768609824676427781}
 --- !u!114 &4327443938913896770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -383,13 +379,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   ShowTopMostFoldoutHeaderGroup: 1
+  data: {fileID: 0}
+  type: 1
+  currentHealth: 0
+  isFlyingEnemy: 0
+  trackingPlayer: 0
+  trackPlayer: 0
+  attackCooldown: 0
+  distanceFromPlayer: {x: 0, y: 0, z: 0}
+  player1Transform: {fileID: 0}
+  player1Fuel: {fileID: 0}
+  elementBulletData: {fileID: 0}
+  shootingPoint: {fileID: 0}
+  trackingSpeed: 0
+  trackingResponsiveness: 0
+  smoothTrackingDuration: 0
+  smoothingDistance: 0
+  damage: 0
+  slowAmount: 0
+  slowDuration: 0
+  trapTraction: 0
+  neutralDamageMultiplier: 0
+  neutralSlowMultiplier: 0
+  specialDuration: 0
+  tickRate: 0
   enemyChildren:
-  - {fileID: 3278022510334376708}
-  - {fileID: 6894810596633817895}
-  - {fileID: 707839393284836393}
-  - {fileID: 7242627291721398691}
-  - {fileID: 8371710061998202808}
-  enemyCount: 0
+  - {fileID: 2800368807371431140}
+  - {fileID: 547995670868318524}
+  - {fileID: 5317091058925712096}
+  - {fileID: 4929488217885033931}
+  - {fileID: 683482376820902090}
 --- !u!1 &3278022510334376708
 GameObject:
   m_ObjectHideFlags: 0
@@ -588,6 +607,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
+  smoothingDistance: 5
   damage: 10
   slowAmount: 0.3
   slowDuration: 2
@@ -596,12 +616,7 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
-  OtherIceEnemies:
-  - {fileID: 6894810596633817895}
-  - {fileID: 707839393284836393}
-  - {fileID: 7242627291721398691}
-  - {fileID: 8371710061998202808}
-  EnemyParent: {fileID: 0}
+  enemyParent: {fileID: 8768609824676427781}
 --- !u!114 &7444949137680242761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -846,6 +861,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
+  smoothingDistance: 5
   damage: 10
   slowAmount: 0.3
   slowDuration: 2
@@ -854,12 +870,7 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
-  OtherIceEnemies:
-  - {fileID: 3278022510334376708}
-  - {fileID: 707839393284836393}
-  - {fileID: 7242627291721398691}
-  - {fileID: 8371710061998202808}
-  EnemyParent: {fileID: 0}
+  enemyParent: {fileID: 8768609824676427781}
 --- !u!114 &5869621108674940663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1104,6 +1115,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
+  smoothingDistance: 5
   damage: 10
   slowAmount: 0.3
   slowDuration: 2
@@ -1112,12 +1124,7 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
-  OtherIceEnemies:
-  - {fileID: 3278022510334376708}
-  - {fileID: 6894810596633817895}
-  - {fileID: 707839393284836393}
-  - {fileID: 8371710061998202808}
-  EnemyParent: {fileID: 0}
+  enemyParent: {fileID: 8768609824676427781}
 --- !u!114 &772016120863960745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1358,10 +1365,11 @@ MonoBehaviour:
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
-  shootingPoint: {fileID: 6059657260463596479}
+  shootingPoint: {fileID: 3004513216242296516}
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
+  smoothingDistance: 5
   damage: 10
   slowAmount: 0.3
   slowDuration: 2
@@ -1370,12 +1378,7 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
-  OtherIceEnemies:
-  - {fileID: 6894810596633817895}
-  - {fileID: 707839393284836393}
-  - {fileID: 7242627291721398691}
-  - {fileID: 8371710061998202808}
-  EnemyParent: {fileID: 0}
+  enemyParent: {fileID: 8768609824676427781}
 --- !u!114 &1231366828504943878
 MonoBehaviour:
   m_ObjectHideFlags: 0

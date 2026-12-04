@@ -187,15 +187,18 @@ MonoBehaviour:
   type: 1
   currentHealth: 0
   isFlyingEnemy: 1
-  tracking: 0
+  trackingPlayer: 0
+  trackPlayer: 1
   attackCooldown: 0
   distanceFromPlayer: {x: 0, y: 7, z: 20}
   player1Transform: {fileID: 0}
+  player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: 70d808f8e3968074d99ac90ef1ce6214, type: 2}
   shootingPoint: {fileID: 3205796299094241702}
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
+  smoothingDistance: 0
   damage: 10
   slowAmount: 0.3
   slowDuration: 2

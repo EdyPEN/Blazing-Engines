@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 2141356923615084628}
   - component: {fileID: 8558574862492893435}
   - component: {fileID: -6369326162150942601}
-  - component: {fileID: -8877896269839025630}
   - component: {fileID: -5388547994906764242}
+  - component: {fileID: -8877896269839025630}
   - component: {fileID: -5908105015233538227}
   m_Layer: 0
   m_Name: PlayerLightningProjectile
@@ -143,18 +143,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &-8877896269839025630
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2449553140161220659}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17def009e06b07248bd7f7fc6f82cb61, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BulletBehavior
 --- !u!114 &-5388547994906764242
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,6 +170,19 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &-8877896269839025630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2449553140161220659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17def009e06b07248bd7f7fc6f82cb61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletBehavior
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &-5908105015233538227
 MonoBehaviour:
   m_ObjectHideFlags: 0

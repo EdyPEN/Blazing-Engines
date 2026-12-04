@@ -73,6 +73,8 @@ public class HazardSpawner : MonoBehaviour
 
         if (hazardObj.TryGetComponent<HazardBase>(out HazardBase hazardBase))
             hazardBase.Initialize(hazardType, player);
+        else if (hazardObj.TryGetComponent<EnemyParent>(out EnemyParent enemyParent))
+            enemyParent.Initialize(hazardType, player);
 
         if (networked)
             hazardObj.GetComponent<NetworkObject>().Spawn();

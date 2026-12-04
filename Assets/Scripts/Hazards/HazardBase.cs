@@ -26,6 +26,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     [SerializeField] float trackingSpeed;
     [SerializeField] float trackingResponsiveness;
     [SerializeField] float smoothTrackingDuration;
+    [SerializeField] float smoothingDistance;
     float smoothTrackingTimer;
 
     Rigidbody enemyRigidbody;
@@ -112,7 +113,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     protected virtual void TrackPlayer()
     {
-        if (transform.position.z - player1Transform.position.z > distanceFromPlayer.z) return;
+        if (transform.position.z - player1Transform.position.z > distanceFromPlayer.z + smoothingDistance) return;
 
         trackingPlayer = true;
 
