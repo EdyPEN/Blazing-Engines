@@ -22,23 +22,18 @@ public class Player2Controls : NetworkBehaviour
     public GameObject[] typeHighlights;
     public GameObject[] sectionHighlights;
 
-    bool isPlayer2;
-
     void Start()
     {
         if (IsHost)
             player2Canvas.enabled = false;
+        else 
+            player2Canvas.enabled = true;
     }
 
     void Update()
     {
         if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsListening)
             return;
-
-        isPlayer2 = NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsHost;
-
-        player2Canvas.enabled = isPlayer2;
-        if (!isPlayer2) return;
 
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null) return;
