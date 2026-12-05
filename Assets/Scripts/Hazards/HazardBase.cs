@@ -58,8 +58,6 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     public void Initialize(HazardType hazardType, GameObject player1)
     {
-        OnNetworkSpawn();
-
         currentHealth = data.health;
         type = hazardType;
 

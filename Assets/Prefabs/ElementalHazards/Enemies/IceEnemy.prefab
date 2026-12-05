@@ -190,7 +190,7 @@ MonoBehaviour:
   trackingPlayer: 0
   trackPlayer: 1
   attackCooldown: 0
-  distanceFromPlayer: {x: -2.5, y: 5, z: 20}
+  distanceFromPlayer: {x: -5.5, y: 5, z: 20}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
@@ -305,7 +305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3805065088
+  GlobalObjectIdHash: 1979845518
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -379,30 +379,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   ShowTopMostFoldoutHeaderGroup: 1
-  data: {fileID: 0}
-  type: 1
-  currentHealth: 0
-  isFlyingEnemy: 0
-  trackingPlayer: 0
-  trackPlayer: 0
-  attackCooldown: 0
-  distanceFromPlayer: {x: 0, y: 0, z: 0}
-  player1Transform: {fileID: 0}
-  player1Fuel: {fileID: 0}
-  elementBulletData: {fileID: 0}
-  shootingPoint: {fileID: 0}
-  trackingSpeed: 0
-  trackingResponsiveness: 0
-  smoothTrackingDuration: 0
-  smoothingDistance: 0
-  damage: 0
-  slowAmount: 0
-  slowDuration: 0
-  trapTraction: 0
-  neutralDamageMultiplier: 0
-  neutralSlowMultiplier: 0
-  specialDuration: 0
-  tickRate: 0
   enemyChildren:
   - {fileID: 2800368807371431140}
   - {fileID: 547995670868318524}
@@ -1107,7 +1083,7 @@ MonoBehaviour:
   trackingPlayer: 0
   trackPlayer: 1
   attackCooldown: 0
-  distanceFromPlayer: {x: -3, y: 7.5, z: 20}
+  distanceFromPlayer: {x: -5, y: 7.5, z: 20}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}

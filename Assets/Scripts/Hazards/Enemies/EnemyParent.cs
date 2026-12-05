@@ -16,6 +16,7 @@ public class EnemyParent : NetworkBehaviour
         for (int i = 0; i < enemyChildren.Length; i++)
         {
             enemyChildren[i].Initialize(hazardType, player1);
+            enemyChildren[i].gameObject.GetComponent<NetworkObject>().Spawn();
         }
     }
 }

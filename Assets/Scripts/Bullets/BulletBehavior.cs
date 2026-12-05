@@ -45,7 +45,14 @@ public class BulletBehavior : NetworkBehaviour
 
     void OnTriggerEnter(Collider collision)
     {
-        if (!IsServer || !IsSpawned || IsFriendly(collision))
+        if (!IsServer || !IsSpawned)
+            return;
+
+        BulletBehavior otherBullet = collision.GetComponentInParent<BulletBehavior>();
+        if (otherBullet != null && otherBullet.team == team)
+            return;
+
+        if (IsFriendly(collision))
             return;
 
         if (collision.gameObject.TryGetComponent<IDamageable>(out IDamageable damageable))
