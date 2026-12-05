@@ -6,7 +6,6 @@ using static ElementsScript;
 public class Player1ElementSwitch : NetworkBehaviour
 {
     public Material[] carElementMaterials;
-    public Material[] carOriginalMaterials;
 
     public MeshRenderer carMeshRenderer;
 
@@ -21,7 +20,6 @@ public class Player1ElementSwitch : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        carOriginalMaterials = carMeshRenderer.sharedMaterials;
         currentElement.OnValueChanged += OnElementChanged;
         ApplyElement(currentElement.Value);
     }
@@ -33,16 +31,14 @@ public class Player1ElementSwitch : NetworkBehaviour
 
     private void Update()
     {
-        if (!IsOwner)
-            return;
+        if (!IsOwner) return;
 
         HandleElementSwitching();
     }
 
     private void HandleElementSwitching()
     {
-        if (Keyboard.current == null)
-            return;
+        if (Keyboard.current == null) return;
 
         if (Keyboard.current.digit1Key.wasPressedThisFrame) SetElementServerRpc(Elements.Fire);
         if (Keyboard.current.digit2Key.wasPressedThisFrame) SetElementServerRpc(Elements.Ice);
@@ -73,14 +69,11 @@ public class Player1ElementSwitch : NetworkBehaviour
             carElementMaterials == null ||
             elementIndex < 0 ||
             elementIndex >= carElementMaterials.Length ||
-            carElementMaterials[elementIndex] == null)
-        {
-            return;
-        }
+            carElementMaterials[elementIndex] == null) return;
 
         Material[] materials = carMeshRenderer.sharedMaterials;
-        if (materials.Length == 0)
-            return;
+
+        if (materials.Length == 0) return;
 
         materials[0] = carElementMaterials[elementIndex];
         carMeshRenderer.sharedMaterials = materials;
