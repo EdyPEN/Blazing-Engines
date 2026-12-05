@@ -50,13 +50,25 @@ public class Player1Movement : NetworkBehaviour
 
     private float baseSpeed;
     private float lastGroundedHeight;
-    public bool isFalling;
+    //public bool isFalling;
+    [SerializeField] private bool falling;
+
+    public bool isFalling
+    {
+        get => falling;
+        set
+        {
+            falling = value;
+            IgnoreTerrain(value);
+        }
+    }
 
     public float respawnBlinkDuration = 1f;
     public float respawnBlinkInterval = 0.1f;
 
     private void Start()
     {
+        IgnoreTerrain(false);
         baseSpeed = minSpeed;
         currentSpeed = minSpeed;
         baseTraction = traction;
@@ -165,7 +177,17 @@ public class Player1Movement : NetworkBehaviour
         }
     }
 
-    public void Respawn(Vector3 position)
+    void IgnoreTerrain(bool ignore)
+    {
+        int layer = LayerMask.NameToLayer("Terrain");
+        if (layer < 0) return;
+
+        int mask = ignore ? 1 << layer : 0;
+        foreach (Collider c in GetComponentsInChildren<Collider>())
+            c.excludeLayers = mask;
+    }
+
+    public void Respawn(Vector3 position, bool blink = true)
     {
         position.y = lastGroundedHeight;
         isFalling = false;
@@ -183,7 +205,8 @@ public class Player1Movement : NetworkBehaviour
 
         rb.position = position;
 
-        BlinkClientRpc();
+        if (blink)
+            BlinkClientRpc();
     }
 
     [ClientRpc]

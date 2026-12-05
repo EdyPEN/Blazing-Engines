@@ -1182,7 +1182,7 @@ PrefabInstance:
       objectReference: {fileID: 850522433}
     - target: {fileID: 1327938267380910858, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
-      value: 502
+      value: 246
       objectReference: {fileID: 0}
     - target: {fileID: 2228249926174866813, guid: d1225d24063251246a0470f502c0b5c3, type: 3}
       propertyPath: m_InScenePlaced
