@@ -8,7 +8,13 @@ public class EnemyParent : NetworkBehaviour
 
     public void KillChildren()
     {
-        Destroy(gameObject);
+        for (int i = 0; i < enemyChildren.Length; i++)
+        {
+            if (enemyChildren[i] != null)
+                enemyChildren[i].GetComponent<NetworkObject>().Despawn(true);
+        }
+
+        GetComponent<NetworkObject>().Despawn(true);
     }
 
     public void Initialize(HazardType hazardType, GameObject player1) 
