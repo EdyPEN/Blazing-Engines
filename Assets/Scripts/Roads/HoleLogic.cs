@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -5,10 +6,13 @@ public class HoleLogic : MonoBehaviour
 {
     public float fuelLoss = 20f;
     public float spawnMargin = 3f;
+    public float heightAbove = 1.5f;
+    public float entryDelay = 2f;
+    public float sideInset = 1f;
+    public float maxFallTime = 3f;
     public float hitCooldown = 0.5f;
-    public float fallStartHeight = 0f;
 
-    private static float lastHitTime = -10f;
+    private static float lastRespawnTime = -10f;
     private static Player1Movement player;
     private Renderer holeRenderer;
 
@@ -21,6 +25,7 @@ public class HoleLogic : MonoBehaviour
     void Update()
     {
         if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsHost) return;
+        if (Player1Fuel.isDead.Value) return;
 
         if (player == null)
             player = FindFirstObjectByType<Player1Movement>();
@@ -29,24 +34,60 @@ public class HoleLogic : MonoBehaviour
 
         Bounds b = holeRenderer.bounds;
         Vector3 p = player.transform.position;
+        float side = Mathf.Min(sideInset, b.extents.x * 0.9f);
 
-        if (p.x >= b.min.x && p.x <= b.max.x && p.z >= b.min.z && p.z <= b.max.z && p.y < b.max.y + fallStartHeight)
+        bool overHole = p.x >= b.min.x + side && p.x <= b.max.x - side && p.z >= b.min.z + entryDelay && p.z <= b.max.z;
+        bool atHoleHeight = p.y <= b.max.y + heightAbove && p.y >= b.max.y - 3f;
+
+        if (overHole && atHoleHeight)
+        {
             player.isFalling = true;
+            player.StartCoroutine(WatchFall(player, GetRespawnPosition(p)));
+        }
     }
 
     void OnTriggerEnter(Collider other)
     {
         if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsHost) return;
+        if (Player1Fuel.isDead.Value) return;
 
         Player1Movement movement = other.GetComponentInParent<Player1Movement>();
         if (movement == null) return;
 
-        if (Time.time - lastHitTime < hitCooldown) return;
-        lastHitTime = Time.time;
+        RespawnPlayer(movement, GetRespawnPosition(movement.transform.position));
+    }
 
-        movement.Respawn(GetRespawnPosition(movement.transform.position));
+    IEnumerator WatchFall(Player1Movement movement, Vector3 respawnPosition)
+    {
+        float elapsed = 0f;
+
+        while (movement.isFalling && elapsed < maxFallTime)
+        {
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        if (!movement.isFalling) yield break;
+
+        if (Player1Fuel.isDead.Value)
+        {
+            movement.isFalling = false;
+            yield break;
+        }
+
+        RespawnPlayer(movement, respawnPosition);
+    }
+
+    void RespawnPlayer(Player1Movement movement, Vector3 respawnPosition)
+    {
+        if (Time.time - lastRespawnTime < hitCooldown) return;
+        lastRespawnTime = Time.time;
 
         Player1Fuel fuel = movement.GetComponent<Player1Fuel>();
+        bool fatal = fuel != null && fuel.CurrentFuel <= fuelLoss;
+
+        movement.Respawn(respawnPosition, !fatal);
+
         if (fuel != null)
             fuel.LoseFuel(fuelLoss);
     }

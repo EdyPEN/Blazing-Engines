@@ -75,6 +75,8 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
         ApplyDeathVisual(true);
 
         GetComponent<Player1Movement>().enabled = false;
+        foreach (Collider c in GetComponentsInChildren<Collider>())
+            c.excludeLayers = 0;
         player1Camera.GetComponent<Player1CameraMovement>().enabled = false;
     }
 
