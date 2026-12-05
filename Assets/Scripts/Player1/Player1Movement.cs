@@ -50,6 +50,7 @@ public class Player1Movement : NetworkBehaviour
 
     private float baseSpeed;
     private float lastGroundedHeight;
+    public bool isFalling;
 
     public float respawnBlinkDuration = 1f;
     public float respawnBlinkInterval = 0.1f;
@@ -160,6 +161,7 @@ public class Player1Movement : NetworkBehaviour
     public void Respawn(Vector3 position)
     {
         position.y = lastGroundedHeight;
+        isFalling = false;
         baseSpeed = minSpeed;
         currentSpeed = minSpeed;
         currentBoost = 0f;

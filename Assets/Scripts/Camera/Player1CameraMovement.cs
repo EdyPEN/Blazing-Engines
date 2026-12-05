@@ -21,7 +21,8 @@ public class Player1CameraMovement : NetworkBehaviour
     {
         float targetFOV = MapSpeedToRange(minFOV, maxFOV);
         camera.fieldOfView = targetFOV;
-        
+        if (player1Script.isFalling) return;
+
         transform.position = new Vector3
         (
             player1Script.roadOffset,

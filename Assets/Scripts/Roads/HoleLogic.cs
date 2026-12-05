@@ -5,37 +5,33 @@ public class HoleLogic : MonoBehaviour
 {
     public float fuelLoss = 20f;
     public float spawnMargin = 3f;
-    public float triggerHeight = 4f;
     public float hitCooldown = 0.5f;
+    public float fallStartHeight = 0f;
 
     private static float lastHitTime = -10f;
+    private static Player1Movement player;
     private Renderer holeRenderer;
 
     void Awake()
     {
         holeRenderer = GetComponent<Renderer>();
+        GetComponent<Collider>().isTrigger = true;
+    }
 
-        Collider col = GetComponent<Collider>();
+    void Update()
+    {
+        if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsHost) return;
 
-        if (col is MeshCollider)
-        {
-            Destroy(col);
-            col = null;
-        }
+        if (player == null)
+            player = FindFirstObjectByType<Player1Movement>();
 
-        if (col == null)
-        {
-            BoxCollider box = gameObject.AddComponent<BoxCollider>();
-            MeshFilter filter = GetComponent<MeshFilter>();
-            Vector3 meshSize = filter != null && filter.sharedMesh != null ? filter.sharedMesh.bounds.size : new Vector3(10f, 0f, 10f);
-            float height = triggerHeight / Mathf.Max(transform.lossyScale.y, 0.0001f);
+        if (player == null || player.isFalling) return;
 
-            box.size = new Vector3(meshSize.x, height, meshSize.z);
-            box.center = new Vector3(0f, height * 0.5f, 0f);
-            col = box;
-        }
+        Bounds b = holeRenderer.bounds;
+        Vector3 p = player.transform.position;
 
-        col.isTrigger = true;
+        if (p.x >= b.min.x && p.x <= b.max.x && p.z >= b.min.z && p.z <= b.max.z && p.y < b.max.y + fallStartHeight)
+            player.isFalling = true;
     }
 
     void OnTriggerEnter(Collider other)
@@ -58,6 +54,7 @@ public class HoleLogic : MonoBehaviour
     Vector3 GetRespawnPosition(Vector3 playerPosition)
     {
         Bounds b = holeRenderer.bounds;
+
         Vector3 forward = GetRoadDirection();
 
         float halfLength = Mathf.Abs(forward.x) * b.extents.x + Mathf.Abs(forward.z) * b.extents.z;
