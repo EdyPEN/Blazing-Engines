@@ -233,6 +233,7 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
+  fadeInDuration: 3
 --- !u!114 &1830004996662223412
 MonoBehaviour:
   m_ObjectHideFlags: 0
