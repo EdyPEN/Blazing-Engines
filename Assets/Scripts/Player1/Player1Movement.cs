@@ -67,6 +67,13 @@ public class Player1Movement : NetworkBehaviour
     void Update()
     {
         if (!IsOwner) return;
+
+        if (isFalling)
+        {
+            rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+            return;
+        }
+
         Acceleration();
 
         MoveCar();
