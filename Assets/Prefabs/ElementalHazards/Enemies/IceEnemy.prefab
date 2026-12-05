@@ -198,7 +198,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
-  smoothingDistance: 5
+  smoothingDistance: 10
   enemyParent: {fileID: 8768609824676427781}
   damage: 10
   slowAmount: 0.3
@@ -305,7 +305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3805065088
+  GlobalObjectIdHash: 1979845518
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -583,7 +583,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
-  smoothingDistance: 5
+  smoothingDistance: 10
   enemyParent: {fileID: 8768609824676427781}
   damage: 10
   slowAmount: 0.3
@@ -837,7 +837,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
-  smoothingDistance: 5
+  smoothingDistance: 10
   enemyParent: {fileID: 8768609824676427781}
   damage: 10
   slowAmount: 0.3
@@ -1091,7 +1091,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
-  smoothingDistance: 5
+  smoothingDistance: 10
   enemyParent: {fileID: 8768609824676427781}
   damage: 10
   slowAmount: 0.3
@@ -1345,7 +1345,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
-  smoothingDistance: 5
+  smoothingDistance: 10
   enemyParent: {fileID: 8768609824676427781}
   damage: 10
   slowAmount: 0.3

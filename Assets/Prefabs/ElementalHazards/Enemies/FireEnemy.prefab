@@ -198,7 +198,8 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
-  smoothingDistance: 0
+  smoothingDistance: 10
+  enemyParent: {fileID: 0}
   damage: 10
   slowAmount: 0.3
   slowDuration: 2
