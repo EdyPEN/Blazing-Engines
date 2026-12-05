@@ -17,7 +17,7 @@ public class RoadGenerator : NetworkBehaviour
     public int initialSections = 10;
     public int sectionsPerBatch = 10;
     public int generateWhenSectionsAheadAtMost = 5;
-    public int sectionsToKeepBehind = 1;
+    public int sectionsToKeepBehind = 2;
     public Transform player1;
     public float heightOffset = 0.1f;
     public float overlap = 0.02f;
@@ -101,7 +101,7 @@ public class RoadGenerator : NetworkBehaviour
 
     void DespawnOldSections()
     {
-        int despawnUpTo = playerSectionIndex - 1 - Mathf.Max(1, sectionsToKeepBehind);
+        int despawnUpTo = playerSectionIndex - 1 - Mathf.Max(2, sectionsToKeepBehind);
 
         while (nextToDespawn <= despawnUpTo)
         {
