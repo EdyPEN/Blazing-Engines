@@ -4,14 +4,14 @@ using static HazardSpawner;
 
 public class EnemyParent : NetworkBehaviour
 {
-    public IceEnemy[] enemyChildren;
+    public HazardBase[] enemyChildren;
 
     public void KillChildren()
     {
         for (int i = 0; i < enemyChildren.Length; i++)
         {
             if (enemyChildren[i] != null)
-                enemyChildren[i].GetComponent<NetworkObject>().Despawn(true);
+                enemyChildren[i].DeathAction(false);
         }
 
         GetComponent<NetworkObject>().Despawn(true);

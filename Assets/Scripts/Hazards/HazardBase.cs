@@ -31,6 +31,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     Rigidbody enemyRigidbody;
 
+    public EnemyParent enemyParent;
+
     [Header("Trap Specific")]
     public int damage = 10;
     [Range(0f, 1f)] public float slowAmount = 0.3f;
@@ -221,7 +223,11 @@ public class HazardBase : NetworkBehaviour, IDamageable
     {
         if (deathHandled) return;
 
+        if (killedByWeakness && enemyParent != null)
+            enemyParent.KillChildren();
+
         deathHandled = true;
+
 
         if (type == HazardType.enemy && player1Transform != null)
                 player1Fuel.GainFuel(data.enemyDefeatedFuelGain);

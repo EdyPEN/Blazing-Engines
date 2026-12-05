@@ -198,7 +198,8 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
-  smoothingDistance: 0
+  smoothingDistance: 10
+  enemyParent: {fileID: 0}
   damage: 10
   slowAmount: 0.3
   slowDuration: 2
@@ -207,6 +208,7 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
+  fadeInDuration: 3
 --- !u!114 &5135765907600478305
 MonoBehaviour:
   m_ObjectHideFlags: 0
