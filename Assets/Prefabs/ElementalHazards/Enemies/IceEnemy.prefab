@@ -189,7 +189,7 @@ MonoBehaviour:
   isFlyingEnemy: 1
   trackingPlayer: 0
   trackPlayer: 1
-  attackCooldown: 0
+  attackCooldown: 1.5
   distanceFromPlayer: {x: -5.5, y: 5, z: 20}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
@@ -828,7 +828,7 @@ MonoBehaviour:
   isFlyingEnemy: 1
   trackingPlayer: 0
   trackPlayer: 1
-  attackCooldown: 0
+  attackCooldown: 0.75
   distanceFromPlayer: {x: -3, y: 4.5, z: 20}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
@@ -1082,7 +1082,7 @@ MonoBehaviour:
   isFlyingEnemy: 1
   trackingPlayer: 0
   trackPlayer: 1
-  attackCooldown: 0
+  attackCooldown: 2.25
   distanceFromPlayer: {x: -5, y: 7.5, z: 20}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
@@ -1336,7 +1336,7 @@ MonoBehaviour:
   isFlyingEnemy: 1
   trackingPlayer: 0
   trackPlayer: 1
-  attackCooldown: 0
+  attackCooldown: 3
   distanceFromPlayer: {x: -2.5, y: 7, z: 20}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
