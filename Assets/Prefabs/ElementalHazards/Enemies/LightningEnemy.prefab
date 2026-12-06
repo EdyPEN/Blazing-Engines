@@ -179,7 +179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2514802360
+  GlobalObjectIdHash: 2719143542
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -222,7 +222,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 4
   smoothTrackingDuration: 0
-  smoothingDistance: 10
+  smoothingDistance: 5
   enemyParent: {fileID: 0}
   damage: 10
   slowAmount: 0.3
@@ -232,7 +232,6 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
-  fadeInDuration: 1
 --- !u!114 &4304578665299857195
 MonoBehaviour:
   m_ObjectHideFlags: 0
