@@ -46,6 +46,7 @@ public class BulletBehavior : NetworkBehaviour
     void OnTriggerEnter(Collider collision)
     {
         if (!IsServer || !IsSpawned)
+            Debug.Log("Bullet " + data.elementName + " touched " + collision.name + " (" + collision.gameObject.layer + ")");
             return;
 
         BulletBehavior otherBullet = collision.GetComponentInParent<BulletBehavior>();
