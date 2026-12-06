@@ -95,6 +95,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
     {
         if (!IsServer) return;
 
+        if (!trackingPlayer) return;
+
         if (elementName == data.elementWeakness)
         {
             DeathAction(true);
