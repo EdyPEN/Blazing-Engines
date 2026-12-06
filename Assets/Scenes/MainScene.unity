@@ -600,6 +600,61 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 216465828}
   m_CullTransparentMesh: 1
+--- !u!1 &256517817
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 256517818}
+  - component: {fileID: 256517819}
+  m_Layer: 0
+  m_Name: BulletPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &256517818
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256517817}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &256517819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256517817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd2e4cea5c55dab4faa82ad99c88c371, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletPool
+  entries:
+  - prefab: {fileID: 1534112386150796721, guid: 46981c18a6bf4dc4baa9581ea5619e3b, type: 3}
+    size: 5
+  - prefab: {fileID: 6258068366340558403, guid: 18ed09d6fd9603849b12eecb8dc01d74, type: 3}
+    size: 5
+  - prefab: {fileID: 4772035402271233828, guid: ef9966ec20e3a22459a812d17623b944, type: 3}
+    size: 5
+  - prefab: {fileID: 8950958246373067709, guid: 33633b5179898bd4c814e25574e11d3f, type: 3}
+    size: 5
+  - prefab: {fileID: 2449553140161220659, guid: 5e20a53157828c64d9a9047a87cd665f, type: 3}
+    size: 10
 --- !u!1 &339027985
 GameObject:
   m_ObjectHideFlags: 0
@@ -4869,6 +4924,7 @@ SceneRoots:
   - {fileID: 204055665}
   - {fileID: 1857097251}
   - {fileID: 787553409}
+  - {fileID: 256517818}
   - {fileID: 1321416024}
   - {fileID: 1058589155}
   - {fileID: 902217701}

@@ -201,7 +201,11 @@ public class HazardBase : NetworkBehaviour, IDamageable
         Vector3 shootDirection = (targetPoint - shootingPoint.position).normalized;
         if (shootDirection.sqrMagnitude <= Mathf.Epsilon) return;
 
-        GameObject bulletObj = Instantiate(
+        //GameObject bulletObj = Instantiate(
+        //    elementBulletData.bulletPrefab,
+        //    shootingPoint.position,
+        //    Quaternion.identity);
+        GameObject bulletObj = BulletPool.Spawn(
             elementBulletData.bulletPrefab,
             shootingPoint.position,
             Quaternion.identity);

@@ -69,7 +69,8 @@ public class Player1Shooting : NetworkBehaviour
         Vector3 shootDirection = (targetPoint - shootingPoint.position).normalized;
         if (shootDirection.sqrMagnitude <= Mathf.Epsilon) return;
 
-        GameObject bulletObj = Instantiate(activeData.bulletPrefab, shootingPoint.position, Quaternion.identity);
+        //GameObject bulletObj = Instantiate(activeData.bulletPrefab, shootingPoint.position, Quaternion.identity);
+        GameObject bulletObj = BulletPool.Spawn(activeData.bulletPrefab, shootingPoint.position, Quaternion.identity);
         bulletObj.transform.rotation = Quaternion.LookRotation(shootDirection);
 
         if (!bulletObj.TryGetComponent<NetworkObject>(out NetworkObject networkObject) ||
