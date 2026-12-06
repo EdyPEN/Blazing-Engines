@@ -7,7 +7,7 @@ public class HoleLogic : MonoBehaviour
     public float fuelLoss = 20f;
     public float spawnMargin = 3f;
     public float heightAbove = 1.5f;
-    public float entryDelay = 2f;
+    public float entryDelay = 2.3f;
     public float sideInset = 1f;
     public float maxFallTime = 3f;
     public float hitCooldown = 0.5f;
