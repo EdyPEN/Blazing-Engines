@@ -26,7 +26,7 @@ public class Player2Controls : NetworkBehaviour
     {
         if (IsHost)
             player2Canvas.enabled = false;
-        else 
+        else
             player2Canvas.enabled = true;
     }
 
@@ -146,10 +146,11 @@ public class Player2Controls : NetworkBehaviour
     HazardSpawner GetSectionSpawner(int section, GameObject p1)
     {
         RoadGenerator road = FindFirstObjectByType<RoadGenerator>();
-        if (road == null || road.startSection == null) return null;
+        if (road == null) return null;
 
         System.Collections.Generic.List<Transform> sections = new System.Collections.Generic.List<Transform>();
-        sections.Add(road.startSection);
+        if (road.startSection != null)
+            sections.Add(road.startSection);
 
         int count = road.GetGeneratedSectionCount();
         for (int i = 0; i < count; i++)
