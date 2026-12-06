@@ -131,7 +131,7 @@ CapsuleCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 512
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
@@ -220,7 +220,7 @@ MonoBehaviour:
   player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: d4c181ad39714ec40a4b47e722a0ca86, type: 2}
   shootingPoint: {fileID: 2914159309705181734}
-  trackingSpeed: 40
+  trackingSpeed: 10
   trackingResponsiveness: 4
   smoothTrackingDuration: 0
   smoothingDistance: 5

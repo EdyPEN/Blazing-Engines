@@ -1,3 +1,4 @@
+using Unity.Netcode;
 using UnityEngine;
 
 public class GroundEnemy : HazardBase
@@ -18,6 +19,12 @@ public class GroundEnemy : HazardBase
     protected override void Attack()
     {
         base.Attack();
+        Invoke(nameof(DestroyAfterDelay), 10);
+    }
+
+    private void DestroyAfterDelay()
+    {
+        gameObject.GetComponent<NetworkObject>().Despawn();
     }
 
     public override void DeathAction(bool killedByWeakness)

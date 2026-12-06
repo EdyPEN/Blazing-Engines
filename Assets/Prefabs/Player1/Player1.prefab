@@ -20,7 +20,7 @@ GameObject:
   - component: {fileID: 1316865581046897288}
   - component: {fileID: 4243834968609398212}
   - component: {fileID: 207238641712055456}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Player1
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -207,7 +207,6 @@ MonoBehaviour:
   - {fileID: 2100000, guid: ac094a2aef03c994e9951244b7777eba, type: 2}
   - {fileID: 2100000, guid: 9c1f90e3299d06d46b8a577327841a4a, type: 2}
   - {fileID: 2100000, guid: 2896ca0297fad984f8e9102814859a6f, type: 2}
-  carOriginalMaterials: []
   carMeshRenderer: {fileID: 0}
 --- !u!114 &5684864775717215209
 MonoBehaviour:
@@ -223,13 +222,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   ShowTopMostFoldoutHeaderGroup: 1
   rb: {fileID: 4392107293738786723}
-  maxSpeed: 26
-  maxBoostedSpeed: 32
+  maxSpeed: 34
+  maxBoostedSpeed: 40
   minSpeed: 8
   currentSpeed: 0
   roadOffset: 0
   traction: 5
-  acceleration: 1.5
+  acceleration: 2.5
   deceleration: 4
   boostedDeceleration: 1.5
   naturalDeceleration: 0.6
@@ -237,6 +236,9 @@ MonoBehaviour:
   steerSpeed: 5
   slowTransitionSpeed: 1
   testingReturn: 0
+  falling: 0
+  respawnBlinkDuration: 1
+  respawnBlinkInterval: 0.1
 --- !u!114 &3809376549457204392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -442,7 +444,7 @@ GameObject:
   - component: {fileID: 1136406545634090496}
   - component: {fileID: 206836038510936526}
   - component: {fileID: 6902977784493152927}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wheel_RearLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -530,7 +532,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4373667179994862935}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Meshes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -565,7 +567,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3201487512245598343}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: ShootingPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -598,7 +600,7 @@ GameObject:
   - component: {fileID: 3871487186991664586}
   - component: {fileID: 2757938911129788520}
   - component: {fileID: 3570062990637470137}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -689,7 +691,7 @@ GameObject:
   - component: {fileID: 5786903870161634074}
   - component: {fileID: 2786566700851327410}
   - component: {fileID: 2520162882086282271}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wheel_FrontRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -779,7 +781,7 @@ GameObject:
   - component: {fileID: 1848498923833826292}
   - component: {fileID: 1076029272712245845}
   - component: {fileID: 546995686605351824}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wheel_FrontLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -869,7 +871,7 @@ GameObject:
   - component: {fileID: 1044255480789886945}
   - component: {fileID: 4499557867782245460}
   - component: {fileID: 7089527281818300226}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wheel_RearRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -957,7 +959,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2748257007044604555}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wheels
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -989,7 +991,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2847431856332852685}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Champion_Red_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
