@@ -173,7 +173,7 @@ PrefabInstance:
       objectReference: {fileID: 8768609824676427781}
     - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
       propertyPath: attackCooldown
-      value: 0.75
+      value: 2.75
       objectReference: {fileID: 0}
     - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
       propertyPath: distanceFromPlayer.x
@@ -236,6 +236,10 @@ PrefabInstance:
       propertyPath: enemyParent
       value: 
       objectReference: {fileID: 8768609824676427781}
+    - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
+      propertyPath: attackCooldown
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -299,7 +303,7 @@ PrefabInstance:
       objectReference: {fileID: 8768609824676427781}
     - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
       propertyPath: attackCooldown
-      value: 2.25
+      value: 4.25
       objectReference: {fileID: 0}
     - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
       propertyPath: distanceFromPlayer.x
@@ -372,7 +376,7 @@ PrefabInstance:
       objectReference: {fileID: 8768609824676427781}
     - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
       propertyPath: attackCooldown
-      value: 1.5
+      value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
       propertyPath: distanceFromPlayer.x
@@ -445,7 +449,7 @@ PrefabInstance:
       objectReference: {fileID: 8768609824676427781}
     - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
       propertyPath: attackCooldown
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
       propertyPath: distanceFromPlayer.x

@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3953752832866699538}
   - component: {fileID: 8891983406327709155}
   - component: {fileID: 5135765907600478305}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FireEnemy
   m_TagString: ElementalHazard
   m_Icon: {fileID: 0}
@@ -189,7 +189,7 @@ MonoBehaviour:
   isFlyingEnemy: 1
   trackingPlayer: 0
   trackPlayer: 1
-  attackCooldown: 0
+  attackCooldown: 2.5
   distanceFromPlayer: {x: 4, y: 4, z: 20}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
@@ -198,7 +198,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
-  smoothingDistance: 5
+  smoothingDistance: 10
   enemyParent: {fileID: 0}
   damage: 10
   slowAmount: 0.3

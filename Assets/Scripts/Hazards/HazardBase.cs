@@ -28,6 +28,9 @@ public class HazardBase : NetworkBehaviour, IDamageable
     [SerializeField] float smoothTrackingDuration;
     [SerializeField] float smoothingDistance;
     float smoothTrackingTimer;
+    Color enemyInitialColor;
+
+    MeshRenderer enemyMeshRenderer;
 
     Rigidbody enemyRigidbody;
 
@@ -70,6 +73,13 @@ public class HazardBase : NetworkBehaviour, IDamageable
             player1Fuel = player1.GetComponent<Player1Fuel>();
             enemyRigidbody = GetComponent<Rigidbody>();
             smoothTrackingTimer = smoothTrackingDuration;
+            enemyMeshRenderer = GetComponent<MeshRenderer>();
+            enemyInitialColor = enemyMeshRenderer.material.color;
+            enemyMeshRenderer.material.color = new Color(
+                enemyMeshRenderer.material.color.r,
+                enemyMeshRenderer.material.color.g,
+                enemyMeshRenderer.material.color.b,
+                0);
         }
     }
 
@@ -107,7 +117,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     {
         if (!IsServer || type != HazardType.enemy) return;
         if (player1Transform == null || player1Script == null || enemyRigidbody == null) return;
-        
+
         TrackPlayer();
     }
 
@@ -116,6 +126,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
         if (transform.position.z - player1Transform.position.z > distanceFromPlayer.z + smoothingDistance) return;
 
         trackingPlayer = true;
+
+        enemyMeshRenderer.material.color = enemyInitialColor;
 
         if (!trackPlayer) return;
 
@@ -234,7 +246,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
 
         if (type == HazardType.enemy && player1Transform != null)
-                player1Fuel.GainFuel(data.enemyDefeatedFuelGain);
+            player1Fuel.GainFuel(data.enemyDefeatedFuelGain);
 
         if (NetworkObject != null && NetworkObject.IsSpawned)
             NetworkObject.Despawn();

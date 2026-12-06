@@ -160,6 +160,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8745303167981495681}
     - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
+      propertyPath: attackCooldown
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: distanceFromPlayer.x
       value: -3.5
       objectReference: {fileID: 0}
@@ -229,6 +233,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8745303167981495681}
     - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
+      propertyPath: attackCooldown
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: distanceFromPlayer.x
       value: 3.5
       objectReference: {fileID: 0}
@@ -289,6 +297,10 @@ PrefabInstance:
       propertyPath: enemyParent
       value: 
       objectReference: {fileID: 8745303167981495681}
+    - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
+      propertyPath: attackCooldown
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3799893710523321593, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 548415603

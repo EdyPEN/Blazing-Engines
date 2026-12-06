@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1468790076836859446}
   - component: {fileID: 7941496758853969831}
   - component: {fileID: 3438762634786464522}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: IceEnemy
   m_TagString: ElementalHazard
   m_Icon: {fileID: 0}
@@ -198,7 +198,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
-  smoothingDistance: 5
+  smoothingDistance: 10
   enemyParent: {fileID: 0}
   damage: 10
   slowAmount: 0.3

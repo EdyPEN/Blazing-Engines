@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 3058800636859278743}
   - component: {fileID: 1573299250262943532}
   - component: {fileID: 4304578665299857195}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: LightningEnemy
   m_TagString: ElementalHazard
   m_Icon: {fileID: 0}
@@ -130,7 +130,7 @@ CapsuleCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 640
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
@@ -222,7 +222,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 4
   smoothTrackingDuration: 0
-  smoothingDistance: 5
+  smoothingDistance: 20
   enemyParent: {fileID: 0}
   damage: 10
   slowAmount: 0.3

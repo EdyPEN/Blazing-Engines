@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3799893710523321593}
   - component: {fileID: 3792817601165619280}
   - component: {fileID: 4752434466848806224}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ChaosEnemy
   m_TagString: ElementalHazard
   m_Icon: {fileID: 0}
@@ -198,7 +198,7 @@ MonoBehaviour:
   trackingSpeed: 40
   trackingResponsiveness: 9
   smoothTrackingDuration: 0.5
-  smoothingDistance: 5
+  smoothingDistance: 10
   enemyParent: {fileID: 0}
   damage: 10
   slowAmount: 0.3

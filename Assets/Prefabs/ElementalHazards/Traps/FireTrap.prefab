@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -9198192930459566495}
   - component: {fileID: -7512336915923056719}
   - component: {fileID: 4770115922394305815}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FireTrap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -157,11 +157,20 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: ece8eda4e7c4d40499ed780d2535ec1a, type: 2}
   type: 0
   currentHealth: 0
+  isFlyingEnemy: 0
+  trackingPlayer: 0
+  trackPlayer: 0
   attackCooldown: 0
   distanceFromPlayer: {x: 0, y: 0, z: 0}
   player1Transform: {fileID: 0}
+  player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 0}
   shootingPoint: {fileID: 0}
+  trackingSpeed: 0
+  trackingResponsiveness: 0
+  smoothTrackingDuration: 0
+  smoothingDistance: 0
+  enemyParent: {fileID: 0}
   damage: 10
   slowAmount: 0.75
   slowDuration: 2

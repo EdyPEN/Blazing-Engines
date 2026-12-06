@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7039718424051126700}
   - component: {fileID: 885964461220000705}
   - component: {fileID: -9119347912875864953}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: IceTrap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -157,11 +157,20 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: c247da396882c7b4f8604992ee5f1bfe, type: 2}
   type: 0
   currentHealth: 0
+  isFlyingEnemy: 0
+  trackingPlayer: 0
+  trackPlayer: 0
   attackCooldown: 0
   distanceFromPlayer: {x: 0, y: 0, z: 0}
   player1Transform: {fileID: 0}
+  player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 0}
   shootingPoint: {fileID: 0}
+  trackingSpeed: 0
+  trackingResponsiveness: 0
+  smoothTrackingDuration: 0
+  smoothingDistance: 0
+  enemyParent: {fileID: 0}
   damage: 10
   slowAmount: 0.75
   slowDuration: 6

@@ -32,6 +32,8 @@ public class Player2Controls : NetworkBehaviour
 
     void Update()
     {
+        if (IsHost) return;
+
         if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsListening)
             return;
 
