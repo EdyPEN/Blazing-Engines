@@ -63,6 +63,8 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
 
     public void CheckpointFuelGain()
     {
+        if (!IsHost) return;
+
         Fuel.Value = Mathf.Clamp(Fuel.Value + checkpointFuelGain, Fuel.Value, maxFuel);
     }
 

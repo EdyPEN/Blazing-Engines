@@ -14,10 +14,10 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     [Header("Enemy Specific")]
     public bool isFlyingEnemy;
-    public bool trackingPlayer;
-    public bool trackPlayer;
+    public bool isTryingToAttackPlayer;
+    public bool shouldFollowPlayer;
     public float attackCooldown;
-    public Vector3 distanceFromPlayer;
+    public Vector3 distanceFromPlayerWhileFollowing;
     public Transform player1Transform;
     Player1Movement player1Script;
     public Player1Fuel player1Fuel;
@@ -35,6 +35,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
     Rigidbody enemyRigidbody;
 
     public EnemyParent enemyParent;
+
+    public bool onlyHasMeleeAttack;
 
     [Header("Trap Specific")]
     public int damage = 10;
@@ -66,7 +68,9 @@ public class HazardBase : NetworkBehaviour, IDamageable
         currentHealth = data.health;
         type = hazardType;
 
-        if (type == HazardType.enemy)
+        if (type == HazardType.trap || !shouldFollowPlayer)
+            Invoke(nameof(DeathActionInvoker), 50);
+        else
         {
             player1Transform = player1.transform;
             player1Script = player1.GetComponent<Player1Movement>();
@@ -95,7 +99,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     {
         if (!IsServer) return;
 
-        if (!trackingPlayer) return;
+        if (!isTryingToAttackPlayer) return;
 
         if (elementName == data.elementWeakness)
         {
@@ -112,7 +116,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     void EnemyBehavior()
     {
         if (player1Transform == null || player1Script == null) return;
-        Attack();
+        AttackCooldown();
     }
 
     protected virtual void FixedUpdate()
@@ -125,16 +129,16 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     protected virtual void TrackPlayer()
     {
-        if (transform.position.z - player1Transform.position.z > distanceFromPlayer.z + smoothingDistance) return;
+        if (transform.position.z - player1Transform.position.z > distanceFromPlayerWhileFollowing.z + smoothingDistance) return;
 
-        trackingPlayer = true;
+        isTryingToAttackPlayer = true;
 
         enemyMeshRenderer.material.color = enemyInitialColor;
 
-        if (!trackPlayer) return;
+        if (!shouldFollowPlayer) return;
 
-        float targetX = player1Script.roadOffset + distanceFromPlayer.x;
-        float targetZ = player1Transform.position.z + distanceFromPlayer.z;
+        float targetX = player1Script.roadOffset + distanceFromPlayerWhileFollowing.x;
+        float targetZ = player1Transform.position.z + distanceFromPlayerWhileFollowing.z;
 
         float horizontalError = targetX - enemyRigidbody.position.x;
         float forwardError = targetZ - enemyRigidbody.position.z;
@@ -156,7 +160,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
             {
                 enemyRigidbody.position = new Vector3(
                     targetX,
-                    player1Transform.position.y + distanceFromPlayer.y,
+                    player1Transform.position.y + distanceFromPlayerWhileFollowing.y,
                     targetZ);
 
                 enemyRigidbody.linearVelocity = Vector3.zero;
@@ -165,7 +169,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
             smoothTrackingTimer -= Time.fixedDeltaTime;
 
-            float targetY = player1Transform.position.y + distanceFromPlayer.y;
+            float targetY = player1Transform.position.y + distanceFromPlayerWhileFollowing.y;
             float verticalError = targetY - enemyRigidbody.position.y;
 
             float targetVelocityY = Mathf.Clamp(
@@ -185,17 +189,35 @@ public class HazardBase : NetworkBehaviour, IDamageable
                 targetVelocityZ);
     }
 
-    protected virtual void Attack()
+    protected virtual void AttackCooldown()
     {
-        if (!trackingPlayer) return;
+        if (!isTryingToAttackPlayer) return;
 
         attackCooldown -= Time.deltaTime;
 
         if (attackCooldown <= 0)
         {
-            ShootCurrentElement();
+            AttackType();
             attackCooldown = data.attackRate;
         }
+    }
+
+    protected virtual void AttackType()
+    {
+        if (onlyHasMeleeAttack)
+            MeleeAttack();
+        else
+            ShootCurrentElement();
+    }
+
+
+    void MeleeAttack()
+    {
+        shouldFollowPlayer = false;
+
+        if (enemyParent != null)
+            enemyParent.KillParent();
+        Invoke(nameof(DeathActionInvoker), 5);
     }
 
     void ShootCurrentElement()
@@ -246,7 +268,6 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         deathHandled = true;
 
-
         if (type == HazardType.enemy && player1Transform != null)
             player1Fuel.GainFuel(data.enemyDefeatedFuelGain);
 
@@ -258,13 +279,19 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     void OnTriggerEnter(Collider other)
     {
-        if (!IsServer || type != HazardType.trap) return;
+        if (!IsServer) return;
 
         Player1Movement player = other.GetComponentInParent<Player1Movement>();
         if (player == null) return;
 
         tickTimer = 0f;
-        ApplyTrapEffects(player, other.GetComponentInParent<Player1Fuel>());
+        ApplyElementEffects(player, other.GetComponentInParent<Player1Fuel>());
+
+        if (type != HazardType.enemy) return;
+
+        if (enemyParent != null)
+            enemyParent.KillParent();
+        DeathAction(false);
     }
 
     void OnTriggerStay(Collider other)
@@ -278,7 +305,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
         if (tickTimer >= tickRate)
         {
             tickTimer = 0f;
-            ApplyTrapEffects(player, other.GetComponentInParent<Player1Fuel>());
+            ApplyElementEffects(player, other.GetComponentInParent<Player1Fuel>());
         }
     }
 
@@ -289,7 +316,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     public bool IsEnemy => type == HazardType.enemy;
 
-    void ApplyTrapEffects(Player1Movement player, Player1Fuel fuel)
+    void ApplyElementEffects(Player1Movement player, Player1Fuel fuel)
     {
         Elements playerElement = player1CurrentElement;
 
@@ -309,5 +336,10 @@ public class HazardBase : NetworkBehaviour, IDamageable
             player.ApplySlow(finalSlow, slowDuration);
 
         ApplySpecialEffects(player);
+    }
+
+    private void DeathActionInvoker()
+    {
+        DeathAction(false);
     }
 }

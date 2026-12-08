@@ -19,5 +19,5 @@ MonoBehaviour:
   trapPrefab: {fileID: 5828460690195097165, guid: ffea7044281b7dd43afe2cf3dbc94380, type: 3}
   health: 6
   damage: 3
-  attackRate: 1
+  attackRate: 2
   enemyDefeatedFuelGain: 5

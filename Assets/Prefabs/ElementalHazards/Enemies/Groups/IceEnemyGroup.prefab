@@ -183,6 +183,14 @@ PrefabInstance:
       propertyPath: distanceFromPlayer.y
       value: 4.5
       objectReference: {fileID: 0}
+    - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
+      propertyPath: distanceFromPlayerWhileFollowing.x
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
+      propertyPath: distanceFromPlayerWhileFollowing.y
+      value: 4.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -313,6 +321,14 @@ PrefabInstance:
       propertyPath: distanceFromPlayer.y
       value: 7.5
       objectReference: {fileID: 0}
+    - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
+      propertyPath: distanceFromPlayerWhileFollowing.x
+      value: -5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
+      propertyPath: distanceFromPlayerWhileFollowing.y
+      value: 7.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -386,6 +402,14 @@ PrefabInstance:
       propertyPath: distanceFromPlayer.y
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
+      propertyPath: distanceFromPlayerWhileFollowing.x
+      value: -5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
+      propertyPath: distanceFromPlayerWhileFollowing.y
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -457,6 +481,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
       propertyPath: distanceFromPlayer.y
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
+      propertyPath: distanceFromPlayerWhileFollowing.x
+      value: -2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7941496758853969831, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
+      propertyPath: distanceFromPlayerWhileFollowing.y
       value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []

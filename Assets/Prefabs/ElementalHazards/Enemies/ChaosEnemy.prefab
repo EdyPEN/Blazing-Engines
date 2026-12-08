@@ -187,10 +187,10 @@ MonoBehaviour:
   type: 1
   currentHealth: 0
   isFlyingEnemy: 1
-  trackingPlayer: 0
-  trackPlayer: 1
+  isTryingToAttackPlayer: 0
+  shouldFollowPlayer: 1
   attackCooldown: 0
-  distanceFromPlayer: {x: 0, y: 7, z: 24}
+  distanceFromPlayerWhileFollowing: {x: 0, y: 7, z: 24}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: 70d808f8e3968074d99ac90ef1ce6214, type: 2}
@@ -200,6 +200,7 @@ MonoBehaviour:
   smoothTrackingDuration: 0.5
   smoothingDistance: 10
   enemyParent: {fileID: 0}
+  onlyHasMeleeAttack: 0
   damage: 10
   slowAmount: 0.3
   slowDuration: 2

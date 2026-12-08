@@ -6,6 +6,43 @@ public class EnemyParent : NetworkBehaviour
 {
     public HazardBase[] enemyChildren;
 
+    public void Initialize(HazardType hazardType, GameObject player1)
+    {
+        for (int i = 0; i < enemyChildren.Length; i++)
+            enemyChildren[i].Initialize(hazardType, player1);
+
+        AssignLightningAttackCooldowns();
+
+        for (int i = 0; i < enemyChildren.Length; i++)
+            enemyChildren[i].gameObject.GetComponent<NetworkObject>().Spawn();
+    }
+
+    void AssignLightningAttackCooldowns()
+    {
+        if (enemyChildren == null || enemyChildren.Length != 3)
+            return;
+
+        for (int i = 0; i < enemyChildren.Length; i++)
+        {
+            if (enemyChildren[i] == null || !enemyChildren[i].onlyHasMeleeAttack)
+                return;
+        }
+
+        int[] randomizedIndices = { 0, 1, 2 };
+
+        for (int i = 0; i < randomizedIndices.Length; i++)
+        {
+            int randomIndex = Random.Range(i, randomizedIndices.Length);
+            int temporaryIndex = randomizedIndices[i];
+            randomizedIndices[i] = randomizedIndices[randomIndex];
+            randomizedIndices[randomIndex] = temporaryIndex;
+        }
+
+        enemyChildren[randomizedIndices[0]].attackCooldown = 2f;
+        enemyChildren[randomizedIndices[1]].attackCooldown = 4f;
+        enemyChildren[randomizedIndices[2]].attackCooldown = 6f;
+    }
+
     public void KillChildren()
     {
         for (int i = 0; i < enemyChildren.Length; i++)
@@ -17,12 +54,8 @@ public class EnemyParent : NetworkBehaviour
         GetComponent<NetworkObject>().Despawn(true);
     }
 
-    public void Initialize(HazardType hazardType, GameObject player1) 
+    public void KillParent()
     {
-        for (int i = 0; i < enemyChildren.Length; i++)
-        {
-            enemyChildren[i].Initialize(hazardType, player1);
-            enemyChildren[i].gameObject.GetComponent<NetworkObject>().Spawn();
-        }
+        GetComponent<NetworkObject>().Despawn(true);
     }
 }

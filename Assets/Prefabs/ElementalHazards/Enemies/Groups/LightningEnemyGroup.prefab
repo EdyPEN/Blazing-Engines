@@ -49,7 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3599359497
+  GlobalObjectIdHash: 2840274264
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -140,7 +140,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 7517885891012116675}
     - target: {fileID: 1573299250262943532, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
+      propertyPath: attackCooldown
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1573299250262943532, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
       propertyPath: distanceFromPlayer.x
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1573299250262943532, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
+      propertyPath: distanceFromPlayerWhileFollowing.x
       value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 3058800636859278743, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
@@ -200,6 +208,10 @@ PrefabInstance:
       propertyPath: enemyParent
       value: 
       objectReference: {fileID: 7517885891012116675}
+    - target: {fileID: 1573299250262943532, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
+      propertyPath: attackCooldown
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 3058800636859278743, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 761708601
@@ -254,7 +266,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 7517885891012116675}
     - target: {fileID: 1573299250262943532, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
+      propertyPath: attackCooldown
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1573299250262943532, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
       propertyPath: distanceFromPlayer.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1573299250262943532, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
+      propertyPath: distanceFromPlayerWhileFollowing.x
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3058800636859278743, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
