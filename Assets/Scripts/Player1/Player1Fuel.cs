@@ -66,6 +66,7 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
         if (!IsHost) return;
 
         Fuel.Value = Mathf.Clamp(Fuel.Value + checkpointFuelGain, Fuel.Value, maxFuel);
+        ScoreManager.AddCheckpoint();
     }
 
     public void Death()

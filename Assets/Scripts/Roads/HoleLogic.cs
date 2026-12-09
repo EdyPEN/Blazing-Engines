@@ -89,7 +89,10 @@ public class HoleLogic : MonoBehaviour
         movement.Respawn(respawnPosition, !fatal);
 
         if (fuel != null)
+        {
             fuel.LoseFuel(fuelLoss);
+            ScoreManager.AddHoleFall();
+        }
     }
 
     Vector3 GetRespawnPosition(Vector3 playerPosition)

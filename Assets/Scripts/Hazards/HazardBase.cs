@@ -103,6 +103,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         if (elementName == data.elementWeakness)
         {
+            ScoreDestroyed();
             DeathAction(true);
             return;
         }
@@ -110,7 +111,17 @@ public class HazardBase : NetworkBehaviour, IDamageable
             currentHealth -= damage;
 
         if (currentHealth <= 0)
+        {
+            ScoreDestroyed();
             DeathAction(false);
+        }
+    }
+
+    void ScoreDestroyed()
+    {
+        if (deathHandled) return;
+
+        ScoreManager.AddHazard();
     }
 
     void EnemyBehavior()

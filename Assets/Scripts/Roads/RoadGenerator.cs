@@ -93,7 +93,10 @@ public class RoadGenerator : NetworkBehaviour
         {
             Transform next = sectionStartPoints[playerSectionIndex + 1];
             if (Vector3.Dot(player1.position - next.position, next.forward) >= 0f)
+            {
                 playerSectionIndex++;
+                ScoreManager.AddSection();
+            }
             else
                 break;
         }

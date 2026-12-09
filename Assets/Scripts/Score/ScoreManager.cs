@@ -1,0 +1,87 @@
+using Unity.Netcode;
+using TMPro;
+using UnityEngine;
+
+public class ScoreManager : NetworkBehaviour
+{
+    public static ScoreManager Instance { get; private set; }
+
+    public NetworkVariable<int> Score = new NetworkVariable<int>(0);
+
+    [SerializeField] private TMP_Text scoreText;
+    [SerializeField] private int sectionPoints = 1;
+    [SerializeField] private int checkpointPoints = 5;
+    [SerializeField] private int rampPoints = 2;
+    [SerializeField] private int holePenalty = -2;
+    [SerializeField] private int hazardPoints = 2;
+
+    private int lastCheckpointSection = -1;
+
+    public override void OnNetworkSpawn()
+    {
+        Instance = this;
+        Score.OnValueChanged += OnScoreChanged;
+        UpdateText(Score.Value);
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        Score.OnValueChanged -= OnScoreChanged;
+        if (Instance == this) Instance = null;
+    }
+
+    void OnScoreChanged(int previousValue, int newValue)
+    {
+        UpdateText(newValue);
+    }
+
+    void UpdateText(int value)
+    {
+        if (scoreText != null)
+            scoreText.text = "Score: " + value;
+    }
+
+    void Add(int points)
+    {
+        if (!IsServer || Player1Fuel.isDead.Value) return;
+
+        Score.Value = Mathf.Max(0, Score.Value + points);
+    }
+
+    public static void AddSection()
+    {
+        if (Instance != null)
+            Instance.Add(Instance.sectionPoints);
+    }
+
+    public static void AddCheckpoint()
+    {
+        if (Instance == null) return;
+
+        RoadGenerator road = FindFirstObjectByType<RoadGenerator>();
+        int section = road != null ? road.GetPlayerSectionIndex() : -1;
+
+        if (section >= 0 && section == Instance.lastCheckpointSection) return;
+        Instance.lastCheckpointSection = section;
+
+        Instance.Add(Instance.checkpointPoints);
+    }
+
+    public static void AddRamp()
+    {
+        if (Instance != null)
+            Instance.Add(Instance.rampPoints);
+    }
+
+    public static void AddHoleFall()
+    {
+        if (Instance != null)
+            Instance.Add(Instance.holePenalty);
+    }
+
+    public static void AddHazard()
+    {
+        if (Instance != null)
+            Instance.Add(Instance.hazardPoints);
+    }
+}

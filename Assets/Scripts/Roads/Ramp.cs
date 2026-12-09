@@ -10,6 +10,9 @@ public class Ramp : MonoBehaviour
     {
         other.attachedRigidbody.linearVelocity = new Vector3(other.attachedRigidbody.linearVelocity.x, lauchHeight, other.attachedRigidbody.linearVelocity.z);
         if (other.CompareTag("Player"))
+        {
             other.GetComponent<Player1Movement>().Boosting(boostDuration, speedBoost);
+            ScoreManager.AddRamp();
+        }
     }
 }
