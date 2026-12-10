@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 76590858804225036}
   - component: {fileID: -4700319164708405191}
   - component: {fileID: -2152985230296663858}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: FireProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1024
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
