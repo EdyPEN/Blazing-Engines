@@ -182,9 +182,15 @@ public class Player1Movement : NetworkBehaviour
         int layer = LayerMask.NameToLayer("Terrain");
         if (layer < 0) return;
 
-        int mask = ignore ? 1 << layer : 0;
+        int terrainMask = 1 << layer;
+
         foreach (Collider c in GetComponentsInChildren<Collider>())
-            c.excludeLayers = mask;
+        {
+            int excludeMask = c.excludeLayers.value;
+            c.excludeLayers = ignore
+                ? excludeMask | terrainMask
+                : excludeMask & ~terrainMask;
+        }
     }
 
     public void Respawn(Vector3 position, bool blink = true)
