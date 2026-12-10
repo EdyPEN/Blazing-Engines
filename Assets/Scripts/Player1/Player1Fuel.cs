@@ -85,7 +85,7 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
 
     public void GainFuel(float enemyFuelGain)
     {
-        if (!IsHost) return;
+        if (!IsHost || isDead.Value) return;
 
         Fuel.Value = Mathf.Clamp(Fuel.Value + enemyFuelGain, 0f, maxFuel);
     }

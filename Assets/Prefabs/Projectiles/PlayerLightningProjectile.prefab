@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -5388547994906764242}
   - component: {fileID: -8877896269839025630}
   - component: {fileID: -5908105015233538227}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: PlayerLightningProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1024
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0

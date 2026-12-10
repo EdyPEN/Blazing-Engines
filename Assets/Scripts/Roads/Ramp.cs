@@ -1,6 +1,7 @@
 using UnityEngine;
+using Unity.Netcode;
 
-public class Ramp : MonoBehaviour
+public class Ramp : NetworkBehaviour
 {
     [SerializeField] float lauchHeight;
     [SerializeField] float speedBoost;
@@ -8,6 +9,8 @@ public class Ramp : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (!IsHost) return;
+
         other.attachedRigidbody.linearVelocity = new Vector3(other.attachedRigidbody.linearVelocity.x, lauchHeight, other.attachedRigidbody.linearVelocity.z);
         if (other.CompareTag("Player"))
         {

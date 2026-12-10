@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3488576032921665084}
   - component: {fileID: -479531301494343395}
   - component: {fileID: -6890872614213532888}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: PlayerGroundProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1024
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0

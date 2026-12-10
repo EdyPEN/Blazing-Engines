@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -2234390577568646306}
   - component: {fileID: -8136870651304034186}
   - component: {fileID: -1784480978832683355}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: IceProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1024
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
