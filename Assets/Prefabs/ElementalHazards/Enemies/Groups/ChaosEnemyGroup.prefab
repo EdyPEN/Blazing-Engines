@@ -137,11 +137,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1262226223829571827, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.5
+      value: -7
       objectReference: {fileID: 0}
     - target: {fileID: 1262226223829571827, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.5
+      value: -1.5
       objectReference: {fileID: 0}
     - target: {fileID: 1262226223829571827, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -173,11 +173,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: distanceFromPlayerWhileFollowing.x
-      value: -3.5
+      value: -7
       objectReference: {fileID: 0}
     - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: distanceFromPlayerWhileFollowing.y
-      value: 6.5
+      value: 10.5
       objectReference: {fileID: 0}
     - target: {fileID: 3799893710523321593, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: GlobalObjectIdHash
@@ -218,11 +218,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1262226223829571827, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1262226223829571827, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.5
+      value: -1.5
       objectReference: {fileID: 0}
     - target: {fileID: 1262226223829571827, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -254,11 +254,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: distanceFromPlayerWhileFollowing.x
-      value: 3.5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: distanceFromPlayerWhileFollowing.y
-      value: 6.5
+      value: 10.5
       objectReference: {fileID: 0}
     - target: {fileID: 3799893710523321593, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: GlobalObjectIdHash

@@ -266,6 +266,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
             return;
         }
 
+        transform.LookAt(player1Transform.position);
         behavior.Initialize(elementBulletData, shootDirection, BulletTeam.Enemy);
         networkObject.Spawn();
     }
