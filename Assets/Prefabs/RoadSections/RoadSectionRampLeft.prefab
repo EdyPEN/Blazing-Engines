@@ -204,13 +204,13 @@ MonoBehaviour:
         z: 8.5
       Rotation:
         value:
-          x: 0
+          x: -0.00011764706
           y: 0
-          z: 0
+          z: -0
           w: 1
     - Position:
         x: 0
-        y: 0
+        y: 0.02
         z: 85
       TangentIn:
         x: -0
@@ -222,9 +222,9 @@ MonoBehaviour:
         z: 8.5
       Rotation:
         value:
-          x: 0
+          x: -0.00011764706
           y: 0
-          z: 0
+          z: -0
           w: 1
     m_MetaData:
     - Mode: 0
@@ -275,7 +275,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 03c7e0d4f648b1749a3e04e9623b2850, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
