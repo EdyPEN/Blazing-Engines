@@ -177,7 +177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: distanceFromPlayerWhileFollowing.y
-      value: 10.5
+      value: 6.5
       objectReference: {fileID: 0}
     - target: {fileID: 3799893710523321593, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: GlobalObjectIdHash
@@ -258,7 +258,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: distanceFromPlayerWhileFollowing.y
-      value: 10.5
+      value: 6.5
       objectReference: {fileID: 0}
     - target: {fileID: 3799893710523321593, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: GlobalObjectIdHash

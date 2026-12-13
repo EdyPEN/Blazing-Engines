@@ -78,14 +78,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
             enemyRigidbody = GetComponent<Rigidbody>();
             smoothTrackingTimer = smoothTrackingDuration;
             enemyMeshRenderer = GetComponent<MeshRenderer>();
-            enemyInitialColor = enemyMeshRenderer.material.color;
-            enemyMeshRenderer.material.color = new Color(
-                enemyMeshRenderer.material.color.r,
-                enemyMeshRenderer.material.color.g,
-                enemyMeshRenderer.material.color.b,
-                0);
-            if (!onlyHasMeleeAttack && shouldFollowPlayer)
-                transform.LookAt(player1Transform.position);
+            enemyMeshRenderer.enabled = false;
         }
     }
 
@@ -129,7 +122,11 @@ public class HazardBase : NetworkBehaviour, IDamageable
     void EnemyBehavior()
     {
         if (player1Transform == null || player1Script == null) return;
+
         AttackCooldown();
+
+        if (!onlyHasMeleeAttack && shouldFollowPlayer)
+            transform.LookAt(player1Transform.position);
     }
 
     protected virtual void FixedUpdate()
@@ -146,7 +143,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         isTryingToAttackPlayer = true;
 
-        enemyMeshRenderer.material.color = enemyInitialColor;
+        enemyMeshRenderer.enabled = true;
 
         if (!shouldFollowPlayer) return;
 

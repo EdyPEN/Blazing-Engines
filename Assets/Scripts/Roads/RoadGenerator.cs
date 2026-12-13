@@ -210,7 +210,7 @@ public class RoadGenerator : NetworkBehaviour
 
         isGenerating = false;
         generationComplete = true;
-        Debug.Log("RoadGenerator: Road generation batch complete. Total sections: " + generatedSectionReferences.Count);
+        //Debug.Log("RoadGenerator: Road generation batch complete. Total sections: " + generatedSectionReferences.Count);
     }
 
     public override void OnNetworkDespawn()

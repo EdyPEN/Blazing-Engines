@@ -80,6 +80,18 @@ public class Player1Movement : NetworkBehaviour
     {
         if (!IsOwner) return;
 
+        if (isFalling) return;
+
+        Acceleration();
+
+        if (testingReturn)
+            Testing();
+    }
+
+    private void FixedUpdate()
+    {
+        if (!IsOwner || rb == null) return;
+
         if (isFalling)
         {
             rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
@@ -91,7 +103,7 @@ public class Player1Movement : NetworkBehaviour
         MoveCar();
 
         if (Mathf.Abs(rb.linearVelocity.y) < 0.1f)
-            lastGroundedHeight = transform.position.y;
+            lastGroundedHeight = rb.position.y;
 
         if (testingReturn)
             Testing();
@@ -171,9 +183,11 @@ public class Player1Movement : NetworkBehaviour
 
         rb.linearVelocity = new Vector3(horizontalMovement, rb.linearVelocity.y, currentSpeed);
 
-        if (transform.position.x < -steeringRange || transform.position.x > steeringRange)
+        Vector3 position = rb.position;
+        if (position.x < -steeringRange || position.x > steeringRange)
         {
-            transform.position = new Vector3(Mathf.Clamp(transform.position.x, -steeringRange, steeringRange), transform.position.y, transform.position.z);
+            position.x = Mathf.Clamp(position.x, -steeringRange, steeringRange);
+            rb.position = position;
         }
     }
 
@@ -322,8 +336,12 @@ public class Player1Movement : NetworkBehaviour
 
     void Testing()
     {
-        if (transform.position.z > 200)
-            transform.position = new Vector3(transform.position.x, transform.position.y, -200);
+        Vector3 position = rb.position;
+        if (position.z > 200f)
+        {
+            position.z = -200f;
+            rb.position = position;
+        }
     }
 
     public Vector3 Velocity => rb != null ? rb.linearVelocity : Vector3.zero;

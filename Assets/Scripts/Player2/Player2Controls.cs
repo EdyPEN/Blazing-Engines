@@ -134,7 +134,7 @@ public class Player2Controls : NetworkBehaviour
             return;
         }
 
-        Debug.Log("Placed " + element + " " + hazardType + " in section " + (section + 1));
+        //Debug.Log("Placed " + element + " " + hazardType + " in section " + (section + 1));
     }
 
     GameObject GetPlayer1()
