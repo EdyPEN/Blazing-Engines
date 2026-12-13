@@ -1,4 +1,5 @@
 using Unity.Netcode;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static ElementsScript;
@@ -16,6 +17,9 @@ public class Player2Controls : NetworkBehaviour
 
     [Header("UI")]
     public Canvas player2Canvas;
+    public TMP_Text messageText;
+    public float messageDuration = 2f;
+    float messageTimer;
 
     [Header("UI Highlights")]
     public GameObject[] elementHighlights;
@@ -33,6 +37,8 @@ public class Player2Controls : NetworkBehaviour
     void Update()
     {
         if (IsHost) return;
+
+        UpdateMessage();
 
         if (ScoreManager.Instance != null && ScoreManager.Instance.GameOver.Value) return;
 
@@ -127,6 +133,12 @@ public class Player2Controls : NetworkBehaviour
         GameObject p1 = GetPlayer1();
         if (p1 == null) return;
 
+        if (hazardType == HazardType.enemy && element != Elements.Ground && EnemyAlive(element))
+        {
+            ShowMessageRpc(element);
+            return;
+        }
+
         HazardSpawner spawner = GetSectionSpawner(section, p1);
         if (spawner == null) return;
 
@@ -139,6 +151,37 @@ public class Player2Controls : NetworkBehaviour
         ScoreManager.AddHazardSent();
 
         //Debug.Log("Placed " + element + " " + hazardType + " in section " + (section + 1));
+    }
+
+    bool EnemyAlive(Elements element)
+    {
+        foreach (HazardBase hazard in FindObjectsByType<HazardBase>(FindObjectsSortMode.None))
+        {
+            if (hazard.IsEnemy && hazard.data != null && hazard.data.elementName == element && hazard.NetworkObject.IsSpawned)
+                return true;
+        }
+
+        return false;
+    }
+
+    [Rpc(SendTo.NotServer)]
+    void ShowMessageRpc(Elements element)
+    {
+        if (messageText == null) return;
+
+        messageText.text = "Can't deploy the " + element.ToString() + " Enemy now";
+        messageText.gameObject.SetActive(true);
+        messageTimer = messageDuration;
+    }
+
+    void UpdateMessage()
+    {
+        if (messageTimer <= 0f) return;
+
+        messageTimer -= Time.deltaTime;
+
+        if (messageTimer <= 0f && messageText != null)
+            messageText.gameObject.SetActive(false);
     }
 
     GameObject GetPlayer1()
