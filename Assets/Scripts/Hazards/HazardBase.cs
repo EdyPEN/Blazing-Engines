@@ -69,7 +69,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         if (type == HazardType.trap || !shouldFollowPlayer)
             Invoke(nameof(DeathActionInvoker), 50);
-        else
+
+        else if (type == HazardType.enemy)
         {
             player1Transform = player1.transform;
             player1Script = player1.GetComponent<Player1Movement>();
