@@ -30,6 +30,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     float smoothTrackingTimer;
 
     SkinnedMeshRenderer enemyMeshRenderer;
+    MeshRenderer[] enemyMeshRenderer1;
 
     Rigidbody enemyRigidbody;
 
@@ -70,15 +71,28 @@ public class HazardBase : NetworkBehaviour, IDamageable
         if (type == HazardType.trap || !shouldFollowPlayer)
             Invoke(nameof(DeathActionInvoker), 50);
 
-        else if (type == HazardType.enemy)
+        if (type == HazardType.enemy)
         {
             player1Transform = player1.transform;
             player1Script = player1.GetComponent<Player1Movement>();
             player1Fuel = player1.GetComponent<Player1Fuel>();
             enemyRigidbody = GetComponent<Rigidbody>();
             smoothTrackingTimer = smoothTrackingDuration;
-            enemyMeshRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
-            enemyMeshRenderer.enabled = false;
+            if (GetComponentInChildren<SkinnedMeshRenderer>() != null)
+            {
+                enemyMeshRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
+                enemyMeshRenderer.enabled = false;
+            }
+            else
+            {
+                enemyMeshRenderer1 = GetComponentsInChildren<MeshRenderer>(true);
+
+                foreach (MeshRenderer meshRenderer in enemyMeshRenderer1)
+                {
+                    if (meshRenderer != null)
+                        meshRenderer.enabled = false;
+                }
+            }
         }
     }
 
@@ -125,7 +139,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         AttackCooldown();
 
-        if (!onlyHasMeleeAttack && shouldFollowPlayer)
+        if (!onlyHasMeleeAttack)
             transform.LookAt(player1Transform.position);
     }
 
@@ -143,7 +157,13 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         isTryingToAttackPlayer = true;
 
-        enemyMeshRenderer.enabled = true;
+        if (enemyMeshRenderer != null)
+            enemyMeshRenderer.enabled = true;
+        else
+            foreach (var meshRenderer in enemyMeshRenderer1)
+            {
+                meshRenderer.enabled = true;
+            }
 
         if (!shouldFollowPlayer) return;
 
