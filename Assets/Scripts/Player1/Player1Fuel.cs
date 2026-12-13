@@ -20,6 +20,7 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
         if (!IsHost) return;
 
         Fuel.Value = maxFuel;
+        isDead.Value = false;
     }
 
     void Update()
@@ -75,6 +76,7 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
 
         Fuel.Value = 0;
         isDead.Value = true;
+        ScoreManager.EndGame();
         ApplyDeathVisual(true);
 
         GetComponent<Player1Movement>().enabled = false;

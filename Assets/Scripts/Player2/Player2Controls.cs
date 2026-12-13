@@ -34,6 +34,8 @@ public class Player2Controls : NetworkBehaviour
     {
         if (IsHost) return;
 
+        if (ScoreManager.Instance != null && ScoreManager.Instance.GameOver.Value) return;
+
         if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsListening)
             return;
 
@@ -133,6 +135,8 @@ public class Player2Controls : NetworkBehaviour
             Debug.Log("Section " + (section + 1) + " already has a hazard");
             return;
         }
+
+        ScoreManager.AddHazardSent();
 
         //Debug.Log("Placed " + element + " " + hazardType + " in section " + (section + 1));
     }
