@@ -84,6 +84,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
                 enemyMeshRenderer.material.color.g,
                 enemyMeshRenderer.material.color.b,
                 0);
+            if (!onlyHasMeleeAttack && shouldFollowPlayer)
+                transform.LookAt(player1Transform.position);
         }
     }
 
@@ -288,6 +290,26 @@ public class HazardBase : NetworkBehaviour, IDamageable
         else
             Destroy(gameObject);
     }
+    public virtual void DeathAction(bool killedByWeakness, bool killedByPlayer)
+    {
+        if (killedByPlayer)
+        {
+            DeathAction(false);
+            return;
+        }
+
+        if (deathHandled) return;
+
+        if (killedByWeakness && enemyParent != null)
+            enemyParent.KillChildren();
+
+        deathHandled = true;
+
+        if (NetworkObject != null && NetworkObject.IsSpawned)
+            NetworkObject.Despawn();
+        else
+            Destroy(gameObject);
+    }
 
     void OnTriggerEnter(Collider other)
     {
@@ -303,7 +325,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         if (enemyParent != null)
             enemyParent.KillParent();
-        DeathAction(false);
+        DeathAction(false, false);
     }
 
     void OnTriggerStay(Collider other)
@@ -352,6 +374,6 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     private void DeathActionInvoker()
     {
-        DeathAction(false);
+        DeathAction(false, false);
     }
 }
