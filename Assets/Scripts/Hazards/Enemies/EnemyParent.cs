@@ -38,9 +38,9 @@ public class EnemyParent : NetworkBehaviour
             randomizedIndices[randomIndex] = temporaryIndex;
         }
 
-        enemyChildren[randomizedIndices[0]].attackCooldown = 2f;
-        enemyChildren[randomizedIndices[1]].attackCooldown = 4f;
-        enemyChildren[randomizedIndices[2]].attackCooldown = 6f;
+        enemyChildren[randomizedIndices[0]].attackCooldown = 1f;
+        enemyChildren[randomizedIndices[1]].attackCooldown = 2f;
+        enemyChildren[randomizedIndices[2]].attackCooldown = 3f;
     }
 
     public void KillChildren()

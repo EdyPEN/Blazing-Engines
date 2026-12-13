@@ -259,7 +259,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     void MeleeAttack()
     {
         shouldFollowPlayer = false;
-        Invoke(nameof(Dash), 0.5f);
+        Invoke(nameof(Dash), 0.3f);
 
         if (enemyParent != null)
             enemyParent.KillParent();
@@ -412,6 +412,6 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     private void Dash()
     {
-        enemyRigidbody.linearVelocity = Vector3.back * 10;
+        enemyRigidbody.linearVelocity = Vector3.back * 16;
     }
 }

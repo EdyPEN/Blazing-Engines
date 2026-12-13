@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
   elementName: 4
   bulletPrefab: {fileID: 8950958246373067709, guid: c9ce221763bbae94eb9a7cac2afd3803, type: 3}
-  speed: 20
+  speed: 26
   damage: 10
   shootingRate: 2
   lifespan: 4

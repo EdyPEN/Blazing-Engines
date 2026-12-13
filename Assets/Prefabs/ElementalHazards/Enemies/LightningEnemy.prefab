@@ -155,7 +155,7 @@ MonoBehaviour:
   isFlyingEnemy: 0
   isTryingToAttackPlayer: 0
   shouldFollowPlayer: 1
-  attackCooldown: 0
+  attackCooldown: 3
   distanceFromPlayerWhileFollowing: {x: 0, y: 0, z: 15}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}

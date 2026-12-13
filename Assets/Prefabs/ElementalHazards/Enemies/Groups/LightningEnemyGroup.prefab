@@ -140,10 +140,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 7517885891012116675}
     - target: {fileID: 1573299250262943532, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
-      propertyPath: attackCooldown
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1573299250262943532, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
       propertyPath: distanceFromPlayer.x
       value: -2
       objectReference: {fileID: 0}
@@ -208,10 +204,6 @@ PrefabInstance:
       propertyPath: enemyParent
       value: 
       objectReference: {fileID: 7517885891012116675}
-    - target: {fileID: 1573299250262943532, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
-      propertyPath: attackCooldown
-      value: 5
-      objectReference: {fileID: 0}
     - target: {fileID: 3058800636859278743, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 761708601
@@ -265,10 +257,6 @@ PrefabInstance:
       propertyPath: enemyParent
       value: 
       objectReference: {fileID: 7517885891012116675}
-    - target: {fileID: 1573299250262943532, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
-      propertyPath: attackCooldown
-      value: 5
-      objectReference: {fileID: 0}
     - target: {fileID: 1573299250262943532, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
       propertyPath: distanceFromPlayer.x
       value: 2
