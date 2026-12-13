@@ -28,9 +28,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
     [SerializeField] float smoothTrackingDuration;
     [SerializeField] float smoothingDistance;
     float smoothTrackingTimer;
-    Color enemyInitialColor;
 
-    MeshRenderer enemyMeshRenderer;
+    SkinnedMeshRenderer enemyMeshRenderer;
 
     Rigidbody enemyRigidbody;
 
@@ -77,7 +76,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
             player1Fuel = player1.GetComponent<Player1Fuel>();
             enemyRigidbody = GetComponent<Rigidbody>();
             smoothTrackingTimer = smoothTrackingDuration;
-            enemyMeshRenderer = GetComponent<MeshRenderer>();
+            enemyMeshRenderer = GetComponent<SkinnedMeshRenderer>();
             enemyMeshRenderer.enabled = false;
         }
     }
