@@ -1948,6 +1948,7 @@ GameObject:
   - component: {fileID: 1042970539}
   - component: {fileID: 1042970538}
   - component: {fileID: 1042970542}
+  - component: {fileID: 1042970543}
   m_Layer: 0
   m_Name: NetworkManager
   m_TagString: Untagged
@@ -2069,6 +2070,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d171acbd91dd3f4c8ea6fd57d627ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetStats
+--- !u!114 &1042970543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042970537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5158811b40ca506429f1920566221aa0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NestedEnemyRegistry
+  entries:
+  - groupPrefab: {fileID: 2648150273604700785, guid: 9f5a40d9bb7033247a92c1429fd3a9be, type: 3}
+    enemyPrefab: {fileID: 8370927499533591967, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
+  - groupPrefab: {fileID: 2648150273604700785, guid: 120951e7e94213e46ac9dd5423f23618, type: 3}
+    enemyPrefab: {fileID: 7319710267433779271, guid: a2ddb2d5dfa45614ca1030ee3980a7cb, type: 3}
+  - groupPrefab: {fileID: 2648150273604700785, guid: f13283b38ef40e243860a09adb39ad3d, type: 3}
+    enemyPrefab: {fileID: 9208408446237172177, guid: 17e65b07929062b479dbc63954493c4d, type: 3}
 --- !u!1 &1084296020
 GameObject:
   m_ObjectHideFlags: 0

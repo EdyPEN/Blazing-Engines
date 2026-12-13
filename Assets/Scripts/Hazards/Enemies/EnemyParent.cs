@@ -6,6 +6,19 @@ public class EnemyParent : NetworkBehaviour
 {
     public HazardBase[] enemyChildren;
 
+    public override void OnNetworkSpawn()
+    {
+        if (IsServer) return;
+
+        for (int i = 0; i < enemyChildren.Length; i++)
+        {
+            if (enemyChildren[i] == null) continue;
+
+            foreach (Renderer childRenderer in enemyChildren[i].GetComponentsInChildren<Renderer>(true))
+                childRenderer.enabled = false;
+        }
+    }
+
     public void Initialize(HazardType hazardType, GameObject player1)
     {
         for (int i = 0; i < enemyChildren.Length; i++)
@@ -14,7 +27,11 @@ public class EnemyParent : NetworkBehaviour
         AssignLightningAttackCooldowns();
 
         for (int i = 0; i < enemyChildren.Length; i++)
-            enemyChildren[i].gameObject.GetComponent<NetworkObject>().Spawn();
+        {
+            NetworkObject childObject = enemyChildren[i].gameObject.GetComponent<NetworkObject>();
+            childObject.AutoObjectParentSync = false;
+            childObject.Spawn();
+        }
     }
 
     void AssignLightningAttackCooldowns()
