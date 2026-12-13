@@ -132,7 +132,7 @@ MonoBehaviour:
   isTryingToAttackPlayer: 0
   shouldFollowPlayer: 1
   attackCooldown: 0
-  distanceFromPlayerWhileFollowing: {x: -8, y: 6, z: 20}
+  distanceFromPlayerWhileFollowing: {x: -10, y: 5, z: 22}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: ff8c9063c97c2864db85d9757695d665, type: 2}
