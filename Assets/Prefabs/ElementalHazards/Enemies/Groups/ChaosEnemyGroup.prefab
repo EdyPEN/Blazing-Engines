@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 2648150273604700785}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: -2.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -177,7 +177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: distanceFromPlayerWhileFollowing.y
-      value: 6.5
+      value: 5.5
       objectReference: {fileID: 0}
     - target: {fileID: 3799893710523321593, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: GlobalObjectIdHash
@@ -258,7 +258,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3792817601165619280, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: distanceFromPlayerWhileFollowing.y
-      value: 6.5
+      value: 5.5
       objectReference: {fileID: 0}
     - target: {fileID: 3799893710523321593, guid: dfd65ffb238dbb5459a60eb036e80cb7, type: 3}
       propertyPath: GlobalObjectIdHash

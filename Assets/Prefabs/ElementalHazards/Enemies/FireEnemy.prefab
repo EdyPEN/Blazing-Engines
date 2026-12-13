@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
+  m_LocalScale: {x: 3.5, y: 3.5, z: 3.5}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6606404604642885702}
@@ -132,7 +132,7 @@ MonoBehaviour:
   isTryingToAttackPlayer: 0
   shouldFollowPlayer: 1
   attackCooldown: 2.5
-  distanceFromPlayerWhileFollowing: {x: 6, y: 2, z: 20}
+  distanceFromPlayerWhileFollowing: {x: 13, y: 3, z: 20}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 11400000, guid: c124d9638e1b87842ab235fe073d5b3e, type: 2}
