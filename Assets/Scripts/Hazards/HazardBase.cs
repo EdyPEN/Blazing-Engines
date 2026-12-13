@@ -76,7 +76,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
             player1Fuel = player1.GetComponent<Player1Fuel>();
             enemyRigidbody = GetComponent<Rigidbody>();
             smoothTrackingTimer = smoothTrackingDuration;
-            enemyMeshRenderer = GetComponent<SkinnedMeshRenderer>();
+            enemyMeshRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
             enemyMeshRenderer.enabled = false;
         }
     }
