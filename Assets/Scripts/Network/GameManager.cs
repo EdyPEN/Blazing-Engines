@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class GameManager : NetworkBehaviour
 {
     public GameObject PlayerPrefab;
-    public static string LobbyScene = "Lobby";   // set by the lobby
+    public static string LobbyScene = "OnlineMenu";   // set by the lobby
 
     public override void OnNetworkSpawn()
     {

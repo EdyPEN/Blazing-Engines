@@ -7,6 +7,10 @@ public class ScoreManager : NetworkBehaviour
     public static ScoreManager Instance { get; private set; }
 
     public NetworkVariable<int> Score = new NetworkVariable<int>(0);
+    public NetworkVariable<int> HazardsDestroyed = new NetworkVariable<int>(0);
+    public NetworkVariable<int> HazardsSent = new NetworkVariable<int>(0);
+    public NetworkVariable<float> FinalTime = new NetworkVariable<float>(0f);
+    public NetworkVariable<bool> GameOver = new NetworkVariable<bool>(false);
 
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private int sectionPoints = 1;
@@ -16,12 +20,16 @@ public class ScoreManager : NetworkBehaviour
     [SerializeField] private int hazardPoints = 2;
 
     private int lastCheckpointSection = -1;
+    private float startTime;
 
     public override void OnNetworkSpawn()
     {
         Instance = this;
         Score.OnValueChanged += OnScoreChanged;
         UpdateText(Score.Value);
+
+        if (IsServer)
+            startTime = Time.time;
     }
 
     public override void OnNetworkDespawn()
@@ -81,7 +89,26 @@ public class ScoreManager : NetworkBehaviour
 
     public static void AddHazard()
     {
-        if (Instance != null)
-            Instance.Add(Instance.hazardPoints);
+        if (Instance == null) return;
+
+        Instance.Add(Instance.hazardPoints);
+
+        if (Instance.IsServer && !Instance.GameOver.Value)
+            Instance.HazardsDestroyed.Value++;
+    }
+
+    public static void AddHazardSent()
+    {
+        if (Instance == null || !Instance.IsServer || Instance.GameOver.Value) return;
+
+        Instance.HazardsSent.Value++;
+    }
+
+    public static void EndGame()
+    {
+        if (Instance == null || !Instance.IsServer || Instance.GameOver.Value) return;
+
+        Instance.FinalTime.Value = Time.time - Instance.startTime;
+        Instance.GameOver.Value = true;
     }
 }
