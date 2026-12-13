@@ -48,6 +48,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     public float specialDuration = 1.5f;
     public float tickRate = 1f;
     float tickTimer;
+    public bool destroyOnImpact;
 
     private bool deathHandled;
 
@@ -354,7 +355,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
         tickTimer = 0f;
         ApplyElementEffects(player, other.GetComponentInParent<Player1Fuel>());
 
-        if (type != HazardType.enemy) return;
+        if (type == HazardType.trap && !destroyOnImpact) return;
 
         if (enemyParent != null)
             enemyParent.KillParent();
