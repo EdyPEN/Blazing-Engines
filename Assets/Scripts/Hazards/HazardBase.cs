@@ -139,14 +139,29 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         AttackCooldown();
 
-        if (!onlyHasMeleeAttack)
-            transform.LookAt(player1Transform.position);
+        if (onlyHasMeleeAttack) return;
+
+        Vector3 direction = player1Transform.position - transform.position;
+
+        if (!shouldFollowPlayer)
+            direction.y = 0f;
+
+        if (direction.sqrMagnitude > Mathf.Epsilon)
+            transform.rotation = Quaternion.LookRotation(direction);
     }
 
     protected virtual void FixedUpdate()
     {
         if (!IsServer || type != HazardType.enemy) return;
-        if (player1Transform == null || player1Script == null || enemyRigidbody == null) return;
+        if (player1Transform == null || player1Script == null) return;
+
+        if (transform.position.z < player1Transform.position.z - 5)
+        {
+            DeathAction(false, false);
+            return;
+        }
+
+        if (enemyRigidbody == null) return;
 
         TrackPlayer();
     }

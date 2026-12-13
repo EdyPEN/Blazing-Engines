@@ -65,6 +65,7 @@ public class Player1Movement : NetworkBehaviour
 
     public float respawnBlinkDuration = 1f;
     public float respawnBlinkInterval = 0.1f;
+    [SerializeField] private float respawnHeight;
 
     private void Start()
     {
@@ -209,7 +210,7 @@ public class Player1Movement : NetworkBehaviour
 
     public void Respawn(Vector3 position, bool blink = true)
     {
-        position.y = lastGroundedHeight;
+        position.y = respawnHeight;
         isFalling = false;
         baseSpeed = minSpeed;
         currentSpeed = minSpeed;
