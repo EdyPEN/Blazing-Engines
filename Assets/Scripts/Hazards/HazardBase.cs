@@ -109,7 +109,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
     {
         if (!IsServer) return;
 
-        if (!isTryingToAttackPlayer) return;
+        if (type == HazardType.enemy && !isTryingToAttackPlayer) return;
 
         if (elementName == data.elementWeakness)
         {
@@ -117,6 +117,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
             DeathAction(true);
             return;
         }
+        else if (elementName == data.elementResistance)
+            return;
         else
             currentHealth -= damage;
 
@@ -353,7 +355,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
         if (player == null) return;
 
         tickTimer = 0f;
-        ApplyElementEffects(player, other.GetComponentInParent<Player1Fuel>());
+        ApplyElementEffects(player, GetPlayerFuel(player, other));
 
         if (type == HazardType.trap && !destroyOnImpact) return;
 
@@ -373,8 +375,17 @@ public class HazardBase : NetworkBehaviour, IDamageable
         if (tickTimer >= tickRate)
         {
             tickTimer = 0f;
-            ApplyElementEffects(player, other.GetComponentInParent<Player1Fuel>());
+            ApplyElementEffects(player, GetPlayerFuel(player, other));
         }
+    }
+
+    Player1Fuel GetPlayerFuel(Player1Movement player, Collider other)
+    {
+        Player1Fuel fuel = other.GetComponentInParent<Player1Fuel>();
+        if (fuel == null) fuel = player.GetComponentInParent<Player1Fuel>();
+        if (fuel == null) fuel = player.GetComponentInChildren<Player1Fuel>();
+        if (fuel == null) fuel = FindFirstObjectByType<Player1Fuel>();
+        return fuel;
     }
 
     public Vector3 AimVelocity =>

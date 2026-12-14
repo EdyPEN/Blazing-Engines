@@ -18,6 +18,8 @@ public class OnlineMenu : MonoBehaviour
 
     OnlineSession online;
 
+    const string NeedTwoPlayers = "game needs 2 players to start";
+
     CancellationTokenSource searching;
 
     void Start()
@@ -43,6 +45,8 @@ public class OnlineMenu : MonoBehaviour
         if (!online.InSession) return;
         CodeText.text = online.Code;
         StartButton.SetActive(net.IsHost);
+        if (net.ConnectedClientsIds.Count >= 2 && StatusText.text == NeedTwoPlayers)
+            ShowStatus("");
         PlayersText.text = net.IsHost
             ? "players in: " + net.ConnectedClientsIds.Count
             : "waiting for the host to start";
@@ -76,6 +80,11 @@ public class OnlineMenu : MonoBehaviour
         // connected client is moved to the same scene with it.
         var net = NetworkManager.Singleton;
         if (!net.IsServer) return;
+        if (net.ConnectedClientsIds.Count < 2)
+        {
+            ShowStatus(NeedTwoPlayers);
+            return;
+        }
         net.SceneManager.LoadScene("MainScene", LoadSceneMode.Single);
     }
 
