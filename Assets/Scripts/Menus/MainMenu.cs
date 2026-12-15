@@ -8,6 +8,12 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject optionsPanel;
     [SerializeField] private GameObject quitPanel;
     [SerializeField] private Slider volumeSlider;
+    [SerializeField] private Animator cameraAnimator;
+    [SerializeField] private Animator bulletAnimator;
+    private const string BulletState = "BulletAnimation";
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    private const string OptionsState = "OptionsAnimation";
+    private const string QuitState = "QuitAnimation";
 
     void Start()
     {
@@ -26,11 +32,19 @@ public class MainMenu : MonoBehaviour
     {
         mainPanel.SetActive(false);
         optionsPanel.SetActive(true);
+        cameraAnimator.SetFloat(SpeedHash, 1f);
+        cameraAnimator.Play(OptionsState, 0, 0f);
+        bulletAnimator.SetFloat(SpeedHash, 1f);
+        bulletAnimator.Play(BulletState, 0, 0f);
     }
 
     public void CloseOptions()
     {
         PlayerPrefs.Save();
+        cameraAnimator.SetFloat(SpeedHash, -1f);
+        cameraAnimator.Play(OptionsState, 0, 1f);
+        bulletAnimator.SetFloat(SpeedHash, 0f);
+        bulletAnimator.Play(BulletState, 0, 0f);
         ShowMain();
     }
 
@@ -44,6 +58,8 @@ public class MainMenu : MonoBehaviour
     {
         mainPanel.SetActive(false);
         quitPanel.SetActive(true);
+        cameraAnimator.SetFloat(SpeedHash, 1f);
+        cameraAnimator.Play(QuitState, 0, 0f);
     }
 
     public void ConfirmQuit()
@@ -56,6 +72,8 @@ public class MainMenu : MonoBehaviour
 
     public void CancelQuit()
     {
+        cameraAnimator.SetFloat(SpeedHash, -1f);
+        cameraAnimator.Play(QuitState, 0, 1f);
         ShowMain();
     }
 
