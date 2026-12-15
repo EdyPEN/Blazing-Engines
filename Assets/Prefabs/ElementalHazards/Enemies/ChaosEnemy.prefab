@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3799893710523321593}
   - component: {fileID: 3792817601165619280}
   - component: {fileID: 4752434466848806224}
+  - component: {fileID: 813965697976754590}
   m_Layer: 7
   m_Name: ChaosEnemy
   m_TagString: ElementalHazard
@@ -151,6 +152,7 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
+  destroyOnImpact: 0
 --- !u!114 &4752434466848806224
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181,9 +183,9 @@ MonoBehaviour:
   SyncPositionX: 1
   SyncPositionY: 1
   SyncPositionZ: 1
-  SyncRotAngleX: 0
-  SyncRotAngleY: 0
-  SyncRotAngleZ: 0
+  SyncRotAngleX: 1
+  SyncRotAngleY: 1
+  SyncRotAngleZ: 1
   SyncScaleX: 0
   SyncScaleY: 0
   SyncScaleZ: 0
@@ -197,6 +199,23 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+--- !u!114 &813965697976754590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8370927499533591967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6c0be61502bb534f922ebb746851216, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkRigidbody
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkRigidbodyBaseExpanded: 0
+  UseRigidBodyForMotion: 0
+  AutoUpdateKinematicState: 1
+  AutoSetKinematicOnDespawn: 1
 --- !u!1001 &5339538935211362653
 PrefabInstance:
   m_ObjectHideFlags: 0

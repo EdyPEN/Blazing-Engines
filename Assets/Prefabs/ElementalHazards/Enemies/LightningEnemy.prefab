@@ -175,6 +175,7 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.25
   specialDuration: 1.5
   tickRate: 1
+  destroyOnImpact: 0
 --- !u!114 &4304578665299857195
 MonoBehaviour:
   m_ObjectHideFlags: 0

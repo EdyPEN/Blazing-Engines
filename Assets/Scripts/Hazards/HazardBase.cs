@@ -141,16 +141,19 @@ public class HazardBase : NetworkBehaviour, IDamageable
         if (player1Transform == null || player1Script == null) return;
 
         AttackCooldown();
+    }
 
+    void FacePlayer()
+    {
         if (onlyHasMeleeAttack) return;
 
-        Vector3 direction = player1Transform.position - transform.position;
+        Vector3 direction = player1Transform.position - enemyRigidbody.position;
 
         if (!shouldFollowPlayer)
             direction.y = 0f;
 
         if (direction.sqrMagnitude > Mathf.Epsilon)
-            transform.rotation = Quaternion.LookRotation(direction);
+            enemyRigidbody.MoveRotation(Quaternion.LookRotation(direction));
     }
 
     protected virtual void FixedUpdate()
@@ -166,6 +169,7 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         if (enemyRigidbody == null) return;
 
+        FacePlayer();
         TrackPlayer();
     }
 
@@ -206,12 +210,13 @@ public class HazardBase : NetworkBehaviour, IDamageable
         {
             if (smoothTrackingTimer <= 0)
             {
-                enemyRigidbody.position = new Vector3(
+                Vector3 target = new Vector3(
                     targetX,
                     player1Transform.position.y + distanceFromPlayerWhileFollowing.y,
                     targetZ);
 
-                enemyRigidbody.linearVelocity = Vector3.zero;
+                enemyRigidbody.linearVelocity =
+                    (target - enemyRigidbody.position) / Time.fixedDeltaTime;
                 return;
             }
 
@@ -304,7 +309,6 @@ public class HazardBase : NetworkBehaviour, IDamageable
             return;
         }
 
-        transform.LookAt(player1Transform.position);
         behavior.Initialize(elementBulletData, shootDirection, BulletTeam.Enemy);
         networkObject.Spawn();
     }
