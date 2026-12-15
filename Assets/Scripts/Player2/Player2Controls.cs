@@ -98,13 +98,12 @@ public class Player2Controls : NetworkBehaviour
     {
         if (elementNumber < 1 || elementNumber > 5) return;
 
+        ApplyElementSelection(elementNumber);
+
         if (IsServer && IsSpawned)
         {
             ChooseElementOnClientsRpc(elementNumber);
-            return;
         }
-
-        ApplyElementSelection(elementNumber);
     }
 
     [Rpc(SendTo.NotServer)]
@@ -162,13 +161,12 @@ public class Player2Controls : NetworkBehaviour
     {
         if (typeNumber < 1 || typeNumber > 2) return;
 
+        ApplyTypeSelection(typeNumber);
+
         if (IsServer && IsSpawned)
         {
             ChooseTypeOnClientsRpc(typeNumber);
-            return;
         }
-
-        ApplyTypeSelection(typeNumber);
     }
 
     [Rpc(SendTo.NotServer)]
@@ -211,13 +209,12 @@ public class Player2Controls : NetworkBehaviour
     {
         if (sectionNumber != 1 && sectionNumber != 2) return;
 
+        ApplySectionSelection(sectionNumber);
+
         if (IsServer && IsSpawned)
         {
             ChooseSectionOnClientsRpc(sectionNumber);
-            return;
         }
-
-        ApplySectionSelection(sectionNumber);
     }
 
     [Rpc(SendTo.NotServer)]
@@ -232,7 +229,7 @@ public class Player2Controls : NetworkBehaviour
         SetHighlight(sectionHighlights, selectedSection);
     }
 
-    void PlaceHazard()
+    public void PlaceHazard()
     {
         PlaceHazardServerRpc(selectedType, selectedElement, selectedSection);
     }

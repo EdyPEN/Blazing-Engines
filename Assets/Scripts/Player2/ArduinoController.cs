@@ -100,8 +100,9 @@ public class ArduinoController : MonoBehaviour
                 }
                 else if (message == "SEND_HAZARD")
                 {
-                    player2Controls.SendHazard();
+                    player2Controls.PlaceHazard();
                 }
+
             }
             catch (TimeoutException)
             {
