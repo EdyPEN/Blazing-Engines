@@ -158,6 +158,41 @@ public class Player2Controls : NetworkBehaviour
         }
     }
 
+    public void ChooseType(int typeNumber)
+    {
+        if (typeNumber < 1 || typeNumber > 2) return;
+
+        if (IsServer && IsSpawned)
+        {
+            ChooseTypeOnClientsRpc(typeNumber);
+            return;
+        }
+
+        ApplyTypeSelection(typeNumber);
+    }
+
+    [Rpc(SendTo.NotServer)]
+    void ChooseTypeOnClientsRpc(int typeNumber)
+    {
+        ApplyTypeSelection(typeNumber);
+    }
+
+    void ApplyTypeSelection(int typeNumber)
+    {
+        switch (typeNumber)
+        {
+            case 1:
+                selectedType = HazardType.trap;
+                SetHighlight(typeHighlights, 1);
+                break;
+
+            case 2:
+                selectedType = HazardType.enemy;
+                SetHighlight(typeHighlights, 0);
+                break;
+        }
+    }
+
     void ChooseSection(Keyboard keyboard)
     {
         if (keyboard.aKey.wasPressedThisFrame)
