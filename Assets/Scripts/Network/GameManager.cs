@@ -37,6 +37,7 @@ public class GameManager : NetworkBehaviour
     // The host left, or we did. Netcode is down, so plain scene loading.
     void OnStopped(bool wasHost)
     {
+        if (EndScreen.Showing) return;
         Destroy(NetworkManager.Singleton.gameObject);
         SceneManager.LoadScene(LobbyScene);
     }

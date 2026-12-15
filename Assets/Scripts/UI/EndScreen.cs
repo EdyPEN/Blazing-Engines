@@ -13,19 +13,25 @@ public class EndScreen : MonoBehaviour
 
     private bool shown;
 
+    public static bool Showing;
+    public static bool Leaving;
+
     void Start()
     {
         panel.SetActive(false);
+        Showing = false;
+        Leaving = false;
     }
 
     void Update()
     {
         ScoreManager score = ScoreManager.Instance;
-        if (score == null || !score.GameOver.Value) return;
+        if (score == null || !score.GameOver.Value || Leaving) return;
 
         if (!shown)
         {
             shown = true;
+            Showing = true;
             panel.SetActive(true);
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -44,8 +50,8 @@ public class EndScreen : MonoBehaviour
 
         bool isPlayer1 = NetworkManager.Singleton != null && NetworkManager.Singleton.IsHost;
         hazardsText.text = isPlayer1
-            ? "Hazards Destroyed: " + score.HazardsDestroyed.Value
-            : "Hazards Deployed: " + score.HazardsSent.Value;
+            ? "Hazards destroyed: " + score.HazardsDestroyed.Value
+            : "Hazards deployed: " + score.HazardsSent.Value;
     }
 
     public async void Back()

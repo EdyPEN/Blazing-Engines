@@ -70,6 +70,15 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
         ScoreManager.AddCheckpoint();
     }
 
+    public void StopForLeave()
+    {
+        if (!IsHost || isDead.Value) return;
+
+        isDead.Value = true;
+        GetComponent<Player1Movement>().enabled = false;
+        player1Camera.GetComponent<Player1CameraMovement>().enabled = false;
+    }
+
     public void Death()
     {
         if (!IsHost || isDead.Value) return;

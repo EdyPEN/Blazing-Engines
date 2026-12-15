@@ -29,13 +29,27 @@ public class ScoreManager : NetworkBehaviour
         UpdateText(Score.Value);
 
         if (IsServer)
+        {
             startTime = Time.time;
+            NetworkManager.OnClientDisconnectCallback += OnClientDisconnected;
+        }
     }
 
     public override void OnNetworkDespawn()
     {
         Score.OnValueChanged -= OnScoreChanged;
         if (Instance == this) Instance = null;
+
+        if (IsServer && NetworkManager != null)
+            NetworkManager.OnClientDisconnectCallback -= OnClientDisconnected;
+    }
+
+    void OnClientDisconnected(ulong clientId)
+    {
+        if (clientId == NetworkManager.ServerClientId || GameOver.Value) return;
+
+        StopPlayer1();
+        EndGame();
     }
 
     void OnScoreChanged(int previousValue, int newValue)
@@ -110,5 +124,32 @@ public class ScoreManager : NetworkBehaviour
 
         Instance.FinalTime.Value = Time.time - Instance.startTime;
         Instance.GameOver.Value = true;
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    void LeaveMatchRpc()
+    {
+        StopPlayer1();
+        EndGame();
+    }
+
+    public static void LeaveMatch()
+    {
+        if (Instance == null) return;
+
+        if (Instance.IsServer)
+        {
+            StopPlayer1();
+            EndGame();
+        }
+        else
+            Instance.LeaveMatchRpc();
+    }
+
+    static void StopPlayer1()
+    {
+        Player1Fuel fuel = FindFirstObjectByType<Player1Fuel>();
+        if (fuel != null)
+            fuel.StopForLeave();
     }
 }

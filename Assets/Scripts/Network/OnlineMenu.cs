@@ -71,6 +71,26 @@ public class OnlineMenu : MonoBehaviour
     public void CancelFindMatch() => searching?.Cancel();
 
 
+    public async void BackToMainMenu()
+    {
+        searching?.Cancel();
+        NetworkManager net = NetworkManager.Singleton;
+
+        if (net != null)
+        {
+            if (net.IsListening)
+                net.Shutdown();
+
+            while (net != null && net.ShutdownInProgress)
+                await Task.Yield();
+
+            if (net != null)
+                Destroy(net.gameObject);
+        }
+
+        SceneManager.LoadScene("MainMenu");
+    }
+
     public void CopyCode() => GUIUtility.systemCopyBuffer = online.Code;
     public void Leave() => Run(online.Leave(), "Leaving…");
 
