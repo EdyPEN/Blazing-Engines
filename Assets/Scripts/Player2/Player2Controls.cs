@@ -98,13 +98,12 @@ public class Player2Controls : NetworkBehaviour
     {
         if (elementNumber < 1 || elementNumber > 5) return;
 
+        ApplyElementSelection(elementNumber);
+
         if (IsServer && IsSpawned)
         {
             ChooseElementOnClientsRpc(elementNumber);
-            return;
         }
-
-        ApplyElementSelection(elementNumber);
     }
 
     [Rpc(SendTo.NotServer)]
@@ -158,6 +157,40 @@ public class Player2Controls : NetworkBehaviour
         }
     }
 
+    public void ChooseType(int typeNumber)
+    {
+        if (typeNumber < 1 || typeNumber > 2) return;
+
+        ApplyTypeSelection(typeNumber);
+
+        if (IsServer && IsSpawned)
+        {
+            ChooseTypeOnClientsRpc(typeNumber);
+        }
+    }
+
+    [Rpc(SendTo.NotServer)]
+    void ChooseTypeOnClientsRpc(int typeNumber)
+    {
+        ApplyTypeSelection(typeNumber);
+    }
+
+    void ApplyTypeSelection(int typeNumber)
+    {
+        switch (typeNumber)
+        {
+            case 1:
+                selectedType = HazardType.trap;
+                SetHighlight(typeHighlights, 1);
+                break;
+
+            case 2:
+                selectedType = HazardType.enemy;
+                SetHighlight(typeHighlights, 0);
+                break;
+        }
+    }
+
     void ChooseSection(Keyboard keyboard)
     {
         if (keyboard.aKey.wasPressedThisFrame)
@@ -176,13 +209,12 @@ public class Player2Controls : NetworkBehaviour
     {
         if (sectionNumber != 1 && sectionNumber != 2) return;
 
+        ApplySectionSelection(sectionNumber);
+
         if (IsServer && IsSpawned)
         {
             ChooseSectionOnClientsRpc(sectionNumber);
-            return;
         }
-
-        ApplySectionSelection(sectionNumber);
     }
 
     [Rpc(SendTo.NotServer)]
@@ -197,7 +229,7 @@ public class Player2Controls : NetworkBehaviour
         SetHighlight(sectionHighlights, selectedSection);
     }
 
-    void PlaceHazard()
+    public void PlaceHazard()
     {
         PlaceHazardServerRpc(selectedType, selectedElement, selectedSection);
     }

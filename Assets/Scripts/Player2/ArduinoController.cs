@@ -83,21 +83,24 @@ public class ArduinoController : MonoBehaviour
                 else if (message.StartsWith("HAZARD:"))
                 {
                     string hazard = message.Substring(7);
+                    int typeNumber = 0;
 
                     switch (hazard)
                     {
                         case "traps":
-                            Debug.Log("Traps selected!");
+                            typeNumber = 1;
                             break;
 
                         case "enemies":
-                            Debug.Log("Enemies selected!");
+                            typeNumber = 2;
                             break;
                     }
+
+                    player2Controls.ChooseType(typeNumber);
                 }
                 else if (message == "SEND_HAZARD")
                 {
-                    Debug.Log("Sending hazard!");
+                    player2Controls.PlaceHazard();
                 }
 
             }

@@ -60,10 +60,10 @@ public class HazardSpawner : MonoBehaviour
 
         Vector3 position = spawnPoint.position + prefab.transform.position;
 
-        if (hazardType == HazardType.trap && (element == Elements.Ground || element == Elements.Ice))
-        {
-            position.y = 0.145f;
-        }
+        //if (hazardType == HazardType.trap && (element == Elements.Ground || element == Elements.Ice))
+        //{
+        //    position.y = 0.145f;
+        //}
 
         GameObject hazardObj = Instantiate(
             prefab,
