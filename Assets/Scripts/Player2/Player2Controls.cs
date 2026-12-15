@@ -94,6 +94,56 @@ public class Player2Controls : NetworkBehaviour
         }
     }
 
+    public void ChooseElement(int elementNumber)
+    {
+        if (elementNumber < 1 || elementNumber > 5) return;
+
+        if (IsServer && IsSpawned)
+        {
+            ChooseElementOnClientsRpc(elementNumber);
+            return;
+        }
+
+        ApplyElementSelection(elementNumber);
+    }
+
+    [Rpc(SendTo.NotServer)]
+    void ChooseElementOnClientsRpc(int elementNumber)
+    {
+        ApplyElementSelection(elementNumber);
+    }
+
+    void ApplyElementSelection(int elementNumber)
+    {
+        switch (elementNumber)
+        {
+            case 1:
+                selectedElement = Elements.Fire;
+                SetHighlight(elementHighlights, 0);
+                break;
+
+            case 2:
+                selectedElement = Elements.Ice;
+                SetHighlight(elementHighlights, 1);
+                break;
+
+            case 3:
+                selectedElement = Elements.Lightning;
+                SetHighlight(elementHighlights, 2);
+                break;
+
+            case 4:
+                selectedElement = Elements.Chaos;
+                SetHighlight(elementHighlights, 3);
+                break;
+
+            case 5:
+                selectedElement = Elements.Ground;
+                SetHighlight(elementHighlights, 4);
+                break;
+        }
+    }
+
     void ChooseType(Keyboard keyboard)
     {
         if (keyboard.qKey.wasPressedThisFrame)
@@ -120,6 +170,31 @@ public class Player2Controls : NetworkBehaviour
             selectedSection = 1;
             SetHighlight(sectionHighlights, 1);
         }
+    }
+
+    public void ChooseSection(int sectionNumber)
+    {
+        if (sectionNumber != 1 && sectionNumber != 2) return;
+
+        if (IsServer && IsSpawned)
+        {
+            ChooseSectionOnClientsRpc(sectionNumber);
+            return;
+        }
+
+        ApplySectionSelection(sectionNumber);
+    }
+
+    [Rpc(SendTo.NotServer)]
+    void ChooseSectionOnClientsRpc(int sectionNumber)
+    {
+        ApplySectionSelection(sectionNumber);
+    }
+
+    void ApplySectionSelection(int sectionNumber)
+    {
+        selectedSection = sectionNumber == 1 ? 0 : 1;
+        SetHighlight(sectionHighlights, selectedSection);
     }
 
     void PlaceHazard()
