@@ -7,7 +7,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject mainPanel;
     [SerializeField] private GameObject optionsPanel;
     [SerializeField] private GameObject quitPanel;
-    [SerializeField] private Slider volumeSlider;
+    [SerializeField] private Slider musicVolumeSlider;
+    [SerializeField] private Slider sfxVolumeSlider;
     [SerializeField] private Animator cameraAnimator;
     [SerializeField] private Animator bulletAnimator;
     private const string BulletState = "BulletAnimation";
@@ -17,9 +18,11 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
-        float volume = PlayerPrefs.GetFloat("volume", 1f);
-        volumeSlider.SetValueWithoutNotify(volume);
-        AudioListener.volume = volume;
+        if (GlobalAudioSettings.Instance != null)
+        {
+            musicVolumeSlider.SetValueWithoutNotify(GlobalAudioSettings.Instance.MusicVolume);
+            sfxVolumeSlider.SetValueWithoutNotify(GlobalAudioSettings.Instance.SfxVolume);
+        }
         ShowMain();
     }
 
@@ -46,12 +49,6 @@ public class MainMenu : MonoBehaviour
         bulletAnimator.SetFloat(SpeedHash, 0f);
         bulletAnimator.Play(BulletState, 0, 0f);
         ShowMain();
-    }
-
-    public void SetVolume(float volume)
-    {
-        AudioListener.volume = volume;
-        PlayerPrefs.SetFloat("volume", volume);
     }
 
     public void OpenQuit()
