@@ -36,6 +36,9 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
     public EnemyParent enemyParent;
 
+    public AudioSource shootingAudioSource;
+    public AudioClip shootingClip;
+
     public bool onlyHasMeleeAttack;
 
     [Header("Trap Specific")]
@@ -311,6 +314,8 @@ public class HazardBase : NetworkBehaviour, IDamageable
 
         behavior.Initialize(elementBulletData, shootDirection, BulletTeam.Enemy);
         networkObject.Spawn();
+
+        shootingAudioSource.PlayOneShot(shootingClip);
     }
 
     public virtual void DeathAction(bool killedByWeakness)

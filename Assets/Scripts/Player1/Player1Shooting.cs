@@ -9,6 +9,8 @@ public class Player1Shooting : NetworkBehaviour
     public BulletData[] elementBulletsData;
     public Transform shootingPoint;
     public float shootingCooldown;
+    public AudioSource shootingAudioSource;
+    public AudioClip shootingClip;
 
     void Update()
     {
@@ -83,5 +85,7 @@ public class Player1Shooting : NetworkBehaviour
 
         behavior.Initialize(activeData, shootDirection, BulletTeam.Player);
         networkObject.Spawn();
+
+        shootingAudioSource.PlayOneShot(shootingClip);
     }
 }

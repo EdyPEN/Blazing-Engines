@@ -643,6 +643,7 @@ GameObject:
   - component: {fileID: 406999746}
   - component: {fileID: 406999745}
   - component: {fileID: 406999749}
+  - component: {fileID: 406999750}
   m_Layer: 0
   m_Name: Back
   m_TagString: Untagged
@@ -799,6 +800,18 @@ MonoBehaviour:
   hoverScale: 1.1
   pressedScale: 0.95
   speed: 12
+--- !u!114 &406999750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 406999743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb9d09a6dfad9d946a4ecfe2fe48e51e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
 --- !u!1 &407881846
 GameObject:
   m_ObjectHideFlags: 0
@@ -1117,6 +1130,7 @@ GameObject:
   - component: {fileID: 557158497}
   - component: {fileID: 557158496}
   - component: {fileID: 557158500}
+  - component: {fileID: 557158501}
   m_Layer: 0
   m_Name: Host online
   m_TagString: Untagged
@@ -1273,6 +1287,18 @@ MonoBehaviour:
   hoverScale: 1.1
   pressedScale: 0.95
   speed: 12
+--- !u!114 &557158501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 557158494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb9d09a6dfad9d946a4ecfe2fe48e51e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
 --- !u!1 &564735330
 GameObject:
   m_ObjectHideFlags: 0
@@ -1534,6 +1560,7 @@ GameObject:
   - component: {fileID: 654175375}
   - component: {fileID: 654175374}
   - component: {fileID: 654175378}
+  - component: {fileID: 654175379}
   m_Layer: 0
   m_Name: Leave
   m_TagString: Untagged
@@ -1690,6 +1717,18 @@ MonoBehaviour:
   hoverScale: 1.1
   pressedScale: 0.95
   speed: 12
+--- !u!114 &654175379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654175372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb9d09a6dfad9d946a4ecfe2fe48e51e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
 --- !u!1 &721412636
 GameObject:
   m_ObjectHideFlags: 0
@@ -2205,6 +2244,7 @@ GameObject:
   - component: {fileID: 890838815}
   - component: {fileID: 890838814}
   - component: {fileID: 890838818}
+  - component: {fileID: 890838819}
   m_Layer: 0
   m_Name: Find match
   m_TagString: Untagged
@@ -2361,6 +2401,18 @@ MonoBehaviour:
   hoverScale: 1.1
   pressedScale: 0.95
   speed: 12
+--- !u!114 &890838819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 890838812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb9d09a6dfad9d946a4ecfe2fe48e51e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
 --- !u!1 &956181050
 GameObject:
   m_ObjectHideFlags: 0
@@ -2868,6 +2920,7 @@ GameObject:
   - component: {fileID: 1156996498}
   - component: {fileID: 1156996497}
   - component: {fileID: 1156996501}
+  - component: {fileID: 1156996502}
   m_Layer: 0
   m_Name: Copy code
   m_TagString: Untagged
@@ -3024,6 +3077,18 @@ MonoBehaviour:
   hoverScale: 1.1
   pressedScale: 0.95
   speed: 12
+--- !u!114 &1156996502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156996495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb9d09a6dfad9d946a4ecfe2fe48e51e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
 --- !u!1 &1195674584
 GameObject:
   m_ObjectHideFlags: 0
@@ -3600,6 +3665,7 @@ GameObject:
   - component: {fileID: 1700006509}
   - component: {fileID: 1700006508}
   - component: {fileID: 1700006512}
+  - component: {fileID: 1700006513}
   m_Layer: 0
   m_Name: Join online
   m_TagString: Untagged
@@ -3756,6 +3822,18 @@ MonoBehaviour:
   hoverScale: 1.1
   pressedScale: 0.95
   speed: 12
+--- !u!114 &1700006513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700006506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb9d09a6dfad9d946a4ecfe2fe48e51e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
 --- !u!1 &1827911725
 GameObject:
   m_ObjectHideFlags: 0
@@ -3907,6 +3985,7 @@ GameObject:
   - component: {fileID: 2051366224}
   - component: {fileID: 2051366223}
   - component: {fileID: 2051366227}
+  - component: {fileID: 2051366228}
   m_Layer: 0
   m_Name: Start
   m_TagString: Untagged
@@ -4063,6 +4142,18 @@ MonoBehaviour:
   hoverScale: 1.1
   pressedScale: 0.95
   speed: 12
+--- !u!114 &2051366228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2051366221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb9d09a6dfad9d946a4ecfe2fe48e51e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSound
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

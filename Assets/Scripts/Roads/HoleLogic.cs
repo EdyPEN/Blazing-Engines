@@ -16,6 +16,9 @@ public class HoleLogic : MonoBehaviour
     private static Player1Movement player;
     private Renderer holeRenderer;
 
+    [SerializeField] private AudioSource fallAudioSource;
+    [SerializeField] private AudioClip fallClip;
+
     void Awake()
     {
         holeRenderer = GetComponent<Renderer>();
@@ -42,6 +45,10 @@ public class HoleLogic : MonoBehaviour
         if (overHole && atHoleHeight)
         {
             player.isFalling = true;
+
+            if (fallAudioSource != null && fallClip != null)
+                fallAudioSource.PlayOneShot(fallClip);
+
             player.StartCoroutine(WatchFall(player, GetRespawnPosition(p)));
         }
     }
@@ -93,6 +100,7 @@ public class HoleLogic : MonoBehaviour
             fuel.LoseFuel(fuelLoss);
             ScoreManager.AddHoleFall();
         }
+
     }
 
     Vector3 GetRespawnPosition(Vector3 playerPosition)

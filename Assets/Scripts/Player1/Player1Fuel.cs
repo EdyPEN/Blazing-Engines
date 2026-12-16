@@ -14,6 +14,8 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
     [SerializeField] private float checkpointFuelGain;
 
     public Camera player1Camera;
+    [SerializeField] private AudioSource deathAudioSource;
+    [SerializeField] private AudioClip deathClip;
 
     private void Start()
     {
@@ -87,6 +89,7 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
         isDead.Value = true;
         ScoreManager.EndGame();
         ApplyDeathVisual(true);
+        PlayDeathAudio();
 
         GetComponent<Player1Movement>().enabled = false;
         foreach (Collider c in GetComponentsInChildren<Collider>())
@@ -137,5 +140,11 @@ public class Player1Fuel : NetworkBehaviour, IDamageable
         MeshRenderer meshRenderer = GetComponentInChildren<MeshRenderer>();
         if (meshRenderer != null)
             meshRenderer.enabled = !dead;
+    }
+
+    void PlayDeathAudio()
+    {
+        if (deathAudioSource != null && deathClip != null)
+            deathAudioSource.PlayOneShot(deathClip);
     }
 }

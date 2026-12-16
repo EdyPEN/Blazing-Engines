@@ -18,11 +18,23 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
-        if (GlobalAudioSettings.Instance != null)
+        GlobalAudioSettings audioSettings = GlobalAudioSettings.Instance;
+
+        if (audioSettings != null)
         {
-            musicVolumeSlider.SetValueWithoutNotify(GlobalAudioSettings.Instance.MusicVolume);
-            sfxVolumeSlider.SetValueWithoutNotify(GlobalAudioSettings.Instance.SfxVolume);
+            if (musicVolumeSlider != null)
+            {
+                musicVolumeSlider.SetValueWithoutNotify(audioSettings.MusicVolume);
+                musicVolumeSlider.onValueChanged.AddListener(audioSettings.SetMusicVolume);
+            }
+
+            if (sfxVolumeSlider != null)
+            {
+                sfxVolumeSlider.SetValueWithoutNotify(audioSettings.SfxVolume);
+                sfxVolumeSlider.onValueChanged.AddListener(audioSettings.SetSfxVolume);
+            }
         }
+
         ShowMain();
     }
 

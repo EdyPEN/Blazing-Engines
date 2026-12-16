@@ -30,8 +30,8 @@ Transform:
   m_GameObject: {fileID: 7525671861508904219}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.023504, y: 1, z: 2.6742349}
+  m_LocalPosition: {x: 0, y: -0.2, z: 0}
+  m_LocalScale: {x: 1.7, y: 1, z: 2.6742349}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -69,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9018995c89b6b0c41b4a9ade8f61bba0, type: 2}
+  - {fileID: 2100000, guid: 7475c0152fb3fbb48a312d226cc846bb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -158,10 +158,10 @@ MonoBehaviour:
   type: 0
   currentHealth: 0
   isFlyingEnemy: 0
-  trackingPlayer: 0
-  trackPlayer: 0
+  isTryingToAttackPlayer: 0
+  shouldFollowPlayer: 0
   attackCooldown: 0
-  distanceFromPlayer: {x: 0, y: 0, z: 0}
+  distanceFromPlayerWhileFollowing: {x: 0, y: 0, z: 0}
   player1Transform: {fileID: 0}
   player1Fuel: {fileID: 0}
   elementBulletData: {fileID: 0}
@@ -171,6 +171,9 @@ MonoBehaviour:
   smoothTrackingDuration: 0
   smoothingDistance: 0
   enemyParent: {fileID: 0}
+  shootingAudioSource: {fileID: 0}
+  shootingClip: {fileID: 0}
+  onlyHasMeleeAttack: 0
   damage: 10
   slowAmount: 0.75
   slowDuration: 2
@@ -179,3 +182,4 @@ MonoBehaviour:
   neutralSlowMultiplier: 0.75
   specialDuration: 4
   tickRate: 0.5
+  destroyOnImpact: 0
