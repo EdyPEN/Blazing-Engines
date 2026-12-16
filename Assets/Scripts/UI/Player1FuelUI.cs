@@ -26,6 +26,6 @@ public class Player1FuelUI : MonoBehaviour
 
     private void UpdateFuelText(float fuel)
     {
-        fuelText.text = $"Player 1 Fuel: {Mathf.CeilToInt(fuel)}";
+        fuelText.text = $"Fuel: {Mathf.CeilToInt(fuel)}";
     }
 }
