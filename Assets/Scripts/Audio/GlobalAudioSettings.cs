@@ -11,6 +11,8 @@ public class GlobalAudioSettings : MonoBehaviour
     public static GlobalAudioSettings Instance { get; private set; }
 
     [SerializeField] private AudioMixer audioMixer;
+    [SerializeField] private AudioSource buttonAudioSource;
+    [SerializeField] private AudioClip buttonClickClip;
 
     public float MusicVolume => PlayerPrefs.GetFloat(MusicVolumeKey, 1f);
     public float SfxVolume => PlayerPrefs.GetFloat(SfxVolumeKey, 1f);
@@ -68,5 +70,11 @@ public class GlobalAudioSettings : MonoBehaviour
     private void OnApplicationQuit()
     {
         PlayerPrefs.Save();
+    }
+
+    public void PlayButtonClick()
+    {
+        if (buttonAudioSource != null && buttonClickClip != null)
+            buttonAudioSource.PlayOneShot(buttonClickClip);
     }
 }
